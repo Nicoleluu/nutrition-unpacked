@@ -71,3 +71,8 @@
 
 /* Five-food comparison: give the charts the larger share without shrinking labels. */
 @media(min-width:1200px){#rank-chart{grid-template-columns:minmax(570px,43fr) minmax(600px,57fr);gap:24px}.workspace-rankings{gap:10px}.workspace-rankings .prediction-column{padding-right:7px}.free-rank-board .free-food img{width:30px;height:36px}.free-rank-board .free-food .food-name{font-size:12px;line-height:1.2}.workspace-charts .food-direct-label{font-size:12px}.workspace-charts{gap:26px}.dual-rankings .free-rank-board{height:clamp(420px,calc(100dvh - 230px),530px)}}
+
+/* Reveal: retire the rankings and bring the comparison into the center. */
+.ranking-workspace{overflow-x:clip}.workspace-charts{transform-origin:top left}.results-mode .workspace-rankings{display:none}.results-mode #rank-chart{display:block;max-width:1180px;margin:0 auto}.results-mode .workspace-charts{display:grid;gap:34px}.results-mode .workspace-charts .swarm-figure h3{font-size:23px;margin-bottom:12px}.results-mode .workspace-charts .food-direct-label{font-size:13px}.results-mode .workspace-charts .distribution-axis text,.results-mode .workspace-charts .distribution-unit{font-size:13px}.results-mode .ranking-tools,.results-mode .reveal-controls{max-width:1180px;margin-left:auto;margin-right:auto}.results-mode .ranking-tools{padding:12px 0 24px}.results-mode .workspace-charts figcaption{display:block;margin-top:0}.results-mode .named-swarm{overflow-x:auto}@media(prefers-reduced-motion:reduce){.workspace-charts,.workspace-rankings{animation:none!important;transition:none!important}}
+
+.ranking-workspace{overflow-anchor:none}
