@@ -2,190 +2,244 @@
   {
     "food": "White rice",
     "category": "Staples",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "white-rice",
+    "sticker": "assets/food/white-rice.png"
   },
   {
     "food": "Brown rice",
     "category": "Staples",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "brown-rice",
+    "sticker": "assets/food/brown-rice.png"
   },
   {
     "food": "Rolled oats",
     "category": "Staples",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "rolled-oats",
+    "sticker": "assets/food/rolled-oats.png"
   },
   {
     "food": "Quinoa",
     "category": "Staples",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "quinoa",
+    "sticker": "assets/food/quinoa.png"
   },
   {
     "food": "Potato",
     "category": "Staples",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "potato",
+    "sticker": "assets/food/potato.png"
   },
   {
     "food": "Sweet potato",
     "category": "Staples",
-    "status": "processed_prototype",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "sweet-potato",
+    "sticker": "assets/food/sweet-potato.png"
   },
   {
     "food": "Whole-wheat bread",
     "category": "Staples",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "as sold"
+    "state": "as sold",
+    "id": "whole-wheat-bread",
+    "sticker": "assets/food/whole-wheat-bread.png"
   },
   {
     "food": "Taro",
     "category": "Staples",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "taro",
+    "sticker": "assets/food/taro.png"
   },
   {
     "food": "Whole-wheat pasta",
     "category": "Staples",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "whole-wheat-pasta",
+    "sticker": "assets/food/whole-wheat-pasta.png"
   },
   {
     "food": "Chicken breast",
-    "category": "Protein foods",
-    "status": "processed_prototype",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "chicken-breast",
+    "sticker": "assets/food/chicken-breast.png"
   },
   {
     "food": "Chicken thigh",
-    "category": "Protein foods",
-    "status": "not_sourced",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "chicken-thigh",
+    "sticker": "assets/food/chicken-thigh.png"
   },
   {
     "food": "Beef ribeye",
-    "category": "Protein foods",
-    "status": "not_sourced",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "beef-ribeye",
+    "sticker": "assets/food/beef-ribeye.png"
   },
   {
     "food": "Salmon",
-    "category": "Protein foods",
-    "status": "not_sourced",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "salmon",
+    "sticker": "assets/food/salmon.png"
   },
   {
     "food": "Whole egg",
-    "category": "Protein foods",
-    "status": "not_sourced",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "whole-egg",
+    "sticker": "assets/food/whole-egg.png"
   },
   {
     "food": "Edamame",
-    "category": "Protein foods",
-    "status": "not_sourced",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "edamame",
+    "sticker": "assets/food/edamame.png"
   },
   {
     "food": "Ground beef 90/10",
-    "category": "Protein foods",
-    "status": "not_sourced",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "ground-beef-90-10",
+    "sticker": "assets/food/ground-beef-90-10.png"
   },
   {
     "food": "Lamb loin",
-    "category": "Protein foods",
-    "status": "not_sourced",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "lamb-loin",
+    "sticker": "assets/food/lamb-loin.png"
   },
   {
     "food": "Shrimp",
-    "category": "Protein foods",
-    "status": "not_sourced",
+    "category": "Protein",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "shrimp",
+    "sticker": "assets/food/shrimp.png"
   },
   {
     "food": "Broccoli",
     "category": "Vegetables",
-    "status": "processed_prototype",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "broccoli",
+    "sticker": "assets/food/broccoli.png"
   },
   {
     "food": "Cauliflower",
     "category": "Vegetables",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "cauliflower",
+    "sticker": "assets/food/cauliflower.png"
   },
   {
     "food": "Spinach",
     "category": "Vegetables",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "spinach",
+    "sticker": "assets/food/spinach.png"
   },
   {
     "food": "Carrot",
     "category": "Vegetables",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "carrot",
+    "sticker": "assets/food/carrot.png"
   },
   {
     "food": "Zucchini",
     "category": "Vegetables",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "zucchini",
+    "sticker": "assets/food/zucchini.png"
   },
   {
     "food": "Red bell pepper",
     "category": "Vegetables",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "red-bell-pepper",
+    "sticker": "assets/food/red-bell-pepper.png"
   },
   {
     "food": "Green cabbage",
     "category": "Vegetables",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "green-cabbage",
+    "sticker": "assets/food/green-cabbage.png"
   },
   {
     "food": "Green beans",
     "category": "Vegetables",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "green-beans",
+    "sticker": "assets/food/green-beans.png"
   },
   {
     "food": "Asparagus",
     "category": "Vegetables",
-    "status": "not_sourced",
+    "status": "ready",
     "required_view": "top-down",
-    "state": "raw / uncooked"
+    "state": "raw / uncooked",
+    "id": "asparagus",
+    "sticker": "assets/food/asparagus.png"
   }
 ]
