@@ -53,3 +53,5 @@ Each photo was supplied separately to the built-in imagegen tool. The prompts re
 ## Chapter 02 verification
 
 27 unique foods, nine per category, retained source records and shrimp fiber 0 g. Browser verification covers reveal, category switching, all-food exploration, nutrient range brushing (6 of 27 matched a tested protein interval), filter reset, and console checks. Photographic stickers remain present in classification, prediction, distribution and profile selection. The diagrams are inspired by D3's [Beeswarm](https://observablehq.com/@d3/beeswarm) and [Parallel coordinates](https://observablehq.com/@d3/parallel-coordinates); implementation is custom for these records.
+
+The current distribution compares all three groups on one shared zero-based nutrient scale, with small dodged dots and row ranges/medians. Switching the ranking group updates the nutrient for all rows together. Selected food details include predicted and actual within-group ranks. Chart photos have been removed; prediction stickers remain. Parallel coordinates now use a text selection legend on a neutral surface.
