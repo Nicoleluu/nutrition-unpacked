@@ -7,7 +7,7 @@ const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').mat
 function rankGroup(){return dataset.groups[category].foods;}
 let dotsPaused=false;
 function initRankStory(){
-  profileAll=true;Object.values(rounds).forEach(r=>{r.order=d3.shuffle([...r.order]);r.revealed=false;r.selected=r.order[0];r.estimates=Object.fromEntries(r.order.map((id,i)=>[id,100-i*10]));r.confirmed=false;r.adjusted=false;});
+  profileAll=true;Object.values(rounds).forEach(r=>{r.order=d3.shuffle([...r.order]);r.revealed=false;r.selected=r.order[0];r.positions=Object.fromEntries(r.order.map((id,i)=>[id,30+i*64]));syncPositionEstimates(r);r.confirmed=false;r.adjusted=false;});
   $('#reveal-all').onclick=()=>{if(!Object.values(rounds).every(r=>r.confirmed))return;distributionRevealed=true;Object.values(rounds).forEach(r=>{r.revealed=true;r.snapshot={...r.estimates};r.predictedOrder=[...r.order];});revealMotion=true;renderRank();revealMotion=false;};
   $('#edit-estimates').onclick=()=>{distributionRevealed=false;Object.values(rounds).forEach(r=>{r.revealed=false;r.confirmed=false;});renderRank();};
   $('#all-foods').onclick=()=>{profileAll=!profileAll;profileRanges={};profileSelected=profileSelected.filter(id=>profileFoods().some(f=>f.id===id));drawComparison();};
@@ -15,7 +15,7 @@ function initRankStory(){
   $('#motion-toggle').onclick=()=>{dotsPaused=!dotsPaused;$('#rank-chart').classList.toggle('motion-paused',dotsPaused);$('#motion-toggle').textContent=dotsPaused?'Resume dot motion':'Pause dot motion';$('#motion-toggle').setAttribute('aria-pressed',String(dotsPaused));};
 }
 function renderRank(){
-  const host=$('#rank-chart');host.innerHTML=Object.keys(dataset.groups).map(cat=>`<section class="rank-pair" data-pair="${cat}"><aside class="prediction-column"><h3>${cat}</h3><p>Rank by ${dataset.groups[cat].metric} per 100 g</p><ol id="prediction-${cat}"></ol><label class="confirm-estimate"><input type="checkbox" data-confirm="${cat}" ${rounds[cat].confirmed?'checked':''} ${distributionRevealed?'disabled':''}> These gaps represent my estimate</label><p class="estimate-note" id="estimate-note-${cat}"></p></aside><figure class="swarm-figure"><h3>${cat}: ${distributionRevealed?'estimate vs actual':'your estimate'}</h3><p>${distributionRevealed?'Hollow = your estimate · filled = actual':'Relative estimate · your top choice = 100 · no answers shown'}</p><div class="named-swarm" id="swarm-${cat}"></div><figcaption>${distributionRevealed?'Each series uses its own highest food as 100. Actual grams refer to 100 g of food; indices compare relative differences, not absolute amounts across groups.':'Only your guesses determine these positions. Reorder foods, then move each slider to adjust the gap; matching estimates are allowed.'}</figcaption></figure></section>`).join('');
+  const host=$('#rank-chart');host.innerHTML=Object.keys(dataset.groups).map(cat=>`<section class="rank-pair" data-pair="${cat}"><aside class="prediction-column"><h3>${cat}</h3><p>More ${dataset.groups[cat].metric} at the top. Drag closer or farther apart.</p><ol class="free-rank-board" id="prediction-${cat}" aria-label="${cat} free-position ranking"></ol><label class="confirm-estimate"><input type="checkbox" data-confirm="${cat}" ${rounds[cat].confirmed?'checked':''} ${distributionRevealed?'disabled':''}> These gaps represent my estimate</label><p class="estimate-note" id="estimate-note-${cat}"></p></aside><figure class="swarm-figure"><h3>${cat}: ${distributionRevealed?'estimate vs actual':'your estimate'}</h3><p>${distributionRevealed?'Hollow = your estimate · filled = actual':'Relative estimate · your top choice = 100 · no answers shown'}</p><div class="named-swarm" id="swarm-${cat}"></div><figcaption>${distributionRevealed?'Each series uses its own highest food as 100. Actual grams refer to 100 g of food; indices compare relative differences, not absolute amounts across groups.':'Your food positions set both order and relative gaps. Nothing snaps to equal spacing. Nearby labels may shift sideways; only vertical distance matters.'}</figcaption></figure></section>`).join('');
   const active=category;Object.keys(dataset.groups).forEach(cat=>{category=cat;renderPrediction();});category=active;
   if(!profileSelected.length)profileSelected=[current().selected];
   $$('[data-confirm]').forEach(box=>box.onchange=()=>{rounds[box.dataset.confirm].confirmed=box.checked;updateRevealControls();});
@@ -29,28 +29,47 @@ function updateRevealControls(){
   Object.entries(rounds).forEach(([cat,r])=>{$('#estimate-note-'+cat).textContent=r.adjusted?'Your edited estimates':r.confirmed?'Starting gaps accepted as your estimate':'Untouched starting gaps — adjust or explicitly accept.';});
 }
 function selectFood(id){category=foodById(id).category;current().selected=id;profileSelected=[id];renderPrediction();drawRankChart();if(distributionRevealed)drawComparison();}
-function reorderFood(id,index){category=foodById(id).category;if(distributionRevealed)return;const slotValues=current().order.map(id=>current().estimates[id]);let order=current().order;let old=order.indexOf(id);order.splice(old,1);order.splice(Math.max(0,Math.min(8,index)),0,id);current().estimates=Object.fromEntries(order.map((id,i)=>[id,slotValues[i]]));current().adjusted=true;current().confirmed=false;document.querySelector(`[data-confirm="${category}"]`).checked=false;current().selected=id;renderPrediction();drawRankChart();updateRevealControls();$('#chart-readout').textContent=`${name(foodById(id))}, predicted rank ${order.indexOf(id)+1}.`;}
-function renderPrediction(){
-  const cat=category,list=$('#prediction-'+cat);list.replaceChildren();
-  current().order.forEach((id,i)=>{
-    const food=foodById(id),li=document.createElement('li');li.className='prediction-row'+(id===current().selected?' active':'');li.dataset.rankFood=id;li.tabIndex=0;li.setAttribute('aria-label',`${name(food)}, predicted rank ${i+1}. Use up and down arrow keys to reorder.`);
-    li.innerHTML=`<span class="rank-index">${i+1}</span><img src="${food.sticker}" alt="" draggable="false"><span class="food-name">${name(food)}</span><span class="rank-arrows"><button aria-label="Move ${name(food)} up" ${i===0?'disabled':''}>↑</button><button aria-label="Move ${name(food)} down" ${i===8?'disabled':''}>↓</button></span>`;
-    const buttons=li.querySelectorAll('button');buttons[0].onclick=e=>{e.stopPropagation();reorderFood(id,i-1);};buttons[1].onclick=e=>{e.stopPropagation();reorderFood(id,i+1);};
-    const gap=document.createElement('label');gap.className='gap-control';gap.innerHTML=`<span>${i===0?'Your reference':'Relative amount'} <output>${current().estimates[id]}</output></span><input type="range" min="0" max="100" step="1" value="${current().estimates[id]}" aria-label="${name(food)} relative estimate" ${i===0||distributionRevealed?'disabled':''}>`;
-    const slider=gap.querySelector('input');slider.oninput=()=>{category=cat;const r=current(),idx=r.order.indexOf(id),upper=r.estimates[r.order[idx-1]],lower=idx===8?0:r.estimates[r.order[idx+1]];r.estimates[id]=Number(slider.value);r.order.forEach((other,j)=>{if(j<idx)r.estimates[other]=Math.max(r.estimates[other],r.estimates[id]);if(j>idx)r.estimates[other]=Math.min(r.estimates[other],r.estimates[id]);const row=document.querySelector(`[data-rank-food="${other}"]`);row.querySelector('input').value=r.estimates[other];row.querySelector('output').textContent=r.estimates[other];});r.selected=id;r.adjusted=true;r.confirmed=false;document.querySelector(`[data-confirm="${cat}"]`).checked=false;drawRankChart();updateRevealControls();};gap.onclick=e=>e.stopPropagation();li.append(gap);
-    if(distributionRevealed)buttons.forEach(b=>b.disabled=true);
-    li.onclick=()=>{if(!rankingDrag)selectFood(id);};
-    li.onkeydown=e=>{if(e.target!==li)return;if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();reorderFood(id,e.key==='Home'?0:e.key==='End'?8:i+(e.key==='ArrowUp'?-1:1));document.querySelector(`[data-rank-food="${id}"]`).focus({preventScroll:true});}else if(e.key==='Enter')selectFood(id);};
-    li.onpointerdown=e=>{
-      if(distributionRevealed||e.button!==0||e.target.closest('button,input,label'))return;category=cat;e.preventDefault();const start={x:e.clientX,y:e.clientY};let targetIndex=i;
-      current().selected=id;drawRankChart();li.setPointerCapture(e.pointerId);
-      li.onpointermove=ev=>{const dx=ev.clientX-start.x,dy=ev.clientY-start.y;if(Math.hypot(dx,dy)<4&&!rankingDrag)return;rankingDrag=true;$('#rank-chart').classList.add('is-ranking');li.classList.add('drag-active');li.style.transform=`translate(${dx}px,${dy}px)`;
-        const others=[...list.children];let min=Infinity;others.forEach((row,j)=>{if(row===li)return;const r=row.getBoundingClientRect(),dist=Math.hypot(ev.clientX-r.x-r.width/2,ev.clientY-r.y-r.height/2);if(dist<min){min=dist;targetIndex=j;}});
-        d3.select('#rank-chart').selectAll('.swarm-dot').filter(f=>f.id===id).select('circle').attr('r',9);
-      };
-      const end=ev=>{li.onpointermove=null;li.onpointerup=null;li.onpointercancel=null;if(li.hasPointerCapture(e.pointerId))li.releasePointerCapture(e.pointerId);if(rankingDrag&&ev.type==='pointerup')reorderFood(id,targetIndex);else {renderPrediction();drawRankChart();}$('#rank-chart').classList.remove('is-ranking');setTimeout(()=>rankingDrag=false,0);};li.onpointerup=end;li.onpointercancel=end;
-    };list.append(li);
+const boardTop=30,boardBottom=570,boardZero=600;
+function syncPositionEstimates(r){
+  r.order.sort((a,b)=>r.positions[a]-r.positions[b]);
+  const reference=boardZero-r.positions[r.order[0]];
+  r.estimates=Object.fromEntries(r.order.map(id=>[id,Math.round((boardZero-r.positions[id])/reference*10000)/100]));
+}
+function moveFoodPosition(cat,id,y){
+  if(distributionRevealed)return;
+  const r=rounds[cat];category=cat;r.positions[id]=Math.max(boardTop,Math.min(boardBottom,y));r.selected=id;r.adjusted=true;r.confirmed=false;syncPositionEstimates(r);
+  document.querySelector(`[data-confirm="${cat}"]`).checked=false;
+  positionFoodElements(cat);drawRankChart();updateRevealControls();
+  $('#chart-readout').textContent=`${name(foodById(id))}: your rank ${r.order.indexOf(id)+1}. Spacing saved at this position.`;
+}
+function positionFoodElements(cat){
+  const r=rounds[cat],list=$('#prediction-'+cat),placed=[];
+  r.order.forEach((id,i)=>{
+    const el=list.querySelector(`[data-rank-food="${id}"]`);if(!el)return;
+    const y=r.positions[id];let lane=0;while(placed.some(p=>p.lane===lane&&Math.abs(p.y-y)<48))lane++;
+    placed.push({lane,y});el.style.top=`${y-23}px`;el.style.left=`${lane*155}px`;
+    el.querySelector('.rank-index').textContent=i+1;el.classList.toggle('active',id===r.selected);
+    el.setAttribute('aria-label',`${name(foodById(id))}, predicted rank ${i+1}. Arrow keys move freely; Shift moves farther.`);
   });
+}
+function renderPrediction(){
+  const cat=category,r=rounds[cat],list=$('#prediction-'+cat);list.replaceChildren();
+  r.order.forEach(id=>{
+    const food=foodById(id),li=document.createElement('li');li.className='prediction-row free-food';li.dataset.rankFood=id;li.tabIndex=0;li.setAttribute('role','button');
+    li.innerHTML=`<span class="rank-index"></span><img src="${food.sticker}" alt="" draggable="false"><span class="food-name">${name(food)}</span>`;
+    li.onclick=()=>{if(!rankingDrag)selectFood(id);};
+    li.onkeydown=e=>{if(distributionRevealed)return;if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();moveFoodPosition(cat,id,e.key==='Home'?boardTop:e.key==='End'?boardBottom:r.positions[id]+(e.key==='ArrowUp'?-1:1)*(e.shiftKey?24:4));}else if(e.key==='Enter')selectFood(id);};
+    li.onpointerdown=e=>{
+      if(distributionRevealed||e.button!==0)return;e.preventDefault();category=cat;
+      const startY=e.clientY,originalY=r.positions[id];let moved=false;
+      r.selected=id;positionFoodElements(cat);drawRankChart();li.setPointerCapture(e.pointerId);
+      li.onpointermove=ev=>{if(ev.pointerId!==e.pointerId)return;const delta=ev.clientY-startY;if(!moved&&Math.abs(delta)<3)return;moved=true;rankingDrag=true;li.classList.add('drag-active');$('#rank-chart').classList.add('is-ranking');moveFoodPosition(cat,id,originalY+delta);};
+      const finish=ev=>{if(ev.pointerId!==e.pointerId)return;li.onpointermove=null;li.onpointerup=null;li.onpointercancel=null;if(li.hasPointerCapture(e.pointerId))li.releasePointerCapture(e.pointerId);
+        if(ev.type==='pointercancel'&&moved)moveFoodPosition(cat,id,originalY);
+        li.classList.remove('drag-active');$('#rank-chart').classList.remove('is-ranking');positionFoodElements(cat);drawRankChart();setTimeout(()=>rankingDrag=false,0);
+      };li.onpointerup=finish;li.onpointercancel=finish;
+    };list.append(li);
+  });positionFoodElements(cat);
 }
 function drawRankChart(){
   if(!dataset)return;
