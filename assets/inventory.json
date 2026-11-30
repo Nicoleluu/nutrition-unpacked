@@ -241,5 +241,44 @@
     "state": "raw / uncooked",
     "id": "asparagus",
     "sticker": "assets/food/asparagus.png"
+  },
+  {
+    "id": "kale",
+    "name": "Kale",
+    "food": "Kale",
+    "category": "Vegetables",
+    "sticker": "assets/food/kale.png",
+    "status": "ready",
+    "author": "OpenAI image generation",
+    "source_url": null,
+    "license": "AI-generated illustration; no external source photo",
+    "accessed": "2026-11-30",
+    "edit": "Generated photorealistic top-view sticker with transparent background and white border. Illustrative, not a measured sample."
+  },
+  {
+    "id": "brussels-sprouts",
+    "name": "Brussels sprouts",
+    "food": "Brussels sprouts",
+    "category": "Vegetables",
+    "sticker": "assets/food/brussels-sprouts.png",
+    "status": "ready",
+    "author": "OpenAI image generation",
+    "source_url": null,
+    "license": "AI-generated illustration; no external source photo",
+    "accessed": "2026-11-30",
+    "edit": "Generated photorealistic top-view sticker with transparent background and white border. Illustrative, not a measured sample."
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber (with peel)",
+    "food": "Cucumber (with peel)",
+    "category": "Vegetables",
+    "sticker": "assets/food/cucumber.png",
+    "status": "ready",
+    "author": "OpenAI image generation",
+    "source_url": null,
+    "license": "AI-generated illustration; no external source photo",
+    "accessed": "2026-11-30",
+    "edit": "Generated photorealistic top-view sticker with transparent background and white border. Illustrative, not a measured sample."
   }
 ]

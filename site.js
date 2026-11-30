@@ -86,7 +86,7 @@ function beginDrag(event, element, onDrop, targetSelector) {
 }
 $$('[data-assign]').forEach(button=>button.onclick=()=>{if(selected)assign(selected,button.dataset.assign);else say('Select a food first, then choose a group.');});
 $('#return-food').onclick=()=>{if(selected)assign(selected,null);};
-$('#reset-sort').onclick=()=>{placements={};selected=null;checked=false;renderSort();say('All 27 foods are back on the counter.');};
+$('#reset-sort').onclick=()=>{placements={};selected=null;checked=false;renderSort();say('All 30 foods are back on the counter.');};
 $('#check-sort').onclick=()=>{
   if(Object.keys(placements).length!==foods.length)return;
   const correct=foods.filter(food=>placements[food.id]===food.category).length;
@@ -100,8 +100,8 @@ fetch('data/chapter-02.json').then(response=>{if(!response.ok)throw Error('Datas
   if(!window.d3)throw Error('Chart library unavailable');
   dataset=data;const categories=Object.keys(data.groups);const byGroup=categories.map(cat=>data.groups[cat].foods);
   // Interleave groups so the counter does not disclose the reference classification.
-  foods=Array.from({length:9},(_,i)=>byGroup.map((group,j)=>group[(i*4+j*2)%9])).flat();
-  if(foods.length!==27||new Set(foods.map(food=>food.id)).size!==27)throw Error('Incomplete food collection');
+  foods=d3.shuffle(byGroup.flat());
+  if(foods.length!==30||new Set(foods.map(food=>food.id)).size!==30)throw Error('Incomplete food collection');
   categories.forEach(cat=>{const group=data.groups[cat].foods;rounds[cat]={order:[...group].sort((a,b)=>name(a).localeCompare(name(b))).map(food=>food.id),revealed:false,selected:null,compare:[],snapshot:null};});
   $('#load-status').hidden=true;$('#sort-panel').hidden=false;$('#rank-panel').hidden=false;initRankStory();renderSort();renderRank();
 }).catch(error=>{$('#load-status').textContent='The ingredients could not load. Please refresh to try again.';console.error(error);});
