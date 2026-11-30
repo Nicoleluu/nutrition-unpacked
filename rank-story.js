@@ -5,28 +5,41 @@ let distributionRevealed=false,revealMotion=false;
 let profileAll=false, profileSelected=[], profileRanges={}, profileHover=null, rankingDrag=false;
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rankGroup(){return dataset.groups[category].foods;}
-let dotsPaused=false;
+let dotsPaused=false,predictionStep='energy',nutrientVisited=false;
+const stateKeys=['order','positions','estimates','confirmed','adjusted'];
+function saveStep(){Object.values(rounds).forEach(r=>stateKeys.forEach(k=>r.steps[predictionStep][k]=r[k]));}
+function switchStep(step){saveStep();predictionStep=step;if(step==='nutrient')nutrientVisited=true;Object.values(rounds).forEach(r=>{stateKeys.forEach(k=>r[k]=r.steps[step][k]);r.selected=r.order[0];});renderRank();}
+function energyReady(){return Object.values(rounds).every(r=>r.steps.energy.confirmed);}
+function allReady(){return Object.values(rounds).every(r=>r.steps.energy.confirmed&&r.steps.nutrient.confirmed);}
+
 function initRankStory(){
-  profileAll=true;Object.values(rounds).forEach(r=>{r.order=d3.shuffle([...r.order]);r.revealed=false;r.selected=r.order[0];r.positions=Object.fromEntries(r.order.map((id,i)=>[id,30+i*64]));syncPositionEstimates(r);r.confirmed=false;r.adjusted=false;});
-  $('#reveal-all').onclick=()=>{if(!Object.values(rounds).every(r=>r.confirmed))return;distributionRevealed=true;Object.values(rounds).forEach(r=>{r.revealed=true;r.snapshot={...r.estimates};r.predictedOrder=[...r.order];});revealMotion=true;renderRank();revealMotion=false;};
-  $('#edit-estimates').onclick=()=>{distributionRevealed=false;Object.values(rounds).forEach(r=>{r.revealed=false;r.confirmed=false;});renderRank();};
+  profileAll=true;Object.values(rounds).forEach(r=>{r.steps={};for(const step of ['energy','nutrient']){const state={order:d3.shuffle([...r.order]),confirmed:false,adjusted:false};state.positions=Object.fromEntries(state.order.map((id,i)=>[id,30+i*64]));syncPositionEstimates(state);r.steps[step]=state;}stateKeys.forEach(k=>r[k]=r.steps.energy[k]);r.revealed=false;r.selected=r.order[0];});
+  $('#step-energy').onclick=()=>switchStep('energy');
+  $('#step-nutrient').onclick=()=>{if(energyReady())switchStep('nutrient');};
+  $('#next-step').onclick=()=>{if(energyReady())switchStep('nutrient');$('#step-energy').scrollIntoView({block:'start',behavior:reduceMotion()?'instant':'smooth'});};
+  $('#reveal-all').onclick=()=>{saveStep();if(!allReady())return;distributionRevealed=true;Object.values(rounds).forEach(r=>{r.revealed=true;r.snapshot={energy:{...r.steps.energy.estimates},nutrient:{...r.steps.nutrient.estimates}};});revealMotion=true;renderRank();revealMotion=false;};
+  $('#edit-estimates').onclick=()=>{distributionRevealed=false;Object.values(rounds).forEach(r=>{r.revealed=false;});switchStep('energy');};
   $('#all-foods').onclick=()=>{profileAll=!profileAll;profileRanges={};profileSelected=profileSelected.filter(id=>profileFoods().some(f=>f.id===id));drawComparison();};
   $('#clear-brush').onclick=()=>{profileRanges={};drawComparison();};
   $('#motion-toggle').onclick=()=>{dotsPaused=!dotsPaused;$('#rank-chart').classList.toggle('motion-paused',dotsPaused);$('#motion-toggle').textContent=dotsPaused?'Resume dot motion':'Pause dot motion';$('#motion-toggle').setAttribute('aria-pressed',String(dotsPaused));};
 }
 function renderRank(){
-  const host=$('#rank-chart');host.innerHTML=Object.keys(dataset.groups).map(cat=>`<section class="rank-pair" data-pair="${cat}"><aside class="prediction-column"><h3>${cat}</h3><p>More ${dataset.groups[cat].metric} at the top. Drag closer or farther apart.</p><ol class="free-rank-board" id="prediction-${cat}" aria-label="${cat} free-position ranking"></ol><label class="confirm-estimate"><input type="checkbox" data-confirm="${cat}" ${rounds[cat].confirmed?'checked':''} ${distributionRevealed?'disabled':''}> These gaps represent my estimate</label><p class="estimate-note" id="estimate-note-${cat}"></p></aside><figure class="swarm-figure"><h3>${cat}: ${distributionRevealed?'estimate vs actual':'your estimate'}</h3><p>${distributionRevealed?'Hollow = your estimate · filled = actual':'Relative estimate · your top choice = 100 · no answers shown'}</p><div class="named-swarm" id="swarm-${cat}"></div><figcaption>${distributionRevealed?'Each series uses its own highest food as 100. Actual grams refer to 100 g of food; indices compare relative differences, not absolute amounts across groups.':'Your food positions set both order and relative gaps. Nothing snaps to equal spacing. Nearby labels may shift sideways; only vertical distance matters.'}</figcaption></figure></section>`).join('');
+  const host=$('#rank-chart');host.innerHTML=Object.keys(dataset.groups).map(cat=>`<section class="rank-pair" data-pair="${cat}"><aside class="prediction-column"><h3>${cat}</h3><p>More ${predictionStep==='energy'?'calories':dataset.groups[cat].metric} at the top. Drag closer or farther apart.</p><ol class="free-rank-board" id="prediction-${cat}" aria-label="${cat} free-position ranking"></ol><label class="confirm-estimate"><input type="checkbox" data-confirm="${cat}" ${rounds[cat].confirmed?'checked':''} ${distributionRevealed?'disabled':''}> These gaps represent my estimate</label><p class="estimate-note" id="estimate-note-${cat}"></p></aside><figure class="swarm-figure"><h3>${cat}: ${distributionRevealed?'estimate vs actual':predictionStep==='energy'?'guess the calories':'guess the '+dataset.groups[cat].metric}</h3><p>${distributionRevealed?'Hollow = your estimate · filled = actual':predictionStep==='energy'?(nutrientVisited?'Horizontal = your calorie estimate · height = your saved nutrient estimate':'Horizontal position = your calorie estimate · height comes next'):'Horizontal = your calorie estimate · height = your nutrient estimate'}</p><div class="named-swarm" id="swarm-${cat}"></div><figcaption>${distributionRevealed?'Hollow dots preserve both of your estimates; filled dots show actual indices. Each dot represents 5 nutrient-index points (rounded); exact indices and per-100 g values appear on selection. Each group and series is normalized separately.':`${predictionStep==='energy'?(nutrientVisited?'Drag to change calorie positions; your nutrient heights are preserved. Each dot represents 5 estimated nutrient-index points (rounded).':'Drag to set calorie positions. Nutrient heights are not guessed yet.'):'Your calorie positions stay fixed while you shape nutrient heights. Each dot represents 5 estimated nutrient-index points (rounded).'} Highest estimate in each group = 100. No answers are shown.`}</figcaption></figure></section>`).join('');
   const active=category;Object.keys(dataset.groups).forEach(cat=>{category=cat;renderPrediction();});category=active;
   if(!profileSelected.length)profileSelected=[current().selected];
-  $$('[data-confirm]').forEach(box=>box.onchange=()=>{rounds[box.dataset.confirm].confirmed=box.checked;updateRevealControls();});
+  $$('[data-confirm]').forEach(box=>box.onchange=()=>{rounds[box.dataset.confirm].confirmed=box.checked;saveStep();updateRevealControls();});
   $('#food-comparison').hidden=!distributionRevealed;$('.details').hidden=!distributionRevealed;
   drawRankChart();if(distributionRevealed){drawComparison();renderSourceTable();}else{$('#data-table').replaceChildren();$('#ranking-source').textContent='Prediction stage: all positions and indices come from your estimates. Actual values and source records appear after Reveal.';}
   updateRevealControls();
 }
 function updateRevealControls(){
-  const count=Object.values(rounds).filter(r=>r.confirmed).length;$('#reveal-all').disabled=count!==3;$('#reveal-all').hidden=distributionRevealed;$('#edit-estimates').hidden=!distributionRevealed;
-  $('#reveal-status').textContent=distributionRevealed?'Your estimates are frozen for comparison.':`${count} of 3 groups confirmed. Check each group when its order and gaps reflect your estimate.`;
-  Object.entries(rounds).forEach(([cat,r])=>{$('#estimate-note-'+cat).textContent=r.adjusted?'Your edited estimates':r.confirmed?'Starting gaps accepted as your estimate':'Untouched starting gaps — adjust or explicitly accept.';});
+  saveStep();const count=Object.values(rounds).filter(r=>r.confirmed).length;
+  $('#step-energy').setAttribute('aria-pressed',String(predictionStep==='energy'));$('#step-nutrient').setAttribute('aria-pressed',String(predictionStep==='nutrient'));
+  $('#step-nutrient').disabled=!energyReady();$('#next-step').disabled=!energyReady();$('#next-step').hidden=distributionRevealed||predictionStep!=='energy';
+  $('#reveal-all').disabled=!allReady();$('#reveal-all').hidden=distributionRevealed||predictionStep==='energy';$('#edit-estimates').hidden=!distributionRevealed;
+  $('#step-instruction').textContent=distributionRevealed?'Results revealed':predictionStep==='energy'?'First: set left-to-right positions.':'Next: set stack heights. Your calorie guesses are saved.';
+  $('#reveal-status').textContent=distributionRevealed?'Both predictions are frozen for comparison.':`${count} of 3 ${predictionStep==='energy'?'calorie':'nutrient'} estimates confirmed. No true values are shown before Reveal.`;
+  Object.entries(rounds).forEach(([cat,r])=>{$('#estimate-note-'+cat).textContent=r.adjusted?'Your edited positions':r.confirmed?'Starting gaps accepted as your estimate':'Untouched starting gaps — adjust or explicitly accept.';});
 }
 function selectFood(id){category=foodById(id).category;current().selected=id;profileSelected=[id];renderPrediction();drawRankChart();if(distributionRevealed)drawComparison();}
 const boardTop=30,boardBottom=570,boardZero=600;
@@ -39,7 +52,7 @@ function moveFoodPosition(cat,id,y){
   if(distributionRevealed)return;
   const r=rounds[cat];category=cat;r.positions[id]=Math.max(boardTop,Math.min(boardBottom,y));r.selected=id;r.adjusted=true;r.confirmed=false;syncPositionEstimates(r);
   document.querySelector(`[data-confirm="${cat}"]`).checked=false;
-  positionFoodElements(cat);drawRankChart();updateRevealControls();
+  positionFoodElements(cat);saveStep();drawRankChart();updateRevealControls();
   $('#chart-readout').textContent=`${name(foodById(id))}: your rank ${r.order.indexOf(id)+1}. Spacing saved at this position.`;
 }
 function positionFoodElements(cat){
@@ -75,33 +88,35 @@ function drawRankChart(){
   if(!dataset)return;
   Object.entries(dataset.groups).forEach(([cat,group])=>{
     const host=$('#swarm-'+cat);if(!host)return;
-    const width=Math.max(720,host.clientWidth),height=570,center=265;
-    const key=group.metric+'_g_per_100g',round=rounds[cat],actualMax=d3.max(group.foods,f=>f[key]),actual=f=>f[key]/actualMax*100,value=f=>distributionRevealed?actual(f):round.estimates[f.id];
-    const domainFoods=group.metric==='fiber'?foods.filter(f=>f.category!=='Protein'):group.foods;
-    const x=d3.scaleLinear().domain([0,100]).range([65,width-65]);
-    const placed=[],position=new Map();
-    [...group.foods].sort((a,b)=>value(a)-value(b)).forEach(f=>{const px=x(value(f)),candidates=[0];for(let i=1;i<10;i++)candidates.push(-i*19,i*19);const offset=candidates.find(y=>placed.every(p=>Math.hypot(px-p.x,y-p.y)>=19));placed.push({x:px,y:offset});position.set(f.id,{x:px,y:center+offset});});
-    // Label placement is independent of the point dodge; all true x values stay fixed.
-    const ordered=[...group.foods].sort((a,b)=>value(a)-value(b));const labels=new Map();
-    [0,1].forEach(side=>{const subset=ordered.filter((_,i)=>i%2===side);const gap=136,lo=72,hi=width-72;const xs=subset.map(f=>x(value(f)));for(let i=1;i<xs.length;i++)xs[i]=Math.max(xs[i],xs[i-1]+gap);if(xs.at(-1)>hi){xs[xs.length-1]=hi;for(let i=xs.length-2;i>=0;i--)xs[i]=Math.min(xs[i],xs[i+1]-gap);}subset.forEach((f,i)=>labels.set(f.id,{x:Math.max(lo,xs[i]),y:side?385:135,side}));});
-    const svg=d3.select(host).selectAll('svg').data([0]).join('svg').attr('viewBox',`0 0 ${width} ${height}`).attr('role','group').attr('aria-label',`${cat}, ${distributionRevealed?'estimated and actual':'estimated'} relative index. Highest equals 100.`);svg.selectAll('*').remove();
-    svg.append('g').selectAll('line').data(x.ticks(6)).join('line').attr('x1',x).attr('x2',x).attr('y1',175).attr('y2',335).attr('stroke','#edf0f2');
-    svg.append('line').attr('x1',65).attr('x2',width-65).attr('y1',center).attr('y2',center).attr('stroke','#d5dbe1');
-    svg.append('g').attr('class','distribution-axis').attr('transform','translate(0,465)').call(d3.axisBottom(x).ticks(6).tickSize(5));
-    svg.append('text').attr('class','distribution-unit').attr('x',width/2).attr('y',510).attr('text-anchor','middle').text('Relative index · highest in each series = 100');
-    const detail=svg.append('text').attr('x',65).attr('y',552).attr('font-size',13).attr('fill','#53606a');
-    const show=f=>{detail.text(distributionRevealed?`${name(f)}: estimate ${round.snapshot[f.id]} → actual ${fmt(actual(f))} · ${fmt(f[key])} g / 100 g · actual rank ${1+group.foods.filter(other=>other[key]>f[key]).length}`:`${name(f)}: your rank ${round.order.indexOf(f.id)+1} · your estimate ${round.estimates[f.id]} / 100`);};show(foodById(round.selected));
-    const marks=svg.append('g').selectAll('g').data(group.foods).join('g').attr('class','named-food').attr('role','button').attr('tabindex',0).attr('aria-label',f=>`${name(f)}, ${distributionRevealed?'actual index':'estimated index'} ${fmt(value(f))}, your rank ${round.order.indexOf(f.id)+1}`).on('mouseenter',(_,f)=>show(f)).on('mouseleave',()=>show(foodById(round.selected))).on('focus',(_,f)=>show(f)).on('click',(_,f)=>selectFood(f.id)).on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectFood(f.id);}});
-    marks.append('path').attr('d',f=>{const p=position.get(f.id),l=labels.get(f.id);return `M${p.x},${p.y} L${l.x},${l.side?l.y-18:l.y+30}`;}).attr('fill','none').attr('stroke',f=>f.id===round.selected?'#b43c2a':'#bdc6ce').attr('stroke-width',1);
-    marks.append('text').attr('x',f=>labels.get(f.id).x).attr('y',f=>labels.get(f.id).y).attr('text-anchor','middle').attr('class','food-direct-label').attr('font-weight',f=>f.id===round.selected?700:400).each(function(f){const words=name(f).split(' '),lines=[];let line='';words.forEach(w=>{if((line+' '+w).length>17&&line){lines.push(line);line=w;}else line+=(line?' ':'')+w;});if(line)lines.push(line);d3.select(this).selectAll('tspan').data(lines).join('tspan').attr('x',labels.get(f.id).x).attr('dy',(_,i)=>i?16:0).text(d=>d);});
-    marks.append('text').attr('x',f=>labels.get(f.id).x).attr('y',f=>labels.get(f.id).y+48).attr('text-anchor','middle').attr('class','food-direct-value').text(f=>distributionRevealed?`${fmt(actual(f))} · ${fmt(f[key])} g`:`Estimate ${fmt(value(f))}`);
-    if(distributionRevealed){
-      marks.append('line').attr('class','estimate-shift').attr('x1',f=>x(round.snapshot[f.id])).attr('x2',f=>position.get(f.id).x).attr('y1',f=>position.get(f.id).y).attr('y2',f=>position.get(f.id).y).attr('stroke','#a7afb8').attr('stroke-width',2);
-      marks.append('circle').attr('class','estimate-ghost').attr('cx',f=>x(round.snapshot[f.id])).attr('cy',f=>position.get(f.id).y).attr('r',7).attr('fill','#fff').attr('stroke','#a7afb8').attr('stroke-width',2);
-    }
-    const anchored=marks.append('g').attr('class','swarm-dot').attr('transform',f=>{const p=position.get(f.id);return `translate(${p.x},${p.y})`;});
-    if(revealMotion&&!reduceMotion())anchored.attr('transform',f=>`translate(${x(round.snapshot[f.id])},${position.get(f.id).y})`).transition().duration(1100).ease(d3.easeCubicInOut).attr('transform',f=>`translate(${position.get(f.id).x},${position.get(f.id).y})`);
-    anchored.append('circle').attr('class','living-dot').attr('r',7).attr('fill',f=>f.id===round.selected?'#b43c2a':'#71899b').attr('stroke','#fff').attr('stroke-width',1.5).style('--drift-delay',(_,i)=>`${-i*.71}s`).style('--drift-duration',(_,i)=>`${3.8+(i%4)*.6}s`);
+    const r=rounds[cat],width=Math.max(760,host.clientWidth),height=630,base=360,top=105;
+    const energy=r.steps.energy.estimates,nutrients=r.steps.nutrient.estimates;
+    const nutrientKey=group.metric+'_g_per_100g',maxEnergy=d3.max(group.foods,f=>f.energy_kcal_per_100g),maxNutrient=d3.max(group.foods,f=>f[nutrientKey]);
+    const actualX=f=>f.energy_kcal_per_100g/maxEnergy*100,actualY=f=>f[nutrientKey]/maxNutrient*100;
+    const ex=f=>distributionRevealed?actualX(f):energy[f.id],ny=f=>distributionRevealed?actualY(f):nutrients[f.id];
+    const hasHeight=distributionRevealed||predictionStep==='nutrient'||nutrientVisited;
+    const x=d3.scaleLinear().domain([0,100]).range([70,width-65]),y=d3.scaleLinear().domain([0,100]).range([base,top]);
+    const svg=d3.select(host).selectAll('svg').data([0]).join('svg').attr('viewBox',`0 0 ${width} ${height}`).attr('role','group').attr('aria-label',`${cat}: ${distributionRevealed?'actual and predicted':'predicted'} calorie index horizontally, ${group.metric} index vertically.`);svg.selectAll('*').remove();
+    svg.append('g').attr('class','distribution-axis').attr('transform',`translate(0,${base})`).call(d3.axisBottom(x).ticks(5));
+    if(hasHeight)svg.append('g').attr('class','distribution-axis').attr('transform','translate(70,0)').call(d3.axisLeft(y).ticks(5));
+    svg.append('text').attr('class','distribution-unit').attr('x',70).attr('y',55).text(hasHeight?`${group.metric[0].toUpperCase()+group.metric.slice(1)} index · each dot = 5 points`:'Nutrient height: not estimated yet');
+    svg.append('text').attr('class','distribution-unit').attr('x',width/2).attr('y',408).attr('text-anchor','middle').text('Calorie index · highest in each series = 100');
+    if(hasHeight)svg.append('g').selectAll('line').data([20,40,60,80,100]).join('line').attr('x1',70).attr('x2',width-65).attr('y1',y).attr('y2',y).attr('stroke','#edf0f2');
+    const ordered=[...group.foods].sort((a,b)=>ex(a)-ex(b)),labels=new Map();
+    [0,1].forEach(side=>{const items=ordered.filter((_,i)=>i%2===side),xs=items.map(f=>x(ex(f))),gap=136;for(let i=1;i<xs.length;i++)xs[i]=Math.max(xs[i],xs[i-1]+gap);if(xs.at(-1)>width-72){xs[xs.length-1]=width-72;for(let i=xs.length-2;i>=0;i--)xs[i]=Math.min(xs[i],xs[i+1]-gap);}items.forEach((f,i)=>labels.set(f.id,{x:Math.max(72,xs[i]),y:side?505:450}));});
+    const detail=svg.append('g').attr('transform','translate(70,580)');
+    const show=f=>{detail.selectAll('*').remove();detail.append('text').attr('font-size',13).text(distributionRevealed?`${name(f)} · ${fmt(f.energy_kcal_per_100g)} kcal · ${fmt(f[nutrientKey])} g ${group.metric} / 100 g`:`${name(f)} · estimated calorie index ${energy[f.id]}${hasHeight?' · '+group.metric+' index '+nutrients[f.id]:''}`);if(distributionRevealed)detail.append('text').attr('y',23).attr('font-size',12).text(`Calorie index ${r.snapshot.energy[f.id]} → ${fmt(actualX(f))}  |  ${group.metric} index ${r.snapshot.nutrient[f.id]} → ${fmt(actualY(f))}`);};show(foodById(r.selected));
+    const groups=svg.append('g').selectAll('g').data(group.foods).join('g').attr('class','stack-food').attr('role','button').attr('tabindex',0).attr('aria-label',f=>`${name(f)}, ${distributionRevealed?'actual':'estimated'} calorie index ${fmt(ex(f))}${hasHeight?', '+group.metric+' index '+fmt(ny(f)):''}`).on('mouseenter',function(_,f){show(f);d3.select(this).raise();}).on('mouseleave',()=>show(foodById(r.selected))).on('focus',(_,f)=>show(f)).on('click',(_,f)=>selectFood(f.id)).on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectFood(f.id);}});
+    groups.each(function(f){
+      const g=d3.select(this),active=f.id===r.selected,color=active?'#b43c2a':'#526c80',count=Math.round(ny(f)/5),oldCount=distributionRevealed?Math.round(r.snapshot.nutrient[f.id]/5):0;
+      const circleY=j=>y((j+1)*5);
+      if(distributionRevealed){g.append('line').attr('class','estimate-shift').attr('x1',x(r.snapshot.energy[f.id])).attr('y1',y(r.snapshot.nutrient[f.id])).attr('x2',x(actualX(f))).attr('y2',y(actualY(f))).attr('stroke','#c5cbd1').attr('stroke-dasharray','3 4');g.selectAll('.estimate-ghost').data(d3.range(oldCount)).join('circle').attr('class','estimate-ghost').attr('cx',x(r.snapshot.energy[f.id])).attr('cy',circleY).attr('r',3.5).attr('fill','none').attr('stroke','#afb9c2').attr('opacity',active?1:.5);}
+      if(hasHeight){const dots=g.selectAll('.stack-dot').data(d3.range(count)).join('circle').attr('class','stack-dot').attr('cx',x(ex(f))).attr('cy',circleY).attr('r',4.3).attr('fill',color).attr('opacity',active?1:.65);if(revealMotion&&!reduceMotion())dots.attr('cx',x(r.snapshot.energy[f.id])).attr('cy',j=>circleY(Math.min(j,Math.max(0,oldCount-1)))).attr('opacity',0.2).transition().duration(1100).attr('cx',x(actualX(f))).attr('cy',circleY).attr('opacity',active?1:.65);}
+      g.append('circle').attr('class','stack-anchor').attr('cx',x(ex(f))).attr('cy',base).attr('r',4).attr('fill',hasHeight?'#fff':color).attr('stroke',color);
+      // Exact-value endpoint avoids implying rounded dot counts are precise measurements.
+      if(hasHeight)g.append('line').attr('x1',x(ex(f))-6).attr('x2',x(ex(f))+6).attr('y1',y(ny(f))).attr('y2',y(ny(f))).attr('stroke',color).attr('stroke-width',1.5);
+      const label=labels.get(f.id);g.append('path').attr('d',`M${x(ex(f))},${base+5} L${label.x},${label.y-12}`).attr('stroke',active?'#b43c2a':'#d3d9df').attr('fill','none');
+      const text=g.append('text').attr('class','food-direct-label').attr('x',label.x).attr('y',label.y).attr('text-anchor','middle').attr('font-weight',active?700:400);const words=name(f).split(' ');let first='',second='';words.forEach(w=>{if(!second&&(first+' '+w).length<18)first+=(first?' ':'')+w;else second+=(second?' ':'')+w;});text.append('tspan').text(first);if(second)text.append('tspan').attr('x',label.x).attr('dy',16).text(second);
+    });
   });
 }
 function profileFoods(){return profileAll?foods:rankGroup();}
