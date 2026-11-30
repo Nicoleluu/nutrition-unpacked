@@ -85,3 +85,9 @@ Sources, protocols, uncertainty and comparison limits appear beside each plot. M
 Interaction: Replay mass reveal; hover or keyboard-focus chart groups for context; select a measured steaming time by pointer or buttons to update both time plots. Reduced motion is respected. Small screens scroll plots horizontally to preserve legible labels. Accessible data tables and JSON download accompany the graphics.
 
 Validation: JS syntax and diff checks; browser rendering, assets, replay, time selection and keyboard activation checked; no browser console errors observed.
+
+
+### Chicken scroll experiment
+The chicken band diagram is replaced by a sticky, reversible scroll-driven particle allocation. Each complete circle represents 1 g; the fractional boundary circle is split into complementary sectors so cooked and lost weights sum to 100 g. Particle positions follow staggered curved paths, not experimental time or evaporation rates. Final results remain 88.3/11.7 g (sous vide) and 73.5/26.5 g (roasted). Start/results buttons offer keyboard navigation; reduced-motion preferences use endpoint states. On small screens, the two equal-scale diagrams can be swiped horizontally.
+
+Verified initial 100/0 values, final measured values, intermediate 89.1/10.9 and 75.2/24.8 allocations, reverse scrolling, mobile width/height, and no console errors. Other chapter 03 graphics are unchanged.

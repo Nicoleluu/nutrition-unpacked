@@ -14,23 +14,62 @@ fetch('data/chapter-03.json').then(r=>{if(!r.ok)throw Error('data');return r.jso
  mass(data.chicken);sweet(data.sweet_potato,data.gi);vitamin(data.vitamin_c);enzyme(data.broccoli_time);tables(data);
 }).catch(error=>{document.querySelector('#cook-status').textContent='The cooking studies could not load. Please reload this page.';console.error(error);});
 function mass(data){
- const s=svg('#mass-chart',470,'Chicken cooking mass balance: two independent 100 g starting portions split into cooked meat and cooking loss.');
- const defs=s.append('defs');defs.append('pattern').attr('id','mass-hatch').attr('patternUnits','userSpaceOnUse').attr('width',7).attr('height',7).append('path').attr('d','M0,7L7,0').attr('stroke','#b7ab98').attr('stroke-width',2);
- const routes=s.selectAll('.mass-route').data(data.records).join('g').attr('class','mass-route');
- routes.each(function(d,i){const g=d3.select(this),y=65+i*210,h=95,loss=h*d.loss/100,keep=h-loss;
- text(g,16,y-19,d.method,'chart-label');text(g,16,y+4,'100 g raw','chart-small');text(g,16,y+130,d.protocol,'chart-small');
- // Both rows have exactly the same 100 g thickness, then divide without creating mass.
- g.append('path').attr('class','mass-band').attr('d',`M145,${y}H290C410,${y} 435,${y} 575,${y}V${y+keep}C435,${y+keep} 410,${y+keep} 290,${y+keep}H145Z`).attr('fill',RED);
- g.append('path').attr('class','mass-band').attr('d',`M145,${y+keep}H290C410,${y+keep} 435,${y+120} 575,${y+120}V${y+120+loss}C435,${y+120+loss} 410,${y+h} 290,${y+h}H145Z`).attr('fill','url(#mass-hatch)');
- g.append('line').attr('x1',145).attr('x2',145).attr('y1',y).attr('y2',y+h).attr('stroke',INK);
- text(g,595,y+32,`${n(100-d.loss)} g`,'chart-large');text(g,595,y+55,'cooked meat');text(g,595,y+123,`${n(d.loss)} g lost`);});
- inspect(routes,d=>`<strong>${d.method}</strong>${d.protocol}<br>${n(100-d.loss)} g retained + ${n(d.loss)} g cooking loss.<br>Normalized from study means.`);
- routes.on('pointerenter.emphasis focus.emphasis',function(){routes.classed('is-dim',true);d3.select(this).classed('is-dim',false);}).on('pointerleave.emphasis blur.emphasis',()=>routes.classed('is-dim',false));
- const clip=defs.append('clipPath').attr('id','mass-reveal').append('rect').attr('width',800).attr('height',470);
- routes.attr('clip-path','url(#mass-reveal)');
- function replay(){clip.interrupt().attr('width',reduced?800:140);if(!reduced)clip.transition().duration(1250).ease(d3.easeCubicInOut).attr('width',800);}
- document.querySelector('#replay-mass').onclick=replay;
- const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){replay();observer.disconnect();}},{threshold:.3});observer.observe(document.querySelector('#mass-chart'));
+ const section=document.querySelector('#chicken-study');
+ const stage=section.querySelector('.chicken-stage');
+ const panels=d3.select('#mass-chart').selectAll('.mass-particle-panel').data(data.records).join('section').attr('class','mass-particle-panel');
+ const models=[];
+ panels.each(function(d,index){
+  const panel=d3.select(this);panel.append('h4').text(d.method);panel.append('p').attr('class','mass-protocol').text(d.protocol);
+  const s=panel.append('svg').attr('viewBox','0 0 440 305').attr('role','img').attr('aria-label',`${d.method}: 100 g raw becomes ${n(100-d.loss)} g cooked meat and ${d.loss} g cooking loss.`);
+  s.append('title').text(`${d.method} weight allocation`);
+  // Equal-area circular sectors conserve fractional grams exactly.
+  const keep=100-d.loss, radius=5.4,spacing=16;
+  const arc=d3.arc().innerRadius(0).outerRadius(radius);
+  const parts=[];let lostIndex=0;
+  for(let i=0;i<100;i++){
+   const retained=Math.max(0,Math.min(1,keep-i));
+   const x=35+(i%10)*spacing,y=36+Math.floor(i/10)*spacing;
+   if(retained>0)parts.push({kind:'keep',mass:retained,x,y,tx:x,ty:y,start:0,end:retained*2*Math.PI});
+   if(retained<1){parts.push({kind:'loss',mass:1-retained,x,y,tx:285+(lostIndex%5)*spacing,ty:68+Math.floor(lostIndex/5)*spacing,start:retained*2*Math.PI,end:2*Math.PI,order:lostIndex});lostIndex++;}
+  }
+  s.append('rect').attr('x',23).attr('y',24).attr('width',168).attr('height',168).attr('rx',12).attr('fill','none').attr('stroke','#d7bc95').attr('stroke-dasharray','3 5');
+  text(s,107,15,'100 g starting portion','chart-small','middle');
+  const target=s.append('rect').attr('x',273).attr('y',51).attr('width',88).attr('height',112).attr('rx',12).attr('fill','none').attr('stroke','#a08b73').attr('stroke-dasharray','3 5');
+  const particles=s.append('g').selectAll('path').data(parts).join('path').attr('d',p=>arc({startAngle:p.start,endAngle:p.end})).attr('fill',RED);
+  const remain=text(s,107,231,'100.0 g','mass-number','middle');text(s,107,254,'In the portion','mass-caption','middle');
+  const lost=text(s,317,231,'0.0 g','mass-number mass-lost-number','middle');text(s,317,254,'Separated as loss','mass-caption','middle');
+  text(s,220,289,`Final study result: ${n(keep)} g cooked + ${d.loss} g loss`,'mass-endpoint','middle');
+  models.push({particles,remain,lost,target,loss:d.loss,totalLost:lostIndex});
+ });
+ const clamp=v=>Math.max(0,Math.min(1,v));let scheduled=false,last=-1;
+ function draw(progress){
+  const p=reduced?(progress>=.5?1:0):progress;
+  if(Math.abs(p-last)<.0001)return;last=p;
+  models.forEach(m=>{
+   let separated=0;
+   m.particles.attr('transform',d=>{
+    if(d.kind==='keep')return `translate(${d.x},${d.y})`;
+    const delay=d.order/Math.max(1,m.totalLost-1)*.30;
+    const local=d3.easeCubicInOut(clamp((p-delay)/.70));
+    separated+=d.mass*local;
+    const x=d.x+(d.tx-d.x)*local;
+    const y=d.y+(d.ty-d.y)*local-Math.sin(Math.PI*local)*(38+(d.order%4)*8);
+    return `translate(${x},${y})`;
+   }).attr('fill',d=>d.kind==='loss'?d3.interpolateRgb(RED,'#7e8c95')(p):RED);
+   m.remain.text(`${(100-separated).toFixed(1)} g`);m.lost.text(`${separated.toFixed(1)} g`);m.target.attr('opacity',.25+.75*p);
+  });
+  d3.select('.mass-progress span').style('width',`${p*100}%`);
+  document.querySelector('#mass-stage-title').textContent=p<.01?'Start with 100 g each.':p>.99?'Same start. Different cooked weights.':'Watch the cooking loss separate.';
+  document.querySelector('#mass-conclusion').textContent=p>.99?'Sous vide retains 14.8 g more cooked weight per 100 g raw in this study.':p<.01?'Scroll down to separate the weight. Scroll back to rewind.':'Illustrated allocation in motion — measured final results are shown below each diagram.';
+  d3.selectAll('[data-mass-step]').attr('aria-pressed',function(){return String(Number(this.dataset.massStep)===(p>.99?1:p<.01?0:-1));});
+ }
+ function geometry(){const rect=section.getBoundingClientRect();return {top:rect.top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
+ function update(){scheduled=false;const g=geometry();draw(clamp((scrollY-g.top+20)/g.range));}
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+ new ResizeObserver(schedule).observe(stage);
+ d3.selectAll('[data-mass-step]').on('click',function(){const g=geometry();window.scrollTo({top:g.top-20+g.range*Number(this.dataset.massStep),behavior:reduced?'instant':'smooth'});});
+ update();
 }
 function sweet(data,gi){
  const s=svg('#sweet-water',330,'Sweet potato per 100 g: steamed 131 kcal and 65.6 g water; baked 151 kcal and 58.1 g water.');
