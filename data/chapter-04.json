@@ -1,0 +1,603 @@
+{
+  "title": "Your plate: four cooked-food meal scenarios",
+  "status": "Planning data only; website not modified",
+  "reviewed_on": "2026-11-30",
+  "source": "USDA FoodData Central, SR Legacy, April 2018",
+  "source_download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+  "source_archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+  "source_documentation": "https://fdc.nal.usda.gov/data-documentation/",
+  "license": "USDA public-domain data",
+  "ingredients": {
+    "chicken": {
+      "name": "Chicken breast",
+      "fdc_id": 171477,
+      "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "serving_state": "Roasted; meat only; skin and bones excluded",
+      "source_url": "https://fdc.nal.usda.gov/food-details/171477/nutrients",
+      "per_100g": {
+        "energy_kcal": 165,
+        "protein_g": 31.0,
+        "carbohydrate_g": 0.0,
+        "fat_g": 3.57,
+        "fiber_g": 0.0
+      }
+    },
+    "rice": {
+      "name": "Brown rice",
+      "fdc_id": 169704,
+      "source_description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "serving_state": "Cooked; long-grain",
+      "source_url": "https://fdc.nal.usda.gov/food-details/169704/nutrients",
+      "per_100g": {
+        "energy_kcal": 123,
+        "protein_g": 2.74,
+        "carbohydrate_g": 25.6,
+        "fat_g": 0.97,
+        "fiber_g": 1.6
+      }
+    },
+    "broccoli": {
+      "name": "Broccoli",
+      "fdc_id": 169967,
+      "source_description": "Broccoli, cooked, boiled, drained, without salt",
+      "serving_state": "Boiled, drained, without salt",
+      "source_url": "https://fdc.nal.usda.gov/food-details/169967/nutrients",
+      "per_100g": {
+        "energy_kcal": 35.0,
+        "protein_g": 2.38,
+        "carbohydrate_g": 7.18,
+        "fat_g": 0.41,
+        "fiber_g": 3.3
+      }
+    },
+    "pepper": {
+      "name": "Red bell pepper",
+      "fdc_id": 170110,
+      "source_description": "Peppers, sweet, red, cooked, boiled, drained, without salt",
+      "serving_state": "Boiled, drained, without salt",
+      "source_url": "https://fdc.nal.usda.gov/food-details/170110/nutrients",
+      "per_100g": {
+        "energy_kcal": 28.0,
+        "protein_g": 0.92,
+        "carbohydrate_g": 6.7,
+        "fat_g": 0.2,
+        "fiber_g": 1.2
+      }
+    },
+    "oil": {
+      "name": "Olive oil",
+      "fdc_id": 171413,
+      "source_description": "Oil, olive, salad or cooking",
+      "serving_state": "As served; all listed oil consumed",
+      "source_url": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
+      "per_100g": {
+        "energy_kcal": 884,
+        "protein_g": 0.0,
+        "carbohydrate_g": 0.0,
+        "fat_g": 100,
+        "fiber_g": 0.0
+      }
+    },
+    "avocado": {
+      "name": "Avocado",
+      "fdc_id": 171705,
+      "source_description": "Avocados, raw, all commercial varieties",
+      "serving_state": "Raw edible flesh; peel and pit excluded",
+      "source_url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+      "per_100g": {
+        "energy_kcal": 160,
+        "protein_g": 2.0,
+        "carbohydrate_g": 8.53,
+        "fat_g": 14.7,
+        "fiber_g": 6.7
+      }
+    },
+    "shrimp": {
+      "name": "Shrimp",
+      "fdc_id": 171971,
+      "source_description": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+      "serving_state": "Cooked with moist heat; edible portion; may contain moisture-retaining additives",
+      "source_url": "https://fdc.nal.usda.gov/food-details/171971/nutrients",
+      "per_100g": {
+        "energy_kcal": 119,
+        "protein_g": 22.8,
+        "carbohydrate_g": 1.52,
+        "fat_g": 1.7,
+        "fiber_g": 0.0
+      }
+    },
+    "zucchini": {
+      "name": "Zucchini",
+      "fdc_id": 169292,
+      "source_description": "Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt",
+      "serving_state": "Boiled, drained, skin included, without salt",
+      "source_url": "https://fdc.nal.usda.gov/food-details/169292/nutrients",
+      "per_100g": {
+        "energy_kcal": 15.0,
+        "protein_g": 1.14,
+        "carbohydrate_g": 2.69,
+        "fat_g": 0.36,
+        "fiber_g": 1.0
+      }
+    },
+    "lentils": {
+      "name": "Lentils",
+      "fdc_id": 172421,
+      "source_description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "serving_state": "Boiled from dry mature seeds, without salt",
+      "source_url": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
+      "per_100g": {
+        "energy_kcal": 116,
+        "protein_g": 9.02,
+        "carbohydrate_g": 20.1,
+        "fat_g": 0.38,
+        "fiber_g": 7.9
+      }
+    },
+    "edamame": {
+      "name": "Edamame",
+      "fdc_id": 168411,
+      "source_description": "Edamame, frozen, prepared",
+      "serving_state": "Frozen, prepared; edible beans, pods excluded",
+      "source_url": "https://fdc.nal.usda.gov/food-details/168411/nutrients",
+      "per_100g": {
+        "energy_kcal": 121,
+        "protein_g": 11.9,
+        "carbohydrate_g": 8.91,
+        "fat_g": 5.2,
+        "fiber_g": 5.2
+      }
+    },
+    "sweet_potato": {
+      "name": "Sweet potato",
+      "fdc_id": 168483,
+      "source_description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+      "serving_state": "Baked in skin; flesh only, skin excluded, without salt",
+      "source_url": "https://fdc.nal.usda.gov/food-details/168483/nutrients",
+      "per_100g": {
+        "energy_kcal": 90.0,
+        "protein_g": 2.01,
+        "carbohydrate_g": 20.7,
+        "fat_g": 0.15,
+        "fiber_g": 3.3
+      }
+    }
+  },
+  "meals": [
+    {
+      "id": "everyday_balance",
+      "title": "Everyday balance",
+      "ingredients": [
+        {
+          "ingredient_id": "chicken",
+          "name": "Chicken breast",
+          "served_weight_g": 120,
+          "nutrients": {
+            "energy_kcal": 198.0,
+            "protein_g": 37.2,
+            "carbohydrate_g": 0.0,
+            "fat_g": 4.284,
+            "fiber_g": 0.0
+          }
+        },
+        {
+          "ingredient_id": "rice",
+          "name": "Brown rice",
+          "served_weight_g": 150,
+          "nutrients": {
+            "energy_kcal": 184.5,
+            "protein_g": 4.11,
+            "carbohydrate_g": 38.4,
+            "fat_g": 1.455,
+            "fiber_g": 2.4
+          }
+        },
+        {
+          "ingredient_id": "broccoli",
+          "name": "Broccoli",
+          "served_weight_g": 100,
+          "nutrients": {
+            "energy_kcal": 35.0,
+            "protein_g": 2.38,
+            "carbohydrate_g": 7.18,
+            "fat_g": 0.41,
+            "fiber_g": 3.3
+          }
+        },
+        {
+          "ingredient_id": "pepper",
+          "name": "Red bell pepper",
+          "served_weight_g": 100,
+          "nutrients": {
+            "energy_kcal": 28.0,
+            "protein_g": 0.92,
+            "carbohydrate_g": 6.7,
+            "fat_g": 0.2,
+            "fiber_g": 1.2
+          }
+        },
+        {
+          "ingredient_id": "oil",
+          "name": "Olive oil",
+          "served_weight_g": 10,
+          "nutrients": {
+            "energy_kcal": 88.4,
+            "protein_g": 0.0,
+            "carbohydrate_g": 0.0,
+            "fat_g": 10.0,
+            "fiber_g": 0.0
+          }
+        }
+      ],
+      "totals": {
+        "energy_kcal": 533.9,
+        "protein_g": 44.61,
+        "carbohydrate_g": 52.28,
+        "fat_g": 16.349,
+        "fiber_g": 6.9,
+        "food_weight_g": 480
+      },
+      "energy_density_kcal_per_g": 1.1122916666666667,
+      "protein_g_per_100kcal": 8.355497284135605,
+      "difference_from_everyday": {
+        "energy_kcal": {
+          "absolute": 0.0,
+          "percent": 0.0
+        },
+        "protein_g": {
+          "absolute": 0.0,
+          "percent": 0.0
+        },
+        "carbohydrate_g": {
+          "absolute": 0.0,
+          "percent": 0.0
+        },
+        "fat_g": {
+          "absolute": 0.0,
+          "percent": 0.0
+        },
+        "fiber_g": {
+          "absolute": 0.0,
+          "percent": 0.0
+        },
+        "food_weight_g": {
+          "absolute": 0,
+          "percent": 0.0
+        }
+      }
+    },
+    {
+      "id": "more_fuel",
+      "title": "More fuel",
+      "ingredients": [
+        {
+          "ingredient_id": "chicken",
+          "name": "Chicken breast",
+          "served_weight_g": 120,
+          "nutrients": {
+            "energy_kcal": 198.0,
+            "protein_g": 37.2,
+            "carbohydrate_g": 0.0,
+            "fat_g": 4.284,
+            "fiber_g": 0.0
+          }
+        },
+        {
+          "ingredient_id": "rice",
+          "name": "Brown rice",
+          "served_weight_g": 250,
+          "nutrients": {
+            "energy_kcal": 307.5,
+            "protein_g": 6.85,
+            "carbohydrate_g": 64.0,
+            "fat_g": 2.425,
+            "fiber_g": 4.0
+          }
+        },
+        {
+          "ingredient_id": "broccoli",
+          "name": "Broccoli",
+          "served_weight_g": 100,
+          "nutrients": {
+            "energy_kcal": 35.0,
+            "protein_g": 2.38,
+            "carbohydrate_g": 7.18,
+            "fat_g": 0.41,
+            "fiber_g": 3.3
+          }
+        },
+        {
+          "ingredient_id": "pepper",
+          "name": "Red bell pepper",
+          "served_weight_g": 100,
+          "nutrients": {
+            "energy_kcal": 28.0,
+            "protein_g": 0.92,
+            "carbohydrate_g": 6.7,
+            "fat_g": 0.2,
+            "fiber_g": 1.2
+          }
+        },
+        {
+          "ingredient_id": "avocado",
+          "name": "Avocado",
+          "served_weight_g": 70,
+          "nutrients": {
+            "energy_kcal": 112.0,
+            "protein_g": 1.4,
+            "carbohydrate_g": 5.971,
+            "fat_g": 10.29,
+            "fiber_g": 4.69
+          }
+        },
+        {
+          "ingredient_id": "oil",
+          "name": "Olive oil",
+          "served_weight_g": 15,
+          "nutrients": {
+            "energy_kcal": 132.6,
+            "protein_g": 0.0,
+            "carbohydrate_g": 0.0,
+            "fat_g": 15.0,
+            "fiber_g": 0.0
+          }
+        }
+      ],
+      "totals": {
+        "energy_kcal": 813.1,
+        "protein_g": 48.75,
+        "carbohydrate_g": 83.851,
+        "fat_g": 32.609,
+        "fiber_g": 13.19,
+        "food_weight_g": 655
+      },
+      "energy_density_kcal_per_g": 1.2413740458015268,
+      "protein_g_per_100kcal": 5.995572500307465,
+      "difference_from_everyday": {
+        "energy_kcal": {
+          "absolute": 279.20000000000005,
+          "percent": 52.294437160516964
+        },
+        "protein_g": {
+          "absolute": 4.140000000000001,
+          "percent": 9.280430396772022
+        },
+        "carbohydrate_g": {
+          "absolute": 31.570999999999998,
+          "percent": 60.38829380260138
+        },
+        "fat_g": {
+          "absolute": 16.26,
+          "percent": 99.45562419719862
+        },
+        "fiber_g": {
+          "absolute": 6.289999999999999,
+          "percent": 91.15942028985506
+        },
+        "food_weight_g": {
+          "absolute": 175,
+          "percent": 36.45833333333333
+        }
+      }
+    },
+    {
+      "id": "protein_less_energy",
+      "title": "Protein, less energy",
+      "ingredients": [
+        {
+          "ingredient_id": "shrimp",
+          "name": "Shrimp",
+          "served_weight_g": 170,
+          "nutrients": {
+            "energy_kcal": 202.3,
+            "protein_g": 38.76,
+            "carbohydrate_g": 2.584,
+            "fat_g": 2.89,
+            "fiber_g": 0.0
+          }
+        },
+        {
+          "ingredient_id": "rice",
+          "name": "Brown rice",
+          "served_weight_g": 80,
+          "nutrients": {
+            "energy_kcal": 98.4,
+            "protein_g": 2.192,
+            "carbohydrate_g": 20.48,
+            "fat_g": 0.776,
+            "fiber_g": 1.28
+          }
+        },
+        {
+          "ingredient_id": "broccoli",
+          "name": "Broccoli",
+          "served_weight_g": 150,
+          "nutrients": {
+            "energy_kcal": 52.5,
+            "protein_g": 3.57,
+            "carbohydrate_g": 10.77,
+            "fat_g": 0.615,
+            "fiber_g": 4.95
+          }
+        },
+        {
+          "ingredient_id": "zucchini",
+          "name": "Zucchini",
+          "served_weight_g": 150,
+          "nutrients": {
+            "energy_kcal": 22.5,
+            "protein_g": 1.71,
+            "carbohydrate_g": 4.035,
+            "fat_g": 0.54,
+            "fiber_g": 1.5
+          }
+        },
+        {
+          "ingredient_id": "oil",
+          "name": "Olive oil",
+          "served_weight_g": 3,
+          "nutrients": {
+            "energy_kcal": 26.52,
+            "protein_g": 0.0,
+            "carbohydrate_g": 0.0,
+            "fat_g": 3.0,
+            "fiber_g": 0.0
+          }
+        }
+      ],
+      "totals": {
+        "energy_kcal": 402.22,
+        "protein_g": 46.232,
+        "carbohydrate_g": 37.869,
+        "fat_g": 7.821,
+        "fiber_g": 7.73,
+        "food_weight_g": 553
+      },
+      "energy_density_kcal_per_g": 0.7273417721518988,
+      "protein_g_per_100kcal": 11.494207150315747,
+      "difference_from_everyday": {
+        "energy_kcal": {
+          "absolute": -131.67999999999995,
+          "percent": -24.663794718111998
+        },
+        "protein_g": {
+          "absolute": 1.6219999999999999,
+          "percent": 3.6359560636628485
+        },
+        "carbohydrate_g": {
+          "absolute": -14.411000000000001,
+          "percent": -27.56503442999235
+        },
+        "fat_g": {
+          "absolute": -8.528,
+          "percent": -52.16221175607071
+        },
+        "fiber_g": {
+          "absolute": 0.8300000000000001,
+          "percent": 12.028985507246382
+        },
+        "food_weight_g": {
+          "absolute": 73,
+          "percent": 15.208333333333336
+        }
+      }
+    },
+    {
+      "id": "fiber_forward",
+      "title": "Fiber forward",
+      "ingredients": [
+        {
+          "ingredient_id": "lentils",
+          "name": "Lentils",
+          "served_weight_g": 150,
+          "nutrients": {
+            "energy_kcal": 174.0,
+            "protein_g": 13.53,
+            "carbohydrate_g": 30.15,
+            "fat_g": 0.57,
+            "fiber_g": 11.85
+          }
+        },
+        {
+          "ingredient_id": "edamame",
+          "name": "Edamame",
+          "served_weight_g": 100,
+          "nutrients": {
+            "energy_kcal": 121.0,
+            "protein_g": 11.9,
+            "carbohydrate_g": 8.91,
+            "fat_g": 5.2,
+            "fiber_g": 5.2
+          }
+        },
+        {
+          "ingredient_id": "sweet_potato",
+          "name": "Sweet potato",
+          "served_weight_g": 150,
+          "nutrients": {
+            "energy_kcal": 135.0,
+            "protein_g": 3.015,
+            "carbohydrate_g": 31.05,
+            "fat_g": 0.225,
+            "fiber_g": 4.95
+          }
+        },
+        {
+          "ingredient_id": "broccoli",
+          "name": "Broccoli",
+          "served_weight_g": 100,
+          "nutrients": {
+            "energy_kcal": 35.0,
+            "protein_g": 2.38,
+            "carbohydrate_g": 7.18,
+            "fat_g": 0.41,
+            "fiber_g": 3.3
+          }
+        },
+        {
+          "ingredient_id": "oil",
+          "name": "Olive oil",
+          "served_weight_g": 5,
+          "nutrients": {
+            "energy_kcal": 44.2,
+            "protein_g": 0.0,
+            "carbohydrate_g": 0.0,
+            "fat_g": 5.0,
+            "fiber_g": 0.0
+          }
+        }
+      ],
+      "totals": {
+        "energy_kcal": 509.2,
+        "protein_g": 30.825,
+        "carbohydrate_g": 77.29,
+        "fat_g": 11.405,
+        "fiber_g": 25.3,
+        "food_weight_g": 505
+      },
+      "energy_density_kcal_per_g": 1.0083168316831683,
+      "protein_g_per_100kcal": 6.053613511390417,
+      "difference_from_everyday": {
+        "energy_kcal": {
+          "absolute": -24.69999999999999,
+          "percent": -4.62633451957295
+        },
+        "protein_g": {
+          "absolute": -13.785,
+          "percent": -30.90114324142569
+        },
+        "carbohydrate_g": {
+          "absolute": 25.010000000000005,
+          "percent": 47.83856159143076
+        },
+        "fat_g": {
+          "absolute": -4.944000000000001,
+          "percent": -30.240381674720172
+        },
+        "fiber_g": {
+          "absolute": 18.4,
+          "percent": 266.66666666666663
+        },
+        "food_weight_g": {
+          "absolute": 25,
+          "percent": 5.208333333333326
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Illustrative meal scenarios selected for an educational visualization, not prescribed portions or validated healthy-meal standards.",
+    "All gram amounts are edible weights at serving: cooked/drained foods, raw avocado flesh, and oil as served. Do not substitute raw food weights.",
+    "Use the exact preparation labels; boiled broccoli/pepper/zucchini data must not be relabeled steamed or roasted. Edamame is prepared, with cooking method not specified in this record.",
+    "No additional oil, sauce, dressing, or toppings are included. Oil is counted as fully consumed, not oil poured into a pan. Salt is not modeled as an added ingredient.",
+    "Totals are sums of per-100-g reference nutrients multiplied by portion weight / 100. Sum unrounded contributions; round only presentation values.",
+    "Carbohydrate by difference includes fiber; never add fiber to carbohydrate or draw it as another exclusive macro component.",
+    "Energy uses the source energy field. A 4/4/9 macro calculation is an estimate and will not necessarily equal the reported energy; do not force reconciliation.",
+    "Total food weight is not food volume or measured satiety. No claim is made about muscle gain, fat loss, digestive effects, or a complete daily diet.",
+    "These are different constructed recipes, not a controlled feeding study. Fiber-forward has less protein than the baseline and is not a matched-protein swap.",
+    "Fiber-forward intentionally contains a large 25.3 g fiber serving for contrast; it is a high-fiber example, not a universal per-meal target.",
+    "Ingredient composition varies by variety, water uptake, draining and product. SR Legacy is a historical reference, not laboratory analysis of these plates.",
+    "SR Legacy shrimp entry explicitly allows moisture-retaining additives; do not generalize its values to every shrimp product. Fiber is explicitly 0, not imputed.",
+    "No chapter 03 retention percentages or chicken loss coefficients are applied: the chapter 04 ingredients already use cooked reference entries."
+  ]
+}

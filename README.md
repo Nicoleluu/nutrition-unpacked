@@ -106,3 +106,10 @@ One sticky D3 canvas follows Kiribuchi & Kubota (1976), Table 2: raw / 30 / 60 /
 A sticky, responsive SVG replaces the static enzyme/product explorer. Five scroll stages (raw, 0.5, 1, 2, 3 min) reveal synchronized trajectories on separate fixed scales, with shared proportional time positions. Activity remains approximate; sulforaphane retains reported error bars. Animated cursors and clipping are visual transitions, not additional measurements. Exact snapshot values remain visible, and a table supplies all values and reported uncertainties. Keyboard-operable time buttons provide alternate navigation; reduced motion disables transitions. The broccoli sticker and existing palette remain. Vitamin C stays available in a separate expandable section, without implying a shared experiment.
 
 Validated JS syntax, clean diff, mobile visual layout, desktop sticky stage fit, 1-minute and 3-minute values, reverse navigation, PageDown-driven 0.5-minute stage, and no browser console errors.
+
+### Chapter 04 — Your plate
+Four verified cooked-food scenarios power a sticky desktop plate-and-chart stage. Scroll or meal buttons switch the plate, ingredient weights, energy dot matrix and fiber/food-weight rulers. One full dot represents 10 estimated kcal using 4/4/9; partial sectors retain ingredient-level remainders. USDA total energy remains separately labeled. The fixed reference rings use Everyday balance, not the previous meal. Ingredient hover/keyboard focus isolates its contribution. Mobile uses explicit meal buttons and a stacked layout rather than an oversized sticky stage. Motion respects reduced-motion preferences.
+
+The source JSON includes exact USDA IDs, preparation and portions; source links, a totals table and JSON download are available in the chapter. Three new code-authored SVG ingredient illustrations (avocado, lentils, olive oil) supplement the existing photo stickers. Stickers are ingredient identifiers, not depictions of cooked appearance or proportional portions.
+
+Checked syntax/diff, meal values, asset loading, desktop stage fit and scroll transition, mobile meal switching and browser errors.
