@@ -125,26 +125,50 @@ function vitamin(data){
  text(s,465,279,'Vitamin C true retention (%)','chart-small','middle');
 }
 function enzyme(data){
- const records=data.records,times=[0,.5,1,2,3];
- const panels=[{metric:'Relative myrosinase activity',title:'Myrosinase activity',unit:'% of raw activity · approximate',max:100,color:BLUE,top:30},{metric:'Sulforaphane',title:'Sulforaphane',unit:'µmol / 100 g fresh weight',max:3.5,color:RED,top:246}];
- const s=svg('#enzyme-chart',474,'Two aligned steaming-time charts: myrosinase activity and sulforaphane before chewing. Select a measured time to inspect both.');
- const x=d3.scaleLinear().domain([0,3]).range([100,730]);const cursors=[],dots=[];
- panels.forEach(p=>{const g=s.append('g').attr('transform',`translate(0,${p.top})`),rows=records.filter(d=>d.metric===p.metric),y=d3.scaleLinear().domain([0,p.max]).range([143,32]);
- text(g,100,-10,p.title,'chart-label');text(g,100,11,p.unit,'chart-small');
- g.append('g').attr('transform','translate(100,0)').call(d3.axisLeft(y).ticks(4).tickSize(-630)).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('.tick line').attr('stroke','#d7bc95').attr('stroke-opacity',.5));
- g.append('g').attr('transform','translate(0,143)').call(d3.axisBottom(x).tickValues(times).tickFormat(d=>d===0?'Raw':d+' min'));
- g.append('path').datum(rows).attr('d',d3.line().x(d=>x(d.time_min)).y(d=>y(d.value))).attr('fill','none').attr('stroke',p.color).attr('stroke-width',2.5);
- if(p.metric==='Sulforaphane')g.selectAll('.sf-error').data(rows).join('line').attr('x1',d=>x(d.time_min)).attr('x2',d=>x(d.time_min)).attr('y1',d=>y(d.value-d.error_value)).attr('y2',d=>y(d.value+d.error_value)).attr('stroke',p.color).attr('stroke-width',2);
- const dot=g.selectAll('.time-point').data(rows).join('circle').attr('class','time-point').attr('cx',d=>x(d.time_min)).attr('cy',d=>y(d.value)).attr('r',5).attr('fill',CREAM).attr('stroke',p.color).attr('stroke-width',2);dots.push(dot);
- cursors.push(g.append('line').attr('y1',25).attr('y2',143).attr('stroke',INK).attr('stroke-dasharray','3 5').attr('pointer-events','none'));
- const read=text(g,730,11,'','chart-small','end');p.read=read;
- g.append('rect').attr('class','hit-area').attr('x',85).attr('y',25).attr('width',660).attr('height',125).attr('fill','transparent').on('pointermove',function(event){const pos=x.invert(d3.pointer(event,this)[0]);select(times.reduce((a,b)=>Math.abs(b-pos)<Math.abs(a-pos)?b:a));});
+ const times=[0,.5,1,2,3],section=document.querySelector('#broccoli-study'),stage=section.querySelector('.broccoli-stage');
+ const panels=[{metric:'Relative myrosinase activity',title:'Myrosinase activity',unit:'% of raw activity · approximate',max:100,color:BLUE,top:0},{metric:'Sulforaphane',title:'Sulforaphane',unit:'µmol / 100 g fresh weight',max:3.5,color:RED,top:177}];
+ const s=d3.select('#enzyme-chart').append('svg').attr('role','img');s.append('title').text('Myrosinase activity and sulforaphane during steaming, shown on separate scales with shared time.');
+ const x=d3.scaleLinear().domain([0,3]),axis=s.append('g'),axisTitle=text(s,0,383,'Steaming time (min)','','middle');
+ let width=900,current=-1,pending=false;
+ panels.forEach((p,i)=>{
+  p.rows=data.records.filter(r=>r.metric===p.metric);p.y=d3.scaleLinear().domain([0,p.max]).range([145,55]);
+  p.g=s.append('g').attr('transform',`translate(0,${p.top})`);text(p.g,45,16,p.title,'steam-title');text(p.g,45,36,p.unit,'steam-unit');
+  p.read=text(p.g,0,16,'','steam-number','end').attr('fill',p.color);
+  p.grid=p.g.append('g');p.clip=s.append('defs').append('clipPath').attr('id',`steam-clip-${i}`).append('rect').attr('y',-10).attr('height',180);
+  const traces=p.g.append('g').attr('clip-path',`url(#steam-clip-${i})`);
+  p.path=traces.append('path').attr('fill','none').attr('stroke',p.color).attr('stroke-width',2.5).attr('stroke-dasharray','5 4');
+  p.errors=traces.selectAll('.steam-error').data(p.rows.filter(r=>r.error_value!=null)).join('path').attr('class','steam-error').attr('stroke',p.color).attr('stroke-width',1.5).attr('fill','none');
+  p.dots=traces.selectAll('circle').data(p.rows).join('circle').attr('r',4).attr('fill',CREAM).attr('stroke',p.color).attr('stroke-width',2);
+  p.cursor=p.g.append('line').attr('y1',49).attr('y2',145).attr('stroke',p.color).attr('stroke-opacity',.3);
+  p.active=p.g.append('circle').attr('r',7).attr('fill',p.color).attr('stroke',CREAM).attr('stroke-width',2);
  });
- const buttons=d3.select('#steam-time-controls').selectAll('button').data(times).join('button').text(d=>d===0?'Raw':d+' min').on('click',(event,d)=>select(d));
- function select(time){cursors.forEach(c=>c.attr('x1',x(time)).attr('x2',x(time)));dots.forEach(ds=>ds.attr('r',d=>d.time_min===time?7:5).attr('fill',d=>d.time_min===time?INK:CREAM));buttons.attr('aria-pressed',d=>String(d===time));
- const vals=panels.map(p=>{const d=records.find(r=>r.metric===p.metric&&r.time_min===time);p.read.text(p.metric==='Sulforaphane'?`${d.value.toFixed(3)} ± ${d.error_value.toFixed(3)}`:time===3?'No activity reported':`≈ ${d.value}%`);return d;});
- document.querySelector('#steam-readout').textContent=`${time===0?'Raw':time+' min steamed'}: ${time===3?'no myrosinase activity reported':`myrosinase ≈ ${vals[0].value}% of raw`}; sulforaphane ${vals[1].value.toFixed(3)} µmol / 100 g before chewing.`;
- }select(0);
+ const buttons=d3.select('#steam-time-controls').selectAll('button').data(times).join('button').text(t=>t===0?'Raw':t+' min').on('click',(e,t)=>{const g=geometry(),i=times.indexOf(t);window.scrollTo({top:g.top-12+g.range*(i===0?0:(i+.45)/5),behavior:reduced?'instant':'smooth'});});
+ const insights=['Before heating: the reference enzyme activity and the sulforaphane already present.','At 30 seconds, about two-thirds of the enzyme activity remains.','At 1 minute, activity is ≈13%; sulforaphane is highest among these five reported means.','At 2 minutes, little enzyme activity remains; sulforaphane is still present.','At 3 minutes, no enzyme activity was reported. Sulforaphane has not disappeared.'];
+ function render(index,animate=true){
+  current=index;const time=times[index],duration=animate&&!reduced?650:0;x.range([45,width-38]);s.attr('viewBox',`0 0 ${width} 395`);
+  axis.attr('transform','translate(0,337)').call(d3.axisBottom(x).tickValues(times).tickFormat(t=>t===0?'Raw':t));axisTitle.attr('x',(45+width-38)/2);
+  panels.forEach(p=>{
+   const r=p.rows[index];p.read.attr('x',width-12).text(p.metric==='Sulforaphane'?r.value.toFixed(3):time===3?'0%*':`≈${r.value}%`);
+   p.grid.attr('transform','translate(45,0)').call(d3.axisLeft(p.y).tickValues(p.max===100?[0,50,100]:[0,1,2,3]).tickSize(-(width-83))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('.tick line').attr('stroke','#d7bc95').attr('stroke-opacity',.4));
+   p.path.attr('d',d3.line().x(d=>x(d.time_min)).y(d=>p.y(d.value))(p.rows));
+   p.errors.attr('d',d=>{const a=x(d.time_min),lo=p.y(d.value-d.error_value),hi=p.y(d.value+d.error_value);return `M${a},${lo}V${hi}M${a-4},${lo}h8M${a-4},${hi}h8`;});
+   p.dots.attr('cx',d=>x(d.time_min)).attr('cy',d=>p.y(d.value));
+   p.clip.interrupt().transition().duration(duration).ease(d3.easeCubicInOut).attr('width',x(time)+8);
+   p.cursor.interrupt().transition().duration(duration).ease(d3.easeCubicInOut).attr('x1',x(time)).attr('x2',x(time));
+   p.active.interrupt().transition().duration(duration).ease(d3.easeCubicInOut).attr('cx',x(time)).attr('cy',p.y(r.value));
+  });
+  buttons.attr('aria-pressed',t=>String(t===time));document.querySelector('#steam-time-label').textContent=time===0?'Raw · before steaming':`${time} min steamed`;
+  document.querySelector('#steam-readout').textContent=insights[index];
+  s.attr('aria-label',`${time} min: myrosinase approximately ${panels[0].rows[index].value}% of raw; sulforaphane ${panels[1].rows[index].value} µmol per 100 g fresh weight. At 3 minutes, zero means no activity reported.`);
+ }
+ function geometry(){return {top:section.getBoundingClientRect().top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
+ function update(){pending=false;const g=geometry(),progress=Math.max(0,Math.min(1,(scrollY-g.top+12)/g.range));d3.select('.broccoli-progress span').style('width',progress*100+'%');const index=Math.min(4,Math.floor(progress*5));if(index!==current)render(index);}
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
+ new ResizeObserver(entries=>{const w=Math.round(entries[0].contentRect.width);if(w&&w!==width){width=w;render(current<0?0:current,false);}schedule();}).observe(document.querySelector('#enzyme-chart'));
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+ const table=d3.select('#broccoli-values').append('table');table.append('caption').text('Reported values at each sampling time');table.append('thead').append('tr').selectAll('th').data(['Time (min)','Activity (% raw, ≈)','Sulforaphane (µmol / 100 g) ±']).join('th').attr('scope','col').text(d=>d);
+ table.append('tbody').selectAll('tr').data(times).join('tr').selectAll('td').data((t,i)=>[t,panels[0].rows[i].value,`${panels[1].rows[i].value.toFixed(3)} ± ${panels[1].rows[i].error_value.toFixed(3)}`]).join('td').text(d=>d);
+ render(0,false);update();
 }
 function tables(d){const container=d3.select('#cook-tables');function table(title,headers,rows){const t=container.append('table');t.append('caption').text(title);t.append('thead').append('tr').selectAll('th').data(headers).join('th').attr('scope','col').text(v=>v);t.append('tbody').selectAll('tr').data(rows).join('tr').selectAll('td').data(r=>r).join('td').text(v=>v);}
  table('Chicken · normalized from study means',['Method','Raw (g)','Cooked (g)','Loss (g)'],d.chicken.records.map(r=>[r.method,100,n(100-r.loss),r.loss]));

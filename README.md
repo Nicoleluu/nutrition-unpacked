@@ -101,3 +101,8 @@ Verified one SVG, all three units/value pairs, separate GI source, PageDown-trig
 
 ### Sweet potato measured roasting series (replaces metric-switching view)
 One sticky D3 canvas follows Kiribuchi & Kubota (1976), Table 2: raw / 30 / 60 / 90 min = 69.4 / 61.4 / 61.3 / 53.8% moisture. A fixed 100% composition column and accumulating time-series points share the percentage scale. Scroll or time buttons select measured snapshots; transitions do not invent intermediate observations. Water fraction is not cooked weight or water mass lost. The historical cut-portion protocol, missing error estimates and source are visible beside the chart and in an accessible table. Earlier energy/GI datasets remain archived in JSON but are not plotted in this view.
+
+### Broccoli steaming scroll study
+A sticky, responsive SVG replaces the static enzyme/product explorer. Five scroll stages (raw, 0.5, 1, 2, 3 min) reveal synchronized trajectories on separate fixed scales, with shared proportional time positions. Activity remains approximate; sulforaphane retains reported error bars. Animated cursors and clipping are visual transitions, not additional measurements. Exact snapshot values remain visible, and a table supplies all values and reported uncertainties. Keyboard-operable time buttons provide alternate navigation; reduced motion disables transitions. The broccoli sticker and existing palette remain. Vitamin C stays available in a separate expandable section, without implying a shared experiment.
+
+Validated JS syntax, clean diff, mobile visual layout, desktop sticky stage fit, 1-minute and 3-minute values, reverse navigation, PageDown-driven 0.5-minute stage, and no browser console errors.
