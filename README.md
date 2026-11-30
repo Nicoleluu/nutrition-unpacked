@@ -2,6 +2,10 @@
 
 An English interactive nutrition storytelling project: **Is your food giving you the nutrients you think it is?**
 
+## Homepage style studies
+
+`directions.html` offers three switchable editorial treatments: Tomato table (Fraunces), Aubergine atelier (Cormorant Garamond), and Blue plate special (Archivo Black), all with DM Sans body text. The original SVG overhead table illustration uses theme-aware colors, with the existing photographic food stickers. Google Fonts are self-hosted with their OFL licenses in `assets/fonts/`. The primary prototype remains at `index.html`.
+
 ## Current status
 
 Homepage and chapter 02 interactive design preview, not the finished four-chapter story. The preview includes three photographic ingredients for classification and nine raw/uncooked USDA food records for prediction and D3 ranking. Colors and typography are provisional.
