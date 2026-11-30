@@ -95,15 +95,7 @@ $('#check-sort').onclick=()=>{
   say(`${correct} of ${foods.length} matched this project’s meal-planning groups. ${changed.length ? 'Re-grouped: '+changed.join(', ')+'.' : 'All groups matched.'} The trays now show the reference grouping.`);
   $('#continue').focus({preventScroll:true});
 };
-function panel(rank) {
-  if(!dataset)return;
-  $('#sort-panel').hidden=rank;$('#rank-panel').hidden=!rank;
-  $('#step-sort').classList.toggle('active',!rank);$('#step-rank').classList.toggle('active',rank);
-  $('#step-sort').setAttribute('aria-pressed',String(!rank));$('#step-rank').setAttribute('aria-pressed',String(rank));
-  if(rank)renderRank();
-}
-$('#step-sort').onclick=()=>panel(false);$('#step-rank').onclick=()=>panel(true);
-$('#continue').onclick=()=>{panel(true);$('#rank-panel').scrollIntoView({block:'start',behavior:'instant'});};
+$('#continue').onclick=()=>$('#rank-panel').scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 function moveGuess(id,to) {
   const round=current(),from=round.order.indexOf(id);if(from<0||to<0||to>=round.order.length)return;
   round.order.splice(from,1);round.order.splice(to,0,id);renderGuess();showFeature(foodById(id),false);
@@ -174,7 +166,7 @@ function drawChart() {
   showFeature(sorted[0],true);
 }
 $$('[data-category]').forEach(button=>button.onclick=()=>{if(dataset){category=button.dataset.category;renderRank();}});
-$('#reveal').onclick=()=>{if(dataset){current().revealed=true;renderRank();$('#chart-readout').textContent='Data revealed. The same nine foods are now ordered by reported nutrient content.';$('#rank-panel').scrollIntoView({block:'start',behavior:'instant'});}};
+$('#reveal').onclick=()=>{if(dataset){current().revealed=true;renderRank();$('#chart-readout').textContent='Data revealed. The same nine foods are now ordered by reported nutrient content.';$('.ranking-board').scrollIntoView({block:'start',behavior:'instant'});}};
 $('#try-again').onclick=()=>{current().revealed=false;renderRank();};
 fetch('data/chapter-02.json').then(response=>{if(!response.ok)throw Error('Dataset unavailable');return response.json();}).then(data=>{
   if(!window.d3)throw Error('Chart library unavailable');
@@ -183,7 +175,7 @@ fetch('data/chapter-02.json').then(response=>{if(!response.ok)throw Error('Datas
   foods=Array.from({length:9},(_,i)=>byGroup.map((group,j)=>group[(i*4+j*2)%9])).flat();
   if(foods.length!==27||new Set(foods.map(food=>food.id)).size!==27)throw Error('Incomplete food collection');
   categories.forEach(cat=>{const group=data.groups[cat].foods;rounds[cat]={order:[...group].sort((a,b)=>name(a).localeCompare(name(b))).map(food=>food.id),revealed:false};});
-  $('#load-status').hidden=true;$('#sort-panel').hidden=false;$('#step-rank').disabled=false;renderSort();
+  $('#load-status').hidden=true;$('#sort-panel').hidden=false;$('#rank-panel').hidden=false;renderSort();renderRank();
 }).catch(error=>{$('#load-status').textContent='The ingredients could not load. Please refresh to try again.';console.error(error);});
 
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(dataset&&!$('#rank-panel').hidden&&current().revealed)drawChart();},150);});

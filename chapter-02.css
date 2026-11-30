@@ -4,3 +4,19 @@
 @media(max-width:650px){.explore{padding:45px 5%}.explore .chapter-intro h2{font-size:40px}.explore .chapter-intro p:last-child{font-size:15px}.explore .chapter-number{width:40px;height:40px;min-width:40px;font-size:17px}.explore .activity-head{align-items:start;flex-direction:column;gap:8px}.explore .steps button{font-size:15px}.explore .basis{padding:0;font-size:12px;text-align:left}.explore .task-title h3{font-size:27px}.explore .task-title p{font-size:14px}.explore .worktop{display:flex;flex-direction:column}.pantry{width:100%;padding:12px 8px}.explore .food-rack{grid-template-columns:repeat(4,minmax(0,1fr));min-height:280px;max-height:360px}.explore .food-token img{height:65px}.explore .food-token span{font-size:12px;min-height:30px}.explore .trays{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}.explore .tray{padding:10px 5px;min-height:140px;border-radius:14px}.tray-heading{font-size:16px;padding:6px 4px;letter-spacing:-.04em;gap:2px}.tray-count{font-size:11px}.explore .tray-foods{grid-template-columns:repeat(2,minmax(0,1fr))}.explore .tray-foods .food-token img{height:42px}.explore .tray-foods .food-token span{font-size:10px;min-height:24px}.explore .tray-foods:empty:after{font-size:12px}.sort-progress{gap:12px}.sort-progress progress{width:75px}.explore .pantry-heading h4{font-size:21px}.explore .activity-footer>div{justify-content:end}.explore .ranking-copy{grid-template-columns:1fr 100px;gap:0 12px}.explore .ranking-copy h3{font-size:30px;max-width:none}.explore .ranking-copy>p:not(.small-intro){font-size:14px}.explore .ranking-sticker{height:110px}.explore #feature-caption{font-size:12px}.explore .group-tabs{gap:20px}.explore .group-tabs button{font-size:15px}.fixed-basis{font-size:13px}.explore .ranking-board{padding:18px 12px}.explore #guess-list li{gap:7px;font-size:14px;min-height:70px}.explore #guess-list img{width:60px;height:60px}.explore .move-controls{gap:2px}.explore .move-controls button{width:32px;height:36px}.explore .prediction-position{min-width:13px;font-size:12px}.explore .board-top{font-size:14px}.explore .board-top>span:last-child{max-width:130px;font-size:11px}.explore #chart{overflow-x:auto}.explore #chart svg{width:100%;max-width:100%}.explore .board-bottom{flex-wrap:wrap}.explore .finding{flex-direction:column;gap:10px}.explore .finding p{font-size:15px}}
 
 .explore .details caption{text-align:left;margin-bottom:10px}.explore .ranking-board{scroll-margin-top:25px}
+
+/* Sequential story: both activities stay in the document flow. */
+.explore .chapter-basis{padding:0 0 20px;border-bottom:1px solid var(--line);text-align:left}
+.explore #sort-panel{scroll-margin-top:35px}
+.explore #rank-panel{margin-top:90px;padding-top:55px;border-top:1px solid var(--line);scroll-margin-top:25px}
+.ranking-transition{display:grid;grid-template-columns:1fr 1fr;column-gap:65px;align-items:start;margin-bottom:45px}
+.explore .ranking-transition .small-intro{grid-column:1/-1;margin:0 0 18px}
+.explore .ranking-transition h3{grid-row:2/4;font-size:clamp(38px,4.8vw,65px);line-height:1.06;letter-spacing:-.045em;color:var(--deep);margin:0}
+.ranking-transition>p:not(.small-intro){font-size:18px;max-width:430px;margin:0 0 20px}
+.ranking-transition>a{font-size:14px;width:max-content}
+.chart-stage{display:grid;aspect-ratio:700/755;min-height:693px}
+.chart-stage>*{grid-area:1/1;min-width:0}
+.explore .chart-stage #guess-list{display:flex;flex-direction:column;align-self:stretch}
+.explore .chart-stage #guess-list li{flex:1}
+.explore .chart-stage #chart{align-self:start}
+@media(max-width:650px){.explore #rank-panel{margin-top:55px;padding-top:38px}.ranking-transition{display:block;margin-bottom:30px}.explore .ranking-transition h3{font-size:40px;margin-bottom:22px}.ranking-transition>p:not(.small-intro){font-size:16px}.chart-stage{aspect-ratio:auto;min-height:962px}}
