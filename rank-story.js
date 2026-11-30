@@ -49,7 +49,7 @@ function renderRank(){
 }
 function updateRevealControls(){
   $('#reveal-all').disabled=revealBusy;$('#reveal-all').hidden=distributionRevealed;$('#edit-estimates').hidden=!distributionRevealed;
-  $('.ranking-tools p').textContent=distributionRevealed?'Your prediction is shown in pale gray. Tomato-red dots show the real data. Each dot = 1 g. Gray › at the right edge means your prediction exceeded that chart’s axis; hover for the original value.':'Five foods per group. Drag to rank and adjust the gaps. Higher means more per 100 g. Starting positions are guesses, not actual values.';
+  $('.ranking-tools p').textContent=distributionRevealed?'Your prediction is shown in pale gray. Tomato-red dots show the real data. Each dot = 1 g. Predictions and real data use the same calorie scale; partial fills preserve decimals.':'Five foods per group. Drag to rank and adjust the gaps. Higher means more per 100 g. Starting positions are guesses, not actual values.';
   $('#reveal-status').textContent=distributionRevealed?'Your predictions are preserved in hollow dots. Select a food to compare exact values.':'Reveal whenever you are ready. Both columns update the chart immediately.';
 }
 function selectFood(id){category=foodById(id).category;current().selected=id;profileSelected=[id];renderPrediction();drawRankChart();if(distributionRevealed)drawComparison();}
@@ -101,13 +101,13 @@ function drawRankChart(){
     const host=$('#swarm-'+cat);if(!host)return;
     const compact=compactWorkspace(),r=rounds[cat],width=Math.max(compact?480:760,host.clientWidth),height=compact?185:400,base=compact?94:220,top=compact?12:30;
     const nutrientMax=cat==='Protein'?30:12,unit=1;
-    const energy=Object.fromEntries(Object.entries(r.steps.energy.estimates).map(([id,v])=>[id,v*4])),nutrients=Object.fromEntries(Object.entries(r.steps.nutrient.estimates).map(([id,v])=>[id,v/100*nutrientMax]));
-    const oldX=f=>r.snapshot.energy[f.id]*4,oldY=f=>r.snapshot.nutrient[f.id]/100*nutrientMax;
+    const axisMax=cat==='Protein'?300:cat==='Vegetables'?100:400;
+    const energy=Object.fromEntries(Object.entries(r.steps.energy.estimates).map(([id,v])=>[id,v/100*axisMax])),nutrients=Object.fromEntries(Object.entries(r.steps.nutrient.estimates).map(([id,v])=>[id,v/100*nutrientMax]));
+    const oldX=f=>r.snapshot.energy[f.id]/100*axisMax,oldY=f=>r.snapshot.nutrient[f.id]/100*nutrientMax;
     const nutrientKey=group.metric+'_g_per_100g',maxEnergy=d3.max(group.foods,f=>f.energy_kcal_per_100g),maxNutrient=d3.max(group.foods,f=>f[nutrientKey]);
     const actualX=f=>f.energy_kcal_per_100g,actualY=f=>f[nutrientKey];
     const ex=f=>distributionRevealed?actualX(f):energy[f.id],ny=f=>distributionRevealed?actualY(f):nutrients[f.id];
     const hasHeight=true;
-    const axisMax=distributionRevealed?(cat==='Protein'?300:cat==='Vegetables'?100:400):400;
     const x=d3.scaleLinear().domain([0,axisMax]).clamp(true).range([70,width-(compact?22:65)]),y=d3.scaleLinear().domain([0,nutrientMax]).range([base,top]);
     const svg=d3.select(host).selectAll('svg').data([0]).join('svg').attr('viewBox',`0 0 ${width} ${height}`).attr('role','group').attr('aria-label',`${cat}: ${distributionRevealed?'actual and predicted':'predicted'} kcal per 100 g horizontally, grams of ${group.metric} per 100 g vertically.`);svg.selectAll('*').remove();
     svg.append('g').attr('class','distribution-axis').attr('transform',`translate(0,${base})`).call(d3.axisBottom(x).ticks(5));
@@ -140,7 +140,6 @@ function drawRankChart(){
         if(revealMotion&&!reduceMotion())dots.attr('transform',j=>`translate(${x(oldX(f))},${circleY(Math.min(j,Math.max(0,oldCount-1)))})`).transition().duration(1100).attr('transform',j=>`translate(${x(actualX(f))},${circleY(j)})`);
       }
       g.append('circle').attr('class','stack-anchor').attr('cx',x(ex(f))).attr('cy',base).attr('r',4).attr('fill',hasHeight?'#fff':color).attr('stroke',color);
-      if(distributionRevealed&&oldX(f)>axisMax){g.append('text').attr('class','overflow-prediction').attr('x',x(axisMax)+4).attr('y',y(oldY(f))).attr('fill','#98a2ac').attr('font-size',12).text('›').append('title').text(`${name(f)} prediction: ${fmt(oldX(f))} kcal (beyond ${axisMax} kcal axis)`);}
       const label=labels.get(f.id);g.append('path').attr('d',`M${x(ex(f))},${base+5} L${label.x},${label.y-12}`).attr('stroke',active?'#b43c2a':'#d3d9df').attr('opacity',active?.8:.35).attr('fill','none');
       g.append('text').attr('class','food-direct-label').attr('x',label.x).attr('y',label.y).attr('text-anchor',label.anchor).attr('font-size',compact?12:13).attr('font-weight',400).style('paint-order','stroke').style('stroke','#fff7e8').style('stroke-width','3px').style('stroke-linejoin','round').text(name(f));
       if(distributionRevealed)g.append('text').attr('class','actual-direct-value').attr('x',label.x).attr('y',label.y+17).attr('text-anchor','middle').attr('fill','#b43c2a').attr('font-size',12).text(`${fmt(actualX(f))} kcal · ${fmt(actualY(f))} g ${group.metric}`);
