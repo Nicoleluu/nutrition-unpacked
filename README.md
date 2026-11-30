@@ -91,3 +91,9 @@ Validation: JS syntax and diff checks; browser rendering, assets, replay, time s
 The chicken band diagram is replaced by a sticky, reversible scroll-driven particle allocation. Each complete circle represents 1 g; the fractional boundary circle is split into complementary sectors so cooked and lost weights sum to 100 g. Particle positions follow staggered curved paths, not experimental time or evaporation rates. Final results remain 88.3/11.7 g (sous vide) and 73.5/26.5 g (roasted). Start/results buttons offer keyboard navigation; reduced-motion preferences use endpoint states. On small screens, the two equal-scale diagrams can be swiped horizontally.
 
 Verified initial 100/0 values, final measured values, intermediate 89.1/10.9 and 75.2/24.8 allocations, reverse scrolling, mobile width/height, and no console errors. Other chapter 03 graphics are unchanged.
+
+
+### Sweet potato scroll comparison
+A single sticky SVG replaces the composition waffle and separate GI plot. Scroll stages switch energy (0–200 kcal/100 g), water (0–100 g/100 g), and GI (0–100 index). Persistent steamed/baked markers animate between positions; labels hide during repositioning and return with exact reported values. GI adds SEM bars and a separate-study label/source. No interpolated nutrient values are presented as measurements. Three accessible navigation buttons scroll to stages; reduced motion removes transitions. Expandable prose retains all results and limits.
+
+Verified one SVG, all three units/value pairs, separate GI source, PageDown-triggered water stage, reverse navigation, mobile label spacing and desktop stage fit.
