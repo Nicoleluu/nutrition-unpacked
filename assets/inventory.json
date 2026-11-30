@@ -1,0 +1,191 @@
+[
+  {
+    "food": "White rice",
+    "category": "Staples",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Brown rice",
+    "category": "Staples",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Rolled oats",
+    "category": "Staples",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Quinoa",
+    "category": "Staples",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Potato",
+    "category": "Staples",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Sweet potato",
+    "category": "Staples",
+    "status": "processed_prototype",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Whole-wheat bread",
+    "category": "Staples",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "as sold"
+  },
+  {
+    "food": "Taro",
+    "category": "Staples",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Whole-wheat pasta",
+    "category": "Staples",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Chicken breast",
+    "category": "Protein foods",
+    "status": "processed_prototype",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Chicken thigh",
+    "category": "Protein foods",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Beef ribeye",
+    "category": "Protein foods",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Salmon",
+    "category": "Protein foods",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Whole egg",
+    "category": "Protein foods",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Edamame",
+    "category": "Protein foods",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Ground beef 90/10",
+    "category": "Protein foods",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Lamb loin",
+    "category": "Protein foods",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Shrimp",
+    "category": "Protein foods",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Broccoli",
+    "category": "Vegetables",
+    "status": "processed_prototype",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Cauliflower",
+    "category": "Vegetables",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Spinach",
+    "category": "Vegetables",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Carrot",
+    "category": "Vegetables",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Zucchini",
+    "category": "Vegetables",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Red bell pepper",
+    "category": "Vegetables",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Green cabbage",
+    "category": "Vegetables",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Green beans",
+    "category": "Vegetables",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  },
+  {
+    "food": "Asparagus",
+    "category": "Vegetables",
+    "status": "not_sourced",
+    "required_view": "top-down",
+    "state": "raw / uncooked"
+  }
+]

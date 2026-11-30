@@ -1,0 +1,47 @@
+[
+  {
+    "id": "chicken-breast",
+    "name": "Chicken breast",
+    "author": "kakyusei",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Raw_chicken_slices.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "accessed": "2026-11-30",
+    "original": "assets/originals/chicken-breast.jpg",
+    "sticker": "assets/food/chicken-breast.png",
+    "status": "processed_prototype",
+    "edit": "Built-in imagegen: background extraction, subject isolation, white contour. Generative edit; not a pixel-exact clipping mask.",
+    "visual_review": "Oblique overhead view; cluster rather than single fillet. Needs final angle consistency review."
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "author": "Alabama Extension / Margaret Barse",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cut_Broccoli.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Cut_Broccoli.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "accessed": "2026-11-30",
+    "original": "assets/originals/broccoli.jpg",
+    "sticker": "assets/food/broccoli.png",
+    "status": "processed_prototype",
+    "edit": "Built-in imagegen: background extraction, subject isolation, white contour. Generative edit; not a pixel-exact clipping mask.",
+    "visual_review": "Oblique overhead view, not strict 90-degree top-down. Selected foreground floret."
+  },
+  {
+    "id": "sweet-potato",
+    "name": "Sweet potato",
+    "author": "Photographer not identified on PxHere",
+    "source_url": "https://pxhere.com/en/photo/1159986",
+    "download_url": "https://c.pxhere.com/photos/c7/ac/sweet_food_meal_potato_potatoes_vegetable_vegetarian_fresh-1159986.jpg!d",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "accessed": "2026-11-30",
+    "original": "assets/originals/sweet-potato-orange.jpg",
+    "sticker": "assets/food/sweet-potato.png",
+    "status": "processed_prototype",
+    "edit": "Built-in imagegen: background extraction, subject isolation, white contour. Generative edit; not a pixel-exact clipping mask.",
+    "visual_review": "Oblique view; cultivar and flesh color not established. Representative illustration only; replace if strict overhead view required."
+  }
+]
