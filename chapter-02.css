@@ -68,3 +68,6 @@
 
 /* Quiet ranking surface; focus outlines and dragging remain visible. */
 .free-rank-board .free-food.active,.prediction-row.active{background:transparent}.free-rank-board .free-food{background:transparent}.compact-readout{display:none}.workspace-rankings .free-rank-board{background:none;border-bottom:0}.workspace-rankings .rank-index{color:#9c8d7e}.workspace-charts .stack-food .food-direct-label{font-weight:400}
+
+/* Five-food comparison: give the charts the larger share without shrinking labels. */
+@media(min-width:1200px){#rank-chart{grid-template-columns:minmax(570px,43fr) minmax(600px,57fr);gap:24px}.workspace-rankings{gap:10px}.workspace-rankings .prediction-column{padding-right:7px}.free-rank-board .free-food img{width:30px;height:36px}.free-rank-board .free-food .food-name{font-size:12px;line-height:1.2}.workspace-charts .food-direct-label{font-size:12px}.workspace-charts{gap:26px}.dual-rankings .free-rank-board{height:clamp(420px,calc(100dvh - 230px),530px)}}

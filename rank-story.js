@@ -4,10 +4,12 @@ const profileColors=['#ae3827','#236e82'];
 let distributionRevealed=false,revealMotion=false;
 let profileAll=false, profileSelected=[], profileRanges={}, profileHover=null, rankingDrag=false;
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function rankGroup(){return dataset.groups[category].foods;}
+const rankingSelection={Protein:['chicken-breast','shrimp','beef-ribeye','whole-egg','edamame'],Vegetables:['carrot','green-beans','broccoli','cauliflower','zucchini'],Staples:['sweet-potato','taro','whole-wheat-bread','white-rice','rolled-oats']};
+function rankingFoods(cat){return dataset.groups[cat].foods.filter(f=>rankingSelection[cat].includes(f.id));}
+function rankGroup(){return rankingFoods(category);}
 let dotsPaused=false;
 function initRankStory(){
-  profileAll=true;Object.values(rounds).forEach(r=>{r.steps={};for(const step of ['energy','nutrient']){const state={order:d3.shuffle([...r.order]),confirmed:false,adjusted:false};state.positions=Object.fromEntries(state.order.map((id,i)=>[id,30+i*64]));syncPositionEstimates(state);r.steps[step]=state;}r.revealed=false;r.selected=r.steps.energy.order[0];});
+  profileAll=true;Object.entries(rounds).forEach(([cat,r])=>{r.order=rankingFoods(cat).map(f=>f.id);r.steps={};for(const step of ['energy','nutrient']){const state={order:d3.shuffle([...r.order]),confirmed:false,adjusted:false};state.positions=Object.fromEntries(state.order.map((id,i)=>[id,30+i*128]));syncPositionEstimates(state);r.steps[step]=state;}r.revealed=false;r.selected=r.steps.energy.order[0];});
   $('#reveal-all').onclick=()=>{distributionRevealed=true;Object.values(rounds).forEach(r=>{r.revealed=true;r.snapshot={energy:{...r.steps.energy.estimates},nutrient:{...r.steps.nutrient.estimates}};});revealMotion=true;renderRank();revealMotion=false;};
   $('#edit-estimates').onclick=()=>{distributionRevealed=false;Object.values(rounds).forEach(r=>r.revealed=false);renderRank();};
   $('#all-foods').onclick=()=>{profileAll=!profileAll;profileRanges={};profileSelected=profileSelected.filter(id=>profileFoods().some(f=>f.id===id));drawComparison();};
@@ -74,7 +76,7 @@ function renderPrediction(){
 function drawRankChart(){
   if(!dataset)return;
   categoryOrder.forEach(cat=>['energy','nutrient'].forEach(step=>{if($('#prediction-'+cat+'-'+step))positionFoodElements(cat,step);}));
-  Object.entries(dataset.groups).forEach(([cat,group])=>{
+  Object.entries(dataset.groups).forEach(([cat,sourceGroup])=>{const group={...sourceGroup,foods:rankingFoods(cat)};
     const host=$('#swarm-'+cat);if(!host)return;
     const compact=compactWorkspace(),r=rounds[cat],width=Math.max(compact?480:760,host.clientWidth),height=compact?185:400,base=compact?94:220,top=compact?12:30;
     const nutrientMax=cat==='Protein'?30:12,unit=1;
@@ -91,11 +93,13 @@ function drawRankChart(){
     svg.append('text').attr('class','distribution-unit').attr('x',width/2).attr('y',compact?123:258).attr('text-anchor','middle').text('Calories (kcal / 100 g) →');
     const ordered=[...group.foods].sort((a,b)=>ex(a)-ex(b)),labels=new Map();
     const labelTop=base+48;
-    const labelXs=ordered.map(f=>x(ex(f)));
-    for(let i=1;i<labelXs.length;i++)labelXs[i]=Math.max(labelXs[i],labelXs[i-1]+16);
-    if(labelXs.at(-1)>width-22){labelXs[labelXs.length-1]=width-22;for(let i=labelXs.length-2;i>=0;i--)labelXs[i]=Math.min(labelXs[i],labelXs[i+1]-16);}
-    ordered.forEach((f,i)=>labels.set(f.id,{x:labelXs[i],y:labelTop,anchor:'end'}));
-    svg.attr('viewBox',`0 0 ${width} ${labelTop+105}`);
+    const measure=document.createElement('canvas').getContext('2d');measure.font=`${compact?12:13}px "DM Sans"`;
+    const widths=ordered.map(f=>measure.measureText(name(f)).width+12),labelXs=ordered.map(f=>x(ex(f)));
+    labelXs[0]=Math.max(labelXs[0],widths[0]/2+6);
+    for(let i=1;i<labelXs.length;i++)labelXs[i]=Math.max(labelXs[i],labelXs[i-1]+(widths[i-1]+widths[i])/2+6);
+    if(labelXs.at(-1)>width-widths.at(-1)/2-6){labelXs[labelXs.length-1]=width-widths.at(-1)/2-6;for(let i=labelXs.length-2;i>=0;i--)labelXs[i]=Math.min(labelXs[i],labelXs[i+1]-(widths[i]+widths[i+1])/2-6);}
+    ordered.forEach((f,i)=>labels.set(f.id,{x:labelXs[i],y:labelTop,anchor:'middle'}));
+    svg.attr('viewBox',`0 0 ${width} ${labelTop+22}`);
     const show=()=>{};
     const groups=svg.append('g').selectAll('g').data(group.foods).join('g').attr('class','stack-food').attr('role','button').attr('tabindex',0).attr('aria-label',f=>`${name(f)}, ${distributionRevealed?'actual':'estimated'} ${fmt(ex(f))} kcal per 100 g${hasHeight?', '+group.metric+' '+fmt(ny(f))+' g per 100 g':''}`).on('mouseenter',function(_,f){show(f);d3.select(this).raise();}).on('mouseleave',()=>show(foodById(r.selected))).on('focus',(_,f)=>show(f)).on('click',(_,f)=>selectFood(f.id)).on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectFood(f.id);}});
     groups.each(function(f){
@@ -106,7 +110,7 @@ function drawRankChart(){
       if(hasHeight){const dots=g.selectAll('.stack-dot').data(d3.range(count)).join('circle').attr('class','stack-dot').style('--worm-delay',j=>`${-j*.16-group.foods.indexOf(f)*.37}s`).style('--worm-duration',`${2.8+group.foods.indexOf(f)%4*.3}s`).attr('cx',x(ex(f))).attr('cy',circleY).attr('r',compact?1.4:2.6).attr('fill',color).attr('opacity',active?1:.65);if(revealMotion&&!reduceMotion())dots.attr('cx',x(oldX(f))).attr('cy',j=>circleY(Math.min(j,Math.max(0,oldCount-1)))).attr('opacity',0.2).transition().duration(1100).attr('cx',x(actualX(f))).attr('cy',circleY).attr('opacity',active?1:.65);}
       g.append('circle').attr('class','stack-anchor').attr('cx',x(ex(f))).attr('cy',base).attr('r',4).attr('fill',hasHeight?'#fff':color).attr('stroke',color);
       const label=labels.get(f.id);g.append('path').attr('d',`M${x(ex(f))},${base+5} L${label.x},${label.y-12}`).attr('stroke',active?'#b43c2a':'#d3d9df').attr('opacity',active?.8:.35).attr('fill','none');
-      g.append('text').attr('class','food-direct-label').attr('x',label.x).attr('y',label.y).attr('text-anchor',label.anchor).attr('font-size',compact?11:13).attr('font-weight',400).attr('transform',`rotate(-55 ${label.x} ${label.y})`).style('paint-order','stroke').style('stroke','#fff7e8').style('stroke-width','3px').style('stroke-linejoin','round').text(name(f));
+      g.append('text').attr('class','food-direct-label').attr('x',label.x).attr('y',label.y).attr('text-anchor',label.anchor).attr('font-size',compact?12:13).attr('font-weight',400).style('paint-order','stroke').style('stroke','#fff7e8').style('stroke-width','3px').style('stroke-linejoin','round').text(name(f));
     });
   });
 }
