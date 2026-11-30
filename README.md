@@ -97,3 +97,7 @@ Verified initial 100/0 values, final measured values, intermediate 89.1/10.9 and
 A single sticky SVG replaces the composition waffle and separate GI plot. Scroll stages switch energy (0–200 kcal/100 g), water (0–100 g/100 g), and GI (0–100 index). Persistent steamed/baked markers animate between positions; labels hide during repositioning and return with exact reported values. GI adds SEM bars and a separate-study label/source. No interpolated nutrient values are presented as measurements. Three accessible navigation buttons scroll to stages; reduced motion removes transitions. Expandable prose retains all results and limits.
 
 Verified one SVG, all three units/value pairs, separate GI source, PageDown-triggered water stage, reverse navigation, mobile label spacing and desktop stage fit.
+
+
+### Sweet potato measured roasting series (replaces metric-switching view)
+One sticky D3 canvas follows Kiribuchi & Kubota (1976), Table 2: raw / 30 / 60 / 90 min = 69.4 / 61.4 / 61.3 / 53.8% moisture. A fixed 100% composition column and accumulating time-series points share the percentage scale. Scroll or time buttons select measured snapshots; transitions do not invent intermediate observations. Water fraction is not cooked weight or water mass lost. The historical cut-portion protocol, missing error estimates and source are visible beside the chart and in an accessible table. Earlier energy/GI datasets remain archived in JSON but are not plotted in this view.

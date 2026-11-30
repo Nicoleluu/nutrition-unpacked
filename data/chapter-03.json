@@ -6,12 +6,12 @@
       {
         "method": "Sous vide",
         "loss": 11.7,
-        "protocol": "60\u00b0C water bath \u00b7 120 min"
+        "protocol": "60°C water bath · 120 min"
       },
       {
         "method": "Roasted",
         "loss": 26.5,
-        "protocol": "180\u00b0C oven \u00b7 to 71\u00b0C core"
+        "protocol": "180°C oven · to 71°C core"
       }
     ]
   },
@@ -49,18 +49,18 @@
         "method": "Steamed",
         "value": 63,
         "sem": 3.6,
-        "protocol": "100\u00b0C \u00b7 45 min"
+        "protocol": "100°C · 45 min"
       },
       {
         "method": "Baked",
         "value": 64,
         "sem": 4.3,
-        "protocol": "163\u00b0C \u00b7 60 min"
+        "protocol": "163°C · 60 min"
       }
     ]
   },
   "vitamin_c": {
-    "source": "Lee et al., Food Science and Biotechnology 27, 333\u2013342 (2018), Tables 1 and 2",
+    "source": "Lee et al., Food Science and Biotechnology 27, 333–342 (2018), Tables 1 and 2",
     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6049644/",
     "doi": "10.1007/s10068-017-0281-1",
     "analyte": "Vitamin C (ascorbic acid)",
@@ -105,7 +105,7 @@
   },
   "broccoli_time": {
     "source_url": "https://edepot.wur.nl/341572",
-    "source": "Sarvan (2015), chapter 5, Table 5.1 and pp. 85\u201386",
+    "source": "Sarvan (2015), chapter 5, Table 5.1 and pp. 85–86",
     "records": [
       {
         "food": "Broccoli",
@@ -337,6 +337,43 @@
         "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
         "accessed": "2026-11-29"
       }
+    ]
+  },
+  "sweet_potato_time": {
+    "id": "kiribuchi_kubota_1976_roasting",
+    "source_url": "https://www.jstage.jst.go.jp/article/jhej1951/27/6/27_6_418/_pdf",
+    "doi": "10.11428/jhej1951.27.418",
+    "title": "Studies on Cooking of Sweet Potato (Part 1)",
+    "location": "Table 2, printed p.420; methods p.418",
+    "extraction": "Manually verified from rendered original PDF table",
+    "protocol": "Kokei No.14; 300–400 g roots divided into six portions, ends removed; central pieces about 60 g. Roasted in a constant-temperature dryer set to 140 ± 5 C. Samples taken at 0, 30, 60, 90 min. Chamber temperature fell after loading and recovered; setpoint is not core temperature.",
+    "metric": "Moisture content",
+    "unit": "g water per 100 g sample (reported moisture %)",
+    "records": [
+      {
+        "time_min": 0,
+        "value": 69.4
+      },
+      {
+        "time_min": 30,
+        "value": 61.4
+      },
+      {
+        "time_min": 60,
+        "value": 61.3
+      },
+      {
+        "time_min": 90,
+        "value": 53.8
+      }
+    ],
+    "limitations": [
+      "Historical 1976 experiment, not a modern whole-potato oven recipe.",
+      "Four sampling times, not continuous measurement.",
+      "Table 2 provides no SD/SE or explicit replicate count for these moisture values.",
+      "Moisture fraction is not total water mass or cooking weight loss.",
+      "No calorie or GI time series; do not infer these from moisture alone.",
+      "Same paper has core-temperature time data for steaming but no steaming moisture time series."
     ]
   }
 }

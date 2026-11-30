@@ -11,7 +11,7 @@ function inspect(selection,content){selection.attr('tabindex',0).attr('aria-desc
 window.addEventListener('scroll',()=>tip.style('display','none'),{passive:true});
 fetch('data/chapter-03.json').then(r=>{if(!r.ok)throw Error('data');return r.json();}).then(data=>{
  document.querySelector('#cook-status').hidden=true;
- mass(data.chicken);sweet(data.sweet_potato,data.gi);vitamin(data.vitamin_c);enzyme(data.broccoli_time);tables(data);
+ mass(data.chicken);sweet(data.sweet_potato_time);vitamin(data.vitamin_c);enzyme(data.broccoli_time);tables(data);
 }).catch(error=>{document.querySelector('#cook-status').textContent='The cooking studies could not load. Please reload this page.';console.error(error);});
 function mass(data){
  const section=document.querySelector('#chicken-study');
@@ -71,48 +71,46 @@ function mass(data){
  d3.selectAll('[data-mass-step]').on('click',function(){const g=geometry();window.scrollTo({top:g.top-20+g.range*Number(this.dataset.massStep),behavior:reduced?'instant':'smooth'});});
  update();
 }
-function sweet(data,gi){
- const section=document.querySelector('#sweet-potato-study'),stage=section.querySelector('.sweet-stage');
- const modes=[
-  {title:'Which is more energy-dense?',basis:'Per 100 g edible portion · without skin',unit:'Energy (kcal / 100 g)',domain:[0,200],values:data.records.map(d=>d.energy_kcal),suffix:' kcal / 100 g',evidence:'Food composition reference · MEXT',insight:'Baked: 20 kcal more per 100 g.',source:'MEXT food composition tables, 2023 supplement: <a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=2_02007_7">steamed</a> / <a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=2_02008_7">baked</a>. Reference entries; not a same-batch cooking experiment.'},
-  {title:'How much of that weight is water?',basis:'Per 100 g edible portion · without skin',unit:'Water (g / 100 g)',domain:[0,100],values:data.records.map(d=>d.water_g),suffix:' g / 100 g',evidence:'Food composition reference · MEXT',insight:'Steamed: 7.5 g more water per 100 g.',source:'MEXT food composition tables, 2023 supplement: <a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=2_02007_7">steamed</a> / <a href="https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=2_02008_7">baked</a>. Lower water content accompanies higher energy density in these entries; this does not measure a change in one potato’s total energy.'},
-  {title:'Does the GI differ too?',basis:'Glycemic index · mean ± SEM · not a per-100 g measure',unit:'Glycemic index (GI)',domain:[0,100],values:gi.records.map(d=>d.value),suffix:' GI',evidence:'Separate study · Allen et al. (2012)',insight:'63 vs 64: statistically similar in this experiment.',source:'<a href="https://www.ars.usda.gov/ARSUserFiles/60701000/Sweetpotato%20Publications/s141.pdf">Allen et al. (2012), Table 1</a>. Beauregard cultivar; 12 participants; 25 g available carbohydrate per test. Error bars: ± SEM. These are not the MEXT samples.'}
- ];
- const host=d3.select('#sweet-stage-chart');const s=host.append('svg').attr('role','img');s.append('title').text('Steamed and baked sweet potato on a shared scale, switching between energy, water and a separate GI study.');
- const axis=s.append('g').attr('class','sweet-axis');const unit=text(s,0,300,'','sweet-axis-title','middle');
- const marks=s.selectAll('.sweet-mark').data(['Steamed','Baked']).join('g').attr('class','sweet-mark');
- marks.append('line').attr('class','sweet-guide').attr('stroke','#d7bc95').attr('stroke-dasharray','3 5');
- marks.append('line').attr('class','sweet-error').attr('stroke',RED).attr('stroke-width',3);
- marks.append('circle').attr('class','sweet-dot').attr('r',7).attr('fill',(d,i)=>i?RED:BLUE);
- marks.append('text').attr('class','sweet-method').text(d=>d);
- marks.append('text').attr('class','sweet-value');
- marks.append('image').attr('href','assets/food/sweet-potato.png').attr('width',58).attr('height',38).attr('aria-hidden','true');
- const x=d3.scaleLinear();let current=-1,width=800,raf=false;
+function sweet(data){
+ const rows=data.records,section=document.querySelector('#sweet-potato-study'),stage=section.querySelector('.sweet-stage');
+ const s=d3.select('#sweet-stage-chart').append('svg').attr('role','img');s.append('title').text('Measured water percentage during roasting: raw 69.4%, 30 min 61.4%, 60 min 61.3%, 90 min 53.8%.');
+ const y=d3.scaleLinear().domain([0,100]).range([242,32]),x=d3.scaleLinear().domain([0,90]);
+ const composition=s.append('g');composition.append('rect').attr('x',8).attr('y',32).attr('width',40).attr('height',210).attr('fill','#e4bd65');
+ const water=composition.append('rect').attr('x',8).attr('width',40).attr('fill',BLUE);
+ text(composition,28,265,'100%','roast-small','middle');
+ const axisY=s.append('g'),axisX=s.append('g');const title=text(s,110,16,'Water (%)','roast-small');
+ const trajectory=s.append('path').attr('fill','none').attr('stroke',BLUE).attr('stroke-width',2).attr('stroke-dasharray','5 5');
+ const cursor=s.append('line').attr('y1',32).attr('y2',242).attr('stroke',RED).attr('stroke-dasharray','2 5').attr('opacity',.5);
+ const marks=s.selectAll('.roast-point').data(rows).join('g').attr('class','roast-point');marks.append('circle').attr('r',5);marks.append('text').attr('text-anchor','middle').attr('dy',-14).text(d=>d.value+'%');
+ const axisTitle=text(s,0,302,'Roasting time (min)','roast-small','middle');
+ let width=800,current=-1,frame=false;
  function render(index,animate=true){
-  const mode=modes[index];current=index;const narrow=width<550,ys=[65,175],duration=reduced||!animate?0:650;
-  x.domain(mode.domain).range([narrow?35:65,width-(narrow?35:65)]);
-  s.attr('viewBox',`0 0 ${width} 325`).attr('aria-label',`${mode.unit}. Steamed ${mode.values[0]}; baked ${mode.values[1]}.${index===2?' Separate study; error bars show SEM.':''}`);
-  document.querySelector('#sweet-question').textContent=mode.title;document.querySelector('#sweet-basis').textContent=mode.basis;document.querySelector('#sweet-evidence').textContent=mode.evidence;
-  document.querySelector('#sweet-insight').textContent=mode.insight;document.querySelector('#sweet-source').innerHTML=mode.source;
+  current=index;const row=rows[index],duration=reduced||!animate?0:750;
+  x.range([110,width-25]);s.attr('viewBox',`0 0 ${width} 340`).attr('aria-label',`Measured at ${row.time_min} minutes: ${row.value}% water. Composition, not weight loss.`);
+  axisY.attr('transform','translate(82,0)').call(d3.axisLeft(y).tickValues([0,25,50,75,100]).tickSize(0)).call(g=>g.select('.domain').remove());
+  axisX.attr('transform','translate(0,242)').call(d3.axisBottom(x).tickValues([0,30,60,90]).tickFormat(d=>d===0?'Raw':d));axisTitle.attr('x',(110+width-25)/2);
+  const line=d3.line().x(d=>x(d.time_min)).y(d=>y(d.value));
+  // The composition column and trajectory share the same percentage scale.
+  const waterMotion=water.interrupt().transition().duration(duration).ease(d3.easeCubicInOut).attr('y',y(row.value)).attr('height',242-y(row.value));
+  trajectory.interrupt().attr('d',line(rows.slice(0,index+1))).attr('opacity',duration?0:1).transition().duration(duration).attr('opacity',1);
+  cursor.interrupt().transition().duration(duration).attr('x1',x(row.time_min)).attr('x2',x(row.time_min));
+  marks.interrupt().attr('transform',d=>`translate(${x(d.time_min)},${y(d.value)})`).attr('opacity',(d,i)=>i<=index?1:0);
+  marks.select('circle').attr('fill',(d,i)=>i===index?RED:BLUE).attr('r',(d,i)=>i===index?7:5);
+  marks.select('text').attr('fill',(d,i)=>i===index?RED:INK);
+  document.querySelector('#sweet-time').textContent=index===0?'Raw · before heating':`${row.time_min} min · measured sample`;
+  document.querySelector('#sweet-moisture').innerHTML=`${row.value.toFixed(1)}<span>% water</span>`;
+  const insights=['Water makes up 69.4% of the raw sample’s weight.','At 30 min, the measured water share is 8.0 percentage points below raw.','30 to 60 min: the reported water share changes by just 0.1 percentage point.','At 90 min, the water share is 15.6 percentage points below raw.'];
+  document.querySelector('#sweet-insight').textContent=insights[index];
+  document.querySelector('#sweet-motion-note').textContent=duration?'Moving to a measured snapshot. Animation frames are not measurements.':'Scroll to the next measured time. Dashed connections guide the eye; they are not continuous measurements.';
+  waterMotion.on('end',()=>{document.querySelector('#sweet-motion-note').textContent='Scroll to the next measured time. Dashed connections guide the eye; they are not continuous measurements.';});
   d3.selectAll('[data-sweet-step]').attr('aria-pressed',function(){return String(+this.dataset.sweetStep===index);});
-  axis.interrupt().attr('transform','translate(0,250)').call(d3.axisBottom(x).ticks(narrow?4:5).tickSize(6));
-  axis.attr('opacity',duration?0:1).transition().duration(duration).attr('opacity',1);unit.attr('x',width/2).text(mode.unit);
-  marks.each(function(method,i){const g=d3.select(this),v=mode.values[i],px=x(v),y=ys[i],color=i?RED:BLUE;
-   // Do not display interpolated nutrient values while changing units.
-   g.selectAll('*').interrupt();
-   g.select('.sweet-dot').transition().duration(duration).ease(d3.easeCubicInOut).attr('cx',px).attr('cy',y);
-   g.select('.sweet-guide').transition().duration(duration).attr('x1',px).attr('x2',px).attr('y1',y).attr('y2',250);
-   g.select('image').transition().duration(duration).ease(d3.easeCubicInOut).attr('x',px-29).attr('y',y-48);
-   const anchor=px>width*.70?'end':px<width*.30?'start':'middle';const labelx=anchor==='end'?Math.min(width-15,px+60):anchor==='start'?Math.max(15,px-60):px;
-   g.select('.sweet-method').attr('fill',color).transition().duration(duration).attr('x',labelx).attr('y',y+27).attr('text-anchor',anchor);
-   g.select('.sweet-value').attr('opacity',0).attr('x',labelx).attr('y',y+49).attr('text-anchor',anchor).text(index===2?`${v} ± ${gi.records[i].sem} GI`:`${v}${mode.suffix}`).transition().delay(duration).duration(duration?150:0).attr('opacity',1);
-   g.select('.sweet-error').attr('stroke',color).attr('opacity',0).attr('x1',x(v-(index===2?gi.records[i].sem:0))).attr('x2',x(v+(index===2?gi.records[i].sem:0))).attr('y1',y).attr('y2',y).transition().delay(duration).duration(duration?150:0).attr('opacity',index===2?1:0);
-  });
  }
+ // Explicit legend for the complementary composition areas.
+ const legend=s.append('g').attr('transform','translate(8,326)');legend.append('rect').attr('width',10).attr('height',10).attr('y',-9).attr('fill',BLUE);text(legend,16,0,'Water','roast-small');legend.append('rect').attr('x',84).attr('width',10).attr('height',10).attr('y',-9).attr('fill','#e4bd65');text(legend,100,0,'Non-water portion','roast-small');
  function geometry(){return {top:section.getBoundingClientRect().top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
- function update(){raf=false;const g=geometry(),p=Math.max(0,Math.min(1,(scrollY-g.top+20)/g.range));const index=p<.34?0:p<.68?1:2;d3.select('.sweet-progress span').style('width',`${p*100}%`);if(index!==current)render(index);}
- function schedule(){if(!raf){raf=true;requestAnimationFrame(update);}}
- d3.selectAll('[data-sweet-step]').on('click',function(){const g=geometry(),step=+this.dataset.sweetStep;window.scrollTo({top:g.top-20+g.range*[0,.48,.86][step],behavior:reduced?'instant':'smooth'});});
+ function update(){frame=false;const g=geometry(),p=Math.max(0,Math.min(1,(scrollY-g.top+20)/g.range));const index=Math.min(3,Math.floor(p*4));d3.select('.sweet-progress span').style('width',`${p*100}%`);if(index!==current)render(index);}
+ function schedule(){if(!frame){frame=true;requestAnimationFrame(update);}}
+ d3.selectAll('[data-sweet-step]').on('click',function(){const g=geometry();window.scrollTo({top:g.top-20+g.range*[0,.375,.625,.9][+this.dataset.sweetStep],behavior:reduced?'instant':'smooth'});});
  new ResizeObserver(entries=>{const w=Math.round(entries[0].contentRect.width);if(w&&w!==width){width=w;render(current<0?0:current,false);}schedule();}).observe(document.querySelector('#sweet-stage-chart'));
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);render(0,false);update();
 }
@@ -150,8 +148,7 @@ function enzyme(data){
 }
 function tables(d){const container=d3.select('#cook-tables');function table(title,headers,rows){const t=container.append('table');t.append('caption').text(title);t.append('thead').append('tr').selectAll('th').data(headers).join('th').attr('scope','col').text(v=>v);t.append('tbody').selectAll('tr').data(rows).join('tr').selectAll('td').data(r=>r).join('td').text(v=>v);}
  table('Chicken · normalized from study means',['Method','Raw (g)','Cooked (g)','Loss (g)'],d.chicken.records.map(r=>[r.method,100,n(100-r.loss),r.loss]));
- table('Sweet potato · MEXT reference entries',['Method','kcal / 100 g','Water g / 100 g'],d.sweet_potato.records.map(r=>[r.method,r.energy_kcal,r.water_g]));
- table('Sweet potato · separate GI experiment',['Method','GI mean','SEM','Protocol'],d.gi.records.map(r=>[r.method,r.value,r.sem,r.protocol]));
+ table('Sweet potato · roasting time series (Kiribuchi & Kubota, 1976)',['Time (min; 0 = raw)','Water (%)'],d.sweet_potato_time.records.map(r=>[r.time_min,r.value]));
  table('Broccoli · Lee et al.',['Method','Minutes','Vitamin C mg / 100 g','True retention %'],d.vitamin_c.records.map(r=>[r.method,r.method==='Raw'?'—':r.time_min,r.mg_per_100g,r.reported_true_retention_pct]));
  table('Broccoli · Sarvan (2015)',['Time (min; 0 = raw)','Metric','Value','Unit','Reported ±'],d.broccoli_time.records.map(r=>[r.time_min,r.metric,r.value,r.unit,r.error_value??'Not reported']));
 }
