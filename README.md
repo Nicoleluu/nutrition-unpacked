@@ -113,3 +113,8 @@ Four verified cooked-food scenarios power a sticky desktop plate-and-chart stage
 The source JSON includes exact USDA IDs, preparation and portions; source links, a totals table and JSON download are available in the chapter. Three new code-authored SVG ingredient illustrations (avocado, lentils, olive oil) supplement the existing photo stickers. Stickers are ingredient identifiers, not depictions of cooked appearance or proportional portions.
 
 Checked syntax/diff, meal values, asset loading, desktop stage fit and scroll transition, mobile meal switching and browser errors.
+
+### Chapter 01 — A balanced plate
+Inserted between the homepage and chapter 02, with the primary homepage link and chapter navigation updated. A sticky D3 plate progressively reveals the Harvard Healthy Eating Plate proportions (half vegetables/fruit, quarter whole grains, quarter protein). Food-group area is distinct from calories, nutrient percentages and portion weights; the source and interpretation are visible. Clicking or keyboard-activating a revealed segment cycles ingredient examples without changing proportions. Two authored SVG fruit stickers supplement existing assets. Oils and water appear outside the quantitative plate; chapter 02's broader Staples category is explicitly distinguished.
+
+Validated mobile label placement, desktop stage fit, initial disabled unrevealed groups, scroll-triggered whole-grain reveal, all three ingredient swaps via keyboard, JS syntax and diff checks. Reduced-motion preferences remove the visual transitions.
