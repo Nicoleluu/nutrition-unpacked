@@ -4,13 +4,17 @@ An English interactive nutrition storytelling project: **Is your food giving you
 
 ## Current status
 
-Website foundation and food-sticker material study, not the finished four-chapter story.
+Homepage and chapter 02 interactive design preview, not the finished four-chapter story. The preview includes three photographic ingredients for classification and nine raw/uncooked USDA food records for prediction and D3 ranking. Colors and typography are provisional.
+
+Classification supports pointer dragging or selecting a food then a tray. Ranking supports drag ordering and accessible up/down controls, nutrient selection, comparison per 100 kcal or 100 g, and source-record disclosure. The previous asset study is preserved at `material-study.html`.
 Three processed photographic prototypes out of 27 planned raw-food assets. The photos are sourced online and edited with built-in imagegen for background extraction and white borders. They are generative edits, not pixel-identical masks. All three still need final camera-angle/style harmonization; they are not a finished strict overhead set.
 
 Open `index.html` through a local HTTP server, for example `python3 -m http.server 8000`. No build step. GitHub Pages serves the repository root on `main`.
 
 ## Structure
 
+- `assets/vendor/`: D3 7.9.0 and its ISC license
+- `data/ranking-preview.json`: nine selected source records for chapter 02
 - `assets/food/`: transparent PNG sticker prototypes
 - `assets/originals/`: downloaded source photographs; the misidentified rejected image is excluded from Git
 - `assets/manifest.json`: image provenance, license, edits, and review notes
