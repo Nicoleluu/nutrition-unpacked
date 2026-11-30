@@ -74,3 +74,14 @@ Desktop workspace revision: at widths >=1200px, all six sticker rankings sit on 
 Vegetable ranking now uses Kale (4.1 g fiber), Brussels sprouts (3.8 g), Broccoli (2.6 g), Zucchini (1.0 g), and cucumber with peel (0.5 g), all per 100 g raw edible portion. New records verified via USDA FDC API: 323505 (Foundation kale), 170383 and 168409 (SR Legacy). Exact source responses saved in data/sources. Three new transparent food stickers are AI-generated illustrations, disclosed in credits and manifest. Collection expands to 30, ranking remains 15. Each dot = 1 g; filled circular sectors encode the exact remainder by area (4.1 = four whole circles plus a 10% sector). Prediction snapshots retain fractional ring arcs. Verified all five fraction sums, image loading, dragging, Reveal, and no browser errors.
 
 Reveal transition: rankings slide left and retire; charts expand into a centered 1180px comparison area. Actual dots use tomato red (#b43c2a), preserved prediction rings remain pale gray. Edit restores the rankings and existing estimates. Motion respects reduced-motion preferences, guards repeated Reveal clicks, and maintains fractional dots. Verified hidden rankings, enlarged chart width, colors, return-to-edit, and console errors.
+
+
+## Chapter 03 cooking studies (2026-11-30)
+
+`#cooking` now renders independent D3 charts from `data/chapter-03.json`: chicken mass balance, sweet-potato composition waffles and a separate GI point-range plot, broccoli vitamin C true retention, and aligned myrosinase/sulforaphane time plots. This curated file uses the verified chicken loss of 11.7% (not the earlier export's 11.71%).
+
+Sources, protocols, uncertainty and comparison limits appear beside each plot. MEXT composition and Allen GI results must not be treated as matched samples. Lee vitamin C and Sarvan enzyme/product results remain separate studies. Enzyme activity is approximate, and the 3-minute zero means no activity reported, with no specified detection limit.
+
+Interaction: Replay mass reveal; hover or keyboard-focus chart groups for context; select a measured steaming time by pointer or buttons to update both time plots. Reduced motion is respected. Small screens scroll plots horizontally to preserve legible labels. Accessible data tables and JSON download accompany the graphics.
+
+Validation: JS syntax and diff checks; browser rendering, assets, replay, time selection and keyboard activation checked; no browser console errors observed.

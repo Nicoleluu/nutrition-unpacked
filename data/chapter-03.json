@@ -1,0 +1,342 @@
+{
+  "chicken": {
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7597729/",
+    "source": "Park et al. (2020), Table 3",
+    "records": [
+      {
+        "method": "Sous vide",
+        "loss": 11.7,
+        "protocol": "60\u00b0C water bath \u00b7 120 min"
+      },
+      {
+        "method": "Roasted",
+        "loss": 26.5,
+        "protocol": "180\u00b0C oven \u00b7 to 71\u00b0C core"
+      }
+    ]
+  },
+  "sweet_potato": {
+    "source": "MEXT Standard Tables of Food Composition in Japan (8th revised edition), Supplement 2023",
+    "basis": "per 100 g edible portion, without skin",
+    "records": [
+      {
+        "method": "Steamed",
+        "food_code": "02007",
+        "energy_kcal": 131,
+        "water_g": 65.6,
+        "source_url": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=2_02007_7"
+      },
+      {
+        "method": "Baked",
+        "food_code": "02008",
+        "energy_kcal": 151,
+        "water_g": 58.1,
+        "source_url": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=2_02008_7"
+      }
+    ],
+    "limitations": [
+      "Food composition reference entries, not established matched-batch cooking experiment.",
+      "Do not attach Allen 2012 GI measurements as if they were measured on these samples.",
+      "No temperature or duration assigned from a different study.",
+      "Higher kcal per 100 g does not establish an increase in total energy of the same starting tuber."
+    ]
+  },
+  "gi": {
+    "source_url": "https://www.ars.usda.gov/ARSUserFiles/60701000/Sweetpotato%20Publications/s141.pdf",
+    "source": "Allen et al. (2012), Table 1",
+    "records": [
+      {
+        "method": "Steamed",
+        "value": 63,
+        "sem": 3.6,
+        "protocol": "100\u00b0C \u00b7 45 min"
+      },
+      {
+        "method": "Baked",
+        "value": 64,
+        "sem": 4.3,
+        "protocol": "163\u00b0C \u00b7 60 min"
+      }
+    ]
+  },
+  "vitamin_c": {
+    "source": "Lee et al., Food Science and Biotechnology 27, 333\u2013342 (2018), Tables 1 and 2",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6049644/",
+    "doi": "10.1007/s10068-017-0281-1",
+    "analyte": "Vitamin C (ascorbic acid)",
+    "records": [
+      {
+        "method": "Raw",
+        "time_min": 0,
+        "original_mg_kg": 668.04,
+        "mg_per_100g": 66.804,
+        "reported_true_retention_pct": 100
+      },
+      {
+        "method": "Boiled",
+        "time_min": 5,
+        "original_mg_kg": 370.04,
+        "mg_per_100g": 37.004,
+        "reported_true_retention_pct": 52.85
+      },
+      {
+        "method": "Blanched",
+        "time_min": 1,
+        "original_mg_kg": 615.42,
+        "mg_per_100g": 61.542,
+        "reported_true_retention_pct": 88.86
+      },
+      {
+        "method": "Steamed",
+        "time_min": 10,
+        "original_mg_kg": 761.48,
+        "mg_per_100g": 76.148,
+        "reported_true_retention_pct": 111.21
+      }
+    ],
+    "protocol": "Boiling/blanching: food:water 1:5, boiling distilled water, drain 2 min. Steaming: covered stainless-steel pot, basket above boiling distilled water. Times from Table 1.",
+    "limitations": [
+      "Unequal durations: compare named protocols, not isolated cooking-method effects.",
+      "Concentration and mass-adjusted true retention are distinct metrics.",
+      "Above-100% reported retention must not be clamped or described as vitamin creation; mechanism unresolved by this comparison.",
+      "Table 2 does not provide treatment-specific SD values; no fabricated error bars.",
+      "Separate study from Sarvan 2015 myrosinase/sulforaphane series; do not merge into one time series."
+    ]
+  },
+  "broccoli_time": {
+    "source_url": "https://edepot.wur.nl/341572",
+    "source": "Sarvan (2015), chapter 5, Table 5.1 and pp. 85\u201386",
+    "records": [
+      {
+        "food": "Broccoli",
+        "treatment": "Raw",
+        "temperature_c": null,
+        "time_min": 0,
+        "core_endpoint_c": null,
+        "metric": "Sulforaphane",
+        "value": 2.937,
+        "unit": "umol/100 g",
+        "error_value": 0.029,
+        "error_type": "Reported +/-; type unspecified",
+        "basis": "fresh weight; initial material before chewing",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 2.937,
+        "original_unit": "umol/100 g",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Table 5.1, p.85",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "reported table value",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Raw",
+        "temperature_c": null,
+        "time_min": 0,
+        "core_endpoint_c": null,
+        "metric": "Relative myrosinase activity",
+        "value": 100,
+        "unit": "% of raw activity",
+        "error_value": null,
+        "error_type": "Not reported",
+        "basis": "initial material enzyme assay; raw reference = 100",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 100,
+        "original_unit": "% of raw activity",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Prose p.85; Figure 5.3 p.86",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "Raw reference set to 100%; not absolute enzyme activity",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Steamed",
+        "temperature_c": 100,
+        "time_min": 0.5,
+        "core_endpoint_c": null,
+        "metric": "Sulforaphane",
+        "value": 3.061,
+        "unit": "umol/100 g",
+        "error_value": 0.125,
+        "error_type": "Reported +/-; type unspecified",
+        "basis": "fresh weight; initial material before chewing",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 3.061,
+        "original_unit": "umol/100 g",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Table 5.1, p.85",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "reported table value",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Steamed",
+        "temperature_c": 100,
+        "time_min": 0.5,
+        "core_endpoint_c": null,
+        "metric": "Relative myrosinase activity",
+        "value": 67,
+        "unit": "% of raw activity",
+        "error_value": null,
+        "error_type": "Not reported",
+        "basis": "initial material enzyme assay; raw reference = 100",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 67,
+        "original_unit": "% of raw activity",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Prose p.85; Figure 5.3 p.86",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "Approximate percentage reported in prose",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Steamed",
+        "temperature_c": 100,
+        "time_min": 1,
+        "core_endpoint_c": null,
+        "metric": "Sulforaphane",
+        "value": 3.215,
+        "unit": "umol/100 g",
+        "error_value": 0.077,
+        "error_type": "Reported +/-; type unspecified",
+        "basis": "fresh weight; initial material before chewing",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 3.215,
+        "original_unit": "umol/100 g",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Table 5.1, p.85",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "reported table value",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Steamed",
+        "temperature_c": 100,
+        "time_min": 1,
+        "core_endpoint_c": null,
+        "metric": "Relative myrosinase activity",
+        "value": 13,
+        "unit": "% of raw activity",
+        "error_value": null,
+        "error_type": "Not reported",
+        "basis": "initial material enzyme assay; raw reference = 100",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 13,
+        "original_unit": "% of raw activity",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Prose p.85; Figure 5.3 p.86",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "Approximate percentage reported in prose",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Steamed",
+        "temperature_c": 100,
+        "time_min": 2,
+        "core_endpoint_c": null,
+        "metric": "Sulforaphane",
+        "value": 2.802,
+        "unit": "umol/100 g",
+        "error_value": 0.04,
+        "error_type": "Reported +/-; type unspecified",
+        "basis": "fresh weight; initial material before chewing",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 2.802,
+        "original_unit": "umol/100 g",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Table 5.1, p.85",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "reported table value",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Steamed",
+        "temperature_c": 100,
+        "time_min": 2,
+        "core_endpoint_c": null,
+        "metric": "Relative myrosinase activity",
+        "value": 2.5,
+        "unit": "% of raw activity",
+        "error_value": null,
+        "error_type": "Not reported",
+        "basis": "initial material enzyme assay; raw reference = 100",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 2.5,
+        "original_unit": "% of raw activity",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Prose p.85; Figure 5.3 p.86",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "Approximate percentage reported in prose",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Steamed",
+        "temperature_c": 100,
+        "time_min": 3,
+        "core_endpoint_c": null,
+        "metric": "Sulforaphane",
+        "value": 2.742,
+        "unit": "umol/100 g",
+        "error_value": 0.027,
+        "error_type": "Reported +/-; type unspecified",
+        "basis": "fresh weight; initial material before chewing",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 2.742,
+        "original_unit": "umol/100 g",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Table 5.1, p.85",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "reported table value",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      },
+      {
+        "food": "Broccoli",
+        "treatment": "Steamed",
+        "temperature_c": 100,
+        "time_min": 3,
+        "core_endpoint_c": null,
+        "metric": "Relative myrosinase activity",
+        "value": 0,
+        "unit": "% of raw activity",
+        "error_value": null,
+        "error_type": "Not reported",
+        "basis": "initial material enzyme assay; raw reference = 100",
+        "study": "Sarvan (2015), chapter 5",
+        "limitations": "B1-B4",
+        "original_value": 0,
+        "original_unit": "% of raw activity",
+        "source_url": "https://edepot.wur.nl/341572",
+        "source_location": "Prose p.85; Figure 5.3 p.86",
+        "replication": "Initial-material characterization performed in duplicate (n=2).",
+        "data_note": "Approximate percentage reported in prose; Source describes no activity; detection limit not stated.",
+        "protocol": "100 g portions; florets with 2 cm stem; preheated Miele DG1050 steam oven at 100 C; cooled in aluminum dishes on ice. Temperature is oven setting, not core temperature.",
+        "accessed": "2026-11-29"
+      }
+    ]
+  }
+}
