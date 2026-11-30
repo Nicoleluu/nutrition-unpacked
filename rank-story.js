@@ -2,14 +2,14 @@
 const profileKeys=[['Protein','protein_g_per_100g','g'],['Fiber','fiber_g_per_100g','g'],['Carbohydrate','carbohydrate_g_per_100g','g'],['Fat','fat_g_per_100g','g'],['Energy','energy_kcal_per_100g','kcal']];
 const profileColors=['#ae3827','#236e82'];
 let distributionRevealed=false,revealMotion=false,revealBusy=false;
-let profileAll=false, profileSelected=[], profileRanges={}, profileHover=null, rankingDrag=false;
+let profileBasis='weight', profileCategory='All', profileAll=false, profileSelected=[], profileRanges={}, profileHover=null, rankingDrag=false;
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rankingSelection={Protein:['chicken-breast','shrimp','beef-ribeye','whole-egg','edamame'],Vegetables:['kale','brussels-sprouts','broccoli','zucchini','cucumber'],Staples:['sweet-potato','taro','whole-wheat-bread','white-rice','rolled-oats']};
 function rankingFoods(cat){return dataset.groups[cat].foods.filter(f=>rankingSelection[cat].includes(f.id));}
 function rankGroup(){return rankingFoods(category);}
 let dotsPaused=false;
 function initRankStory(){
-  profileAll=true;Object.entries(rounds).forEach(([cat,r])=>{r.order=rankingFoods(cat).map(f=>f.id);r.steps={};for(const step of ['energy','nutrient']){const state={order:d3.shuffle([...r.order]),confirmed:false,adjusted:false};state.positions=Object.fromEntries(state.order.map((id,i)=>[id,30+i*128]));syncPositionEstimates(state);r.steps[step]=state;}r.revealed=false;r.selected=r.steps.energy.order[0];});
+  profileAll=false;profileSelected=['chicken-breast','edamame'];Object.entries(rounds).forEach(([cat,r])=>{r.order=rankingFoods(cat).map(f=>f.id);r.steps={};for(const step of ['energy','nutrient']){const state={order:d3.shuffle([...r.order]),confirmed:false,adjusted:false};state.positions=Object.fromEntries(state.order.map((id,i)=>[id,30+i*128]));syncPositionEstimates(state);r.steps[step]=state;}r.revealed=false;r.selected=r.steps.energy.order[0];});
   $('#reveal-all').onclick=async()=>{
     if(revealBusy)return;revealBusy=true;$('#reveal-all').blur();$('#reveal-all').disabled=true;
     const workspace=$('#ranking-workspace');workspace.scrollIntoView({block:'start',behavior:'instant'});
@@ -31,6 +31,8 @@ function initRankStory(){
     $('#ranking-workspace').scrollIntoView({block:'start',behavior:'instant'});
     if(!reduceMotion())$('.workspace-rankings').animate([{transform:'translateX(-100%)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'});
   };
+  document.querySelectorAll('[data-profile-basis]').forEach(b=>b.onclick=()=>{if(profileBasis===b.dataset.profileBasis)return;profileBasis=b.dataset.profileBasis;profileRanges={};profileHover=null;drawComparison(true);});
+  $('#profile-category').onchange=e=>{profileCategory=e.target.value;profileHover=null;profileSelected=profileSelected.filter(id=>profileFoods().some(f=>f.id===id));drawComparison();};
   $('#all-foods').onclick=()=>{profileAll=!profileAll;profileRanges={};profileSelected=profileSelected.filter(id=>profileFoods().some(f=>f.id===id));drawComparison();};
   $('#clear-brush').onclick=()=>{profileRanges={};drawComparison();};
   $('#motion-toggle').onclick=()=>{dotsPaused=!dotsPaused;$('#rank-chart').classList.toggle('motion-paused',dotsPaused);$('#motion-toggle').textContent=dotsPaused?'Resume dot motion':'Pause dot motion';$('#motion-toggle').setAttribute('aria-pressed',String(dotsPaused));};
@@ -172,36 +174,54 @@ function drawRankChart(){
     });
   });
 }
-function profileFoods(){return profileAll?foods:rankGroup();}
-function passes(food){return Object.entries(profileRanges).every(([key,range])=>Number.isFinite(food[key])&&food[key]>=range[0]-1e-8&&food[key]<=range[1]+1e-8);}
-function toggleProfile(id){if(profileSelected.includes(id)){if(profileSelected.length>1)profileSelected=profileSelected.filter(x=>x!==id);}else{profileSelected=[...profileSelected.slice(-1),id];}drawComparison();}
-function drawComparison(){
+function profileFoods(){return (profileAll?foods:categoryOrder.flatMap(rankingFoods)).filter(f=>profileCategory==='All'||f.category===profileCategory);}
+function profileValue(f,key){const v=f[key];return Number.isFinite(v)?profileBasis==='calories'?(f.energy_kcal_per_100g>0?v*100/f.energy_kcal_per_100g:NaN):v:NaN;}
+function passes(food){return Object.entries(profileRanges).every(([key,range])=>{const v=profileValue(food,key);return Number.isFinite(v)&&v>=range[0]-1e-8&&v<=range[1]+1e-8;});}
+function toggleProfile(id){profileSelected=profileSelected.includes(id)?profileSelected.filter(x=>x!==id):[...profileSelected.slice(-1),id];profileHover=null;drawComparison();}
+function drawComparison(animate=false){
   if(!distributionRevealed)return;
-  const group=profileFoods(),width=1050,height=470,top=85,bottom=385;
-  $('#all-foods').textContent=profileAll?`Show ${category} only`:'Explore all 30 foods';$('#all-foods').setAttribute('aria-pressed',String(profileAll));
-  const x=d3.scalePoint().domain(profileKeys.map(k=>k[1])).range([60,width-75]);
-  // Domains remain fixed across group filtering and selection, using all 27 records.
-  const scales=Object.fromEntries(profileKeys.map(([,key])=>[key,d3.scaleLinear().domain([0,d3.max(foods,f=>f[key])||1]).nice().range([bottom,top])]));
-  const host=d3.select('#nutrition-comparison');host.selectAll('*').remove();const svg=host.append('svg').attr('viewBox',`0 0 ${width} ${height}`).attr('role','group').attr('aria-label','Nutrient profiles per 100 g. Five independent zero-based axes.');
+  const group=profileFoods(),width=1100,height=485,top=86,bottom=400;
+  const keys=[profileKeys[0],profileKeys[3],...(profileBasis==='weight'?[profileKeys[4]]:[]),profileKeys[2],profileKeys[1]];
+  const basis=profileBasis==='weight'?'100 g':'100 kcal';
+  $('#all-foods').textContent=profileAll?'Back to the selected 15':'Explore all 30 foods';$('#all-foods').setAttribute('aria-pressed',String(profileAll));
+  document.querySelectorAll('[data-profile-basis]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profileBasis===profileBasis)));
+  $('#profile-basis-note').textContent=profileBasis==='weight'?'Equal weight. Compare the nutrients in 100 g of each food.':'Equal energy. Compare nutrients per 100 kcal; the corresponding food weight varies. Ranges reset when the basis changes.';
+  const x=d3.scalePoint().domain(keys.map(k=>k[1])).range([65,870]);
+  // Fixed domains across category/range filters, computed from all available records in the chosen unit.
+  const scales=Object.fromEntries(keys.map(([,key])=>[key,d3.scaleLinear().domain([0,d3.max(foods,f=>profileValue(f,key))||1]).nice().range([bottom,top])]));
+  const svg=d3.select('#nutrition-comparison').selectAll('svg').data([0]).join('svg').attr('viewBox',`0 0 ${width} ${height}`).attr('role','group').attr('aria-label',`Food nutrient profiles per ${basis}. Drag on an axis to filter.`);
+  const layer=svg.selectAll('.profile-paths').data([0]).join('g').attr('class','profile-paths');
   const line=d3.line().defined(d=>Number.isFinite(d[1]));
-  const paths=svg.append('g').selectAll('path').data(group).join('path').attr('class','profile-line').attr('d',f=>line(profileKeys.map(([,key])=>[x(key),Number.isFinite(f[key])?scales[key](f[key]):NaN]))).on('mouseenter',(_,f)=>{profileHover=f.id;paint();}).on('mouseleave',()=>{profileHover=null;paint();}).on('click',(_,f)=>toggleProfile(f.id));
-  profileKeys.forEach(([label,key,unit])=>{
-    const axis=svg.append('g').attr('class','parallel-axis').attr('transform',`translate(${x(key)},0)`);axis.call(d3.axisLeft(scales[key]).ticks(4).tickSize(5));
-    axis.append('text').attr('class','axis-name').attr('y',30).attr('text-anchor','middle').text(label);axis.append('text').attr('class','axis-unit').attr('y',50).attr('text-anchor','middle').text(`${unit} / 100 g`);
-    const brush=d3.brushY().extent([[-16,top],[16,bottom]]).on('brush end',event=>{if(!event.sourceEvent)return;if(event.selection)profileRanges[key]=event.selection.map(scales[key].invert).sort((a,b)=>a-b);else delete profileRanges[key];paint();});
+  const pathFor=f=>line(keys.map(([,key])=>[x(key),scales[key](profileValue(f,key))]));
+  const paths=layer.selectAll('.profile-line').data(group,f=>f.id).join('path').attr('class','profile-line').attr('fill','none').attr('tabindex',0).attr('role','button').attr('aria-label',f=>`Compare ${name(f)}`).attr('stroke-dasharray',f=>profileSelected.indexOf(f.id)===1?'7 3':null)
+    .on('mouseenter',(_,f)=>{profileHover=f.id;paint();}).on('mouseleave',()=>{profileHover=null;paint();}).on('focus',(_,f)=>{profileHover=f.id;paint();}).on('blur',()=>{profileHover=null;paint();}).on('click',(_,f)=>toggleProfile(f.id)).on('keydown',(e,f)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleProfile(f.id);}});
+  paths.interrupt();if(animate&&!reduceMotion())paths.transition().duration(650).ease(d3.easeCubicInOut).attr('d',pathFor);else paths.attr('d',pathFor);
+  svg.selectAll('.parallel-axis,.profile-detail').remove();
+  keys.forEach(([label,key,unit])=>{
+    const axis=svg.append('g').attr('class','parallel-axis').attr('transform',`translate(${x(key)},0)`);axis.call(d3.axisLeft(scales[key]).ticks(5).tickSize(4));
+    axis.append('text').attr('class','axis-name').attr('y',29).attr('text-anchor','middle').text(label==='Energy'?'Calories':label==='Carbohydrate'?'Carbs':label);
+    axis.append('text').attr('class','axis-unit').attr('y',49).attr('text-anchor','middle').text(`${unit} / ${basis}`);
+    axis.append('text').attr('class','range-label').attr('y',437).attr('text-anchor','middle');
+    const brush=d3.brushY().extent([[-18,top],[18,bottom]]).on('brush end',event=>{if(!event.sourceEvent)return;if(event.selection)profileRanges[key]=event.selection.map(scales[key].invert).sort((a,b)=>a-b);else delete profileRanges[key];paint();});
     const bg=axis.append('g').attr('class','parallel-brush').attr('tabindex',0).attr('role','group').attr('aria-label',`${label} range filter. Drag vertically; Escape clears this range.`).call(brush).on('keydown',e=>{if(e.key==='Escape'){delete profileRanges[key];bg.call(brush.move,null);paint();}});
     if(profileRanges[key])bg.call(brush.move,profileRanges[key].map(scales[key]).sort((a,b)=>a-b));
   });
-  const detail=svg.append('g').attr('pointer-events','none');
-  const rack=$('#profile-stickers');rack.replaceChildren();group.forEach(f=>{const b=document.createElement('button');b.className='profile-sticker';b.dataset.profileFood=f.id;b.innerHTML=`<span>${name(f)}</span>`;b.onclick=()=>toggleProfile(f.id);rack.append(b);});
+  const detail=svg.append('g').attr('class','profile-detail').attr('pointer-events','none');
+  const rack=$('#profile-stickers');rack.replaceChildren();group.forEach(f=>{const b=document.createElement('button');b.className='profile-sticker';b.dataset.profileFood=f.id;b.innerHTML=`<img src="${f.sticker}" alt=""><span>${name(f)}</span>`;b.onclick=()=>toggleProfile(f.id);rack.append(b);});
   function paint(){
-    paths.attr('stroke',f=>profileColors[profileSelected.indexOf(f.id)]||'#6a8263').attr('stroke-width',f=>profileSelected.includes(f.id)||profileHover===f.id?3:1.4).attr('opacity',f=>!passes(f)?.05:profileSelected.includes(f.id)||profileHover===f.id?1:.18);
-    paths.filter(f=>profileSelected.includes(f.id)||profileHover===f.id).raise();detail.selectAll('*').remove();
-    const display=profileHover?[profileHover]:profileSelected;
-    display.forEach((id,series)=>{const f=foodById(id);if(!f||!group.some(g=>g.id===id)||!passes(f))return;const color=profileColors[profileSelected.indexOf(id)]||'#374936';profileKeys.forEach(([,key,unit])=>{if(!Number.isFinite(f[key]))return;detail.append('circle').attr('cx',x(key)).attr('cy',scales[key](f[key])).attr('r',4).attr('fill',color);detail.append('text').attr('class','profile-value').attr('x',x(key)+9).attr('y',scales[key](f[key])+(series?18:-10)).attr('fill',color).text(`${fmt(f[key])} ${unit}`);});});
-    $('#filter-count').textContent=`${group.filter(passes).length} of ${group.length} foods in range`;
-    $$('#profile-stickers button').forEach(b=>{const i=profileSelected.indexOf(b.dataset.profileFood);b.setAttribute('aria-pressed',String(i>=0));b.style.setProperty('--food-color',profileColors[i]||'#374936');b.classList.toggle('excluded',!passes(foodById(b.dataset.profileFood)));});
-    $('#profile-legend').replaceChildren(...profileSelected.map((id,i)=>{const s=document.createElement('span');s.className='legend-item';s.style.setProperty('--food-color',profileColors[i]);s.textContent=name(foodById(id))+(passes(foodById(id))?'':' · outside range');return s;}));
+    const selected=profileSelected.filter(id=>group.some(f=>f.id===id));
+    const color=f=>profileColors[selected.indexOf(f.id)]||'#374936';
+    paths.attr('stroke',color).attr('stroke-width',f=>selected.includes(f.id)||profileHover===f.id?3:1.5).attr('opacity',f=>!passes(f)?.035:profileHover?profileHover===f.id?1:.12:selected.includes(f.id)?1:.17);
+    paths.filter(f=>selected.includes(f.id)||profileHover===f.id).raise();detail.selectAll('*').remove();
+    const display=(profileHover?[profileHover]:selected).map(foodById).filter(f=>passes(f));
+    const lastKey=keys.at(-1)[1],ends=display.map(f=>({f,y:scales[lastKey](profileValue(f,lastKey))})).sort((a,b)=>a.y-b.y);
+    if(ends.length===2&&ends[1].y-ends[0].y<30){ends[0].y=Math.max(top,ends[0].y-15);ends[1].y=ends[0].y+30;}
+    ends.forEach(({f,y:labelY})=>{const actualY=scales[lastKey](profileValue(f,lastKey));detail.append('path').attr('d',`M870,${actualY}L895,${labelY}H904`).attr('stroke',color(f)).attr('fill','none');detail.append('text').attr('x',910).attr('y',labelY+4).attr('class','profile-end-label').attr('fill',color(f)).text(name(f));});
+    display.forEach((f,series)=>{keys.forEach(([,key,unit])=>{const v=profileValue(f,key);if(!Number.isFinite(v))return;detail.append('circle').attr('cx',x(key)).attr('cy',scales[key](v)).attr('r',4).attr('fill',color(f));detail.append('text').attr('class','profile-value').attr('x',x(key)+9).attr('y',scales[key](v)+(series?18:-10)).attr('fill',color(f)).text(`${fmt(v)} ${unit}`);});});
+    const count=group.filter(passes).length;$('#filter-count').textContent=`${count} of ${group.length} foods match${count===0?' — clear a range to explore again.':''}`;
+    svg.selectAll('.parallel-axis').each(function(_,i){const key=keys[i][1],r=profileRanges[key];d3.select(this).select('.range-label').text(r?`${fmt(r[0])}–${fmt(r[1])}`:'Drag to filter');});
+    $$('#profile-stickers button').forEach(b=>{const i=selected.indexOf(b.dataset.profileFood);b.setAttribute('aria-pressed',String(i>=0));b.style.setProperty('--food-color',profileColors[i]||'#374936');b.classList.toggle('excluded',!passes(foodById(b.dataset.profileFood)));});
+    $('#profile-legend').replaceChildren(...selected.map((id,i)=>{const f=foodById(id),el=document.createElement('span');el.className='legend-item';el.style.setProperty('--food-color',profileColors[i]);el.textContent=`${name(f)}${profileBasis==='calories'?` · ${fmt(10000/f.energy_kcal_per_100g)} g of food = 100 kcal`:''}${passes(f)?'':' · outside range'}`;return el;}));
   }
   paint();
 }

@@ -98,3 +98,19 @@
 .food-tooltip strong{font-size:11px;margin-bottom:2px}
 .food-tooltip-guess{color:#5f6c77;border-color:#b9c1c8}
 .food-tooltip-actual{color:#b43c2a;border-color:#b43c2a}
+
+/* Nutrient profiles: editorial heading, uninterrupted data field, food selection rail. */
+.explore #food-comparison{background:#fff7e8;border:0;border-top:1px solid #bc9e7d;padding:48px 0;margin-top:50px}
+.profile-heading h3{font-family:'Fraunces',serif;color:#702819;font-size:clamp(36px,4vw,58px);line-height:1.04;max-width:540px}
+.profile-heading p{max-width:440px;line-height:1.65}
+.profile-basis{display:flex;gap:0;margin:30px 0 10px}.profile-basis button{font:inherit;padding:10px 22px;color:#702819;background:transparent;border:1px solid #bc9e7d;cursor:pointer}.profile-basis button[aria-pressed=true]{background:#702819;color:#fff7e8}
+#profile-basis-note,.profile-pick-hint{font-size:14px;color:#6b655b}
+.profile-toolbar{margin:24px 0 8px;border-top:1px solid #dfccb2;border-bottom:1px solid #dfccb2;padding:14px 0;gap:22px;flex-wrap:wrap}.profile-toolbar label{font-size:13px}.profile-toolbar select{font:inherit;background:transparent;color:#702819;padding:6px;border:1px solid #bc9e7d;margin-left:8px}
+.parallel-scroll{overflow-x:auto}.parallel-scroll #nutrition-comparison{min-width:950px}
+.parallel-axis text{fill:#67716e;font-size:11px}.parallel-axis .axis-name{font-size:16px;fill:#293b36;font-weight:600}.parallel-axis .axis-unit{font-size:12px}.parallel-axis path,.parallel-axis line{stroke:#adb6ae}.parallel-axis .range-label{font-size:11px;fill:#6b655b}
+.parallel-brush .selection{fill:#59735b;fill-opacity:.18;stroke:#59735b}.parallel-brush .overlay{cursor:crosshair}.parallel-brush:focus-visible{outline:2px solid #b43c2a}
+.profile-value{stroke:#fff7e8;font-size:12px}.profile-end-label{font:12px 'DM Sans',sans-serif;paint-order:stroke;stroke:#fff7e8;stroke-width:3px}
+.profile-line{cursor:pointer;stroke-linecap:round}.profile-line:focus-visible{outline:none;stroke-width:5}
+#profile-legend{display:flex;flex-wrap:wrap;gap:16px;min-height:24px;font-size:13px}#profile-legend .legend-item{color:var(--food-color)}
+#profile-stickers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:14px 0 25px}.profile-sticker{display:flex;align-items:center;gap:8px;border:0;border-bottom:2px solid transparent;background:transparent;padding:9px 5px;min-height:60px;font:13px 'DM Sans',sans-serif;color:#702819;cursor:pointer}.profile-sticker img{width:40px;height:40px;object-fit:contain}.profile-sticker[aria-pressed=true]{background:transparent;border-bottom-color:var(--food-color);color:var(--food-color);font-weight:600}.profile-sticker.excluded{opacity:.3}.profile-sticker:focus-visible,.profile-basis button:focus-visible{outline:2px solid #b43c2a;outline-offset:3px}
+@media(max-width:800px){#profile-stickers{grid-template-columns:repeat(2,minmax(0,1fr))}.explore #food-comparison{padding:28px 12px}.profile-heading h3{font-size:38px}.profile-toolbar{gap:12px}}
