@@ -79,3 +79,5 @@
 
 /* Three results remain together on desktop, with values beside each name. */
 @media(min-width:1200px){.results-mode #rank-chart{max-width:1100px}.results-mode .workspace-charts{gap:12px}.results-mode .workspace-charts .swarm-figure h3{font-size:18px;margin-bottom:3px}.results-mode .workspace-charts figcaption{display:none}.results-mode .workspace-charts .distribution-unit,.results-mode .workspace-charts .distribution-axis text{font-size:12px}.results-mode .ranking-tools{padding:4px 0 12px}.results-mode .reveal-controls{margin-top:8px;padding-top:8px}.results-mode .workspace-charts .named-swarm svg{height:auto}.results-mode .actual-direct-value{font-size:12px}}
+
+.named-swarm{position:relative}.food-tooltip{position:absolute;z-index:20;max-width:calc(100% - 16px);padding:7px 10px;border:1px solid #d9bca8;border-radius:4px;background:#fff7e8;color:#702819;font:12px/1.4 'DM Sans',sans-serif;box-shadow:0 3px 10px #70281918;pointer-events:none}.food-tooltip[hidden]{display:none}
