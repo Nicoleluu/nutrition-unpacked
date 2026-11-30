@@ -123,13 +123,28 @@ function drawRankChart(){
     if(labelXs.at(-1)>width-widths.at(-1)/2-6){labelXs[labelXs.length-1]=width-widths.at(-1)/2-6;for(let i=labelXs.length-2;i>=0;i--)labelXs[i]=Math.min(labelXs[i],labelXs[i+1]-(widths[i]+widths[i+1])/2-6);}
     ordered.forEach((f,i)=>labels.set(f.id,{x:labelXs[i],y:labelTop,anchor:'middle'}));
     svg.attr('viewBox',`0 0 ${width} ${labelTop+22}`);
-    host.querySelector('.food-tooltip')?.remove();
-    const tooltip=document.createElement('div');tooltip.className='food-tooltip';tooltip.hidden=true;tooltip.setAttribute('role','tooltip');host.append(tooltip);
-    const hide=()=>{tooltip.hidden=true;svg.classed('has-food-focus',false);svg.selectAll('.stack-food').classed('food-focused',false);};
-    const show=f=>{svg.classed('has-food-focus',true);svg.selectAll('.stack-food').classed('food-focused',d=>d.id===f.id).filter(d=>d.id===f.id).raise();tooltip.textContent=`${name(f)} · ${fmt(ex(f))} kcal · ${fmt(ny(f))} g ${group.metric} / 100 g${distributionRevealed?` (Actual) · Your guess: ${fmt(oldX(f))} kcal · ${fmt(oldY(f))} g ${group.metric}`:' (prediction)'}`;tooltip.hidden=false;
+    host.querySelectorAll('.food-tooltip').forEach(el=>el.remove());
+    const tips=['guess','actual'].map(state=>{const el=document.createElement('div');el.className='food-tooltip food-tooltip-'+state;el.hidden=true;el.setAttribute('role','tooltip');host.append(el);return el;});
+    const hide=()=>{tips.forEach(el=>el.hidden=true);svg.selectAll('.tooltip-leader').remove();svg.classed('has-food-focus',false);svg.selectAll('.stack-food').classed('food-focused',false);};
+    const show=f=>{
+      svg.classed('has-food-focus',true);svg.selectAll('.stack-food').classed('food-focused',d=>d.id===f.id).filter(d=>d.id===f.id).raise();
+      svg.selectAll('.tooltip-leader').remove();tips.forEach(el=>el.hidden=true);
       const rect=svg.node().getBoundingClientRect(),hostRect=host.getBoundingClientRect(),scale=rect.width/width;
-      const left=Math.max(8,Math.min(rect.left-hostRect.left+x(ex(f))*scale-tooltip.offsetWidth/2,host.clientWidth-tooltip.offsetWidth-8));
-      tooltip.style.left=left+'px';tooltip.style.top=Math.max(2,(y(ny(f))-20)*scale)+'px';
+      const offsetX=rect.left-hostRect.left+host.scrollLeft,offsetY=rect.top-hostRect.top+host.scrollTop;
+      const states=distributionRevealed?[{title:'Your guess',energy:oldX(f),nutrient:oldY(f),tip:tips[0],color:'#87929c'},{title:'Actual',energy:actualX(f),nutrient:actualY(f),tip:tips[1],color:'#b43c2a'}]:[{title:'Your guess',energy:ex(f),nutrient:ny(f),tip:tips[0],color:'#87929c'}];
+      const boxes=[];
+      states.forEach((state,i)=>{
+        const {tip}=state;tip.replaceChildren();const heading=document.createElement('strong');heading.textContent=state.title;const value=document.createElement('span');value.textContent=`${fmt(state.energy)} kcal · ${fmt(state.nutrient)} g ${group.metric}`;tip.append(heading,value);tip.hidden=false;
+        const px=offsetX+x(state.energy)*scale,py=offsetY+y(state.nutrient)*scale;
+        const w=tip.offsetWidth,h=tip.offsetHeight;
+        const preferLeft=states.length===2?state.energy<=states[1-i].energy:px>rect.width/2;
+        let left=preferLeft?px-w-12:px+12;
+        left=Math.max(8,Math.min(left,Math.max(rect.width,host.clientWidth)-w-8));
+        let top=Math.max(2,py-h/2);
+        if(boxes.some(b=>left<b.left+b.w+8&&left+w+8>b.left&&top<b.top+b.h+6&&top+h+6>b.top))top=boxes[0].top+boxes[0].h+8;
+        tip.style.left=left+'px';tip.style.top=top+'px';boxes.push({left,top,w,h});
+        svg.append('line').attr('class','tooltip-leader').attr('pointer-events','none').attr('x1',x(state.energy)).attr('y1',y(state.nutrient)).attr('x2',(Math.max(left,Math.min(px,left+w))-offsetX)/scale).attr('y2',(top+h/2-offsetY)/scale).attr('stroke',state.color).attr('stroke-width',1).attr('opacity',.8);
+      });
     };
     const groups=svg.append('g').selectAll('g').data(group.foods).join('g').attr('class','stack-food').attr('role','button').attr('tabindex',0).attr('aria-label',f=>`${name(f)}, ${distributionRevealed?'actual':'estimated'} ${fmt(ex(f))} kcal per 100 g${hasHeight?', '+group.metric+' '+fmt(ny(f))+' g per 100 g':''}`).on('mouseenter',function(_,f){show(f);d3.select(this).raise();}).on('mouseleave',hide).on('blur',hide).on('focus',(_,f)=>show(f)).on('click',(_,f)=>show(f)).on('keydown',(e,f)=>{if(e.key==='Escape')hide();if(e.key==='Enter'||e.key===' '){e.preventDefault();show(f);}});
     groups.each(function(f,foodIndex){

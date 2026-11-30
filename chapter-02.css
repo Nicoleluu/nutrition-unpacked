@@ -92,3 +92,9 @@
 .food-focused .dot-fill{opacity:1}
 .workspace-charts .food-focused .food-direct-label{font-weight:600}
 @media(prefers-reduced-motion:reduce){.stack-food,.estimate-shift{transition:none}}
+
+.food-tooltip{width:max-content;max-width:230px;padding:6px 9px;box-shadow:none}
+.food-tooltip strong,.food-tooltip span{display:block}
+.food-tooltip strong{font-size:11px;margin-bottom:2px}
+.food-tooltip-guess{color:#5f6c77;border-color:#b9c1c8}
+.food-tooltip-actual{color:#b43c2a;border-color:#b43c2a}
