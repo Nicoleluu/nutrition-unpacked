@@ -2,14 +2,14 @@
 const profileKeys=[['Protein','protein_g_per_100g','g'],['Fiber','fiber_g_per_100g','g'],['Carbohydrate','carbohydrate_g_per_100g','g'],['Fat','fat_g_per_100g','g'],['Energy','energy_kcal_per_100g','kcal']];
 const profileColors=['#ae3827','#236e82'];
 let distributionRevealed=false,revealMotion=false,revealBusy=false;
-let profileBasis='weight', profileCategory='All', profileAll=false, profileSelected=[], profileRanges={}, profileHover=null, rankingDrag=false;
+let profileBasis='weight', profileCategory='All', profileSelected=[], profileRanges={}, profileHover=null, rankingDrag=false;
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rankingSelection={Protein:['chicken-breast','shrimp','beef-ribeye','whole-egg','edamame'],Vegetables:['kale','brussels-sprouts','broccoli','zucchini','cucumber'],Staples:['sweet-potato','taro','whole-wheat-bread','white-rice','rolled-oats']};
 function rankingFoods(cat){return dataset.groups[cat].foods.filter(f=>rankingSelection[cat].includes(f.id));}
 function rankGroup(){return rankingFoods(category);}
 let dotsPaused=false;
 function initRankStory(){
-  profileAll=false;profileSelected=['chicken-breast','edamame'];Object.entries(rounds).forEach(([cat,r])=>{r.order=rankingFoods(cat).map(f=>f.id);r.steps={};for(const step of ['energy','nutrient']){const state={order:d3.shuffle([...r.order]),confirmed:false,adjusted:false};state.positions=Object.fromEntries(state.order.map((id,i)=>[id,30+i*128]));syncPositionEstimates(state);r.steps[step]=state;}r.revealed=false;r.selected=r.steps.energy.order[0];});
+  profileSelected=[];Object.entries(rounds).forEach(([cat,r])=>{r.order=rankingFoods(cat).map(f=>f.id);r.steps={};for(const step of ['energy','nutrient']){const state={order:d3.shuffle([...r.order]),confirmed:false,adjusted:false};state.positions=Object.fromEntries(state.order.map((id,i)=>[id,30+i*128]));syncPositionEstimates(state);r.steps[step]=state;}r.revealed=false;r.selected=r.steps.energy.order[0];});
   $('#reveal-all').onclick=async()=>{
     if(revealBusy)return;revealBusy=true;$('#reveal-all').blur();$('#reveal-all').disabled=true;
     const workspace=$('#ranking-workspace');workspace.scrollIntoView({block:'start',behavior:'instant'});
@@ -33,7 +33,6 @@ function initRankStory(){
   };
   document.querySelectorAll('[data-profile-basis]').forEach(b=>b.onclick=()=>{if(profileBasis===b.dataset.profileBasis)return;profileBasis=b.dataset.profileBasis;profileRanges={};profileHover=null;drawComparison(true);});
   $('#profile-category').onchange=e=>{profileCategory=e.target.value;profileHover=null;profileSelected=profileSelected.filter(id=>profileFoods().some(f=>f.id===id));drawComparison();};
-  $('#all-foods').onclick=()=>{profileAll=!profileAll;profileRanges={};profileSelected=profileSelected.filter(id=>profileFoods().some(f=>f.id===id));drawComparison();};
   $('#clear-brush').onclick=()=>{profileRanges={};drawComparison();};
   $('#motion-toggle').onclick=()=>{dotsPaused=!dotsPaused;$('#rank-chart').classList.toggle('motion-paused',dotsPaused);$('#motion-toggle').textContent=dotsPaused?'Resume dot motion':'Pause dot motion';$('#motion-toggle').setAttribute('aria-pressed',String(dotsPaused));};
 }
@@ -44,7 +43,6 @@ function renderRank(){
   const host=$('#rank-chart');host.innerHTML=categoryOrder.map(cat=>`<section class="rank-pair" data-pair="${cat}"><aside class="prediction-column"><h3>${cat}</h3><p>Drag either column. Higher means more per 100 g; gaps set the difference.</p><div class="dual-rankings">${['energy','nutrient'].map(step=>`<div><h4>${step==='energy'?'Calories':dataset.groups[cat].metric==='protein'?'Protein':'Fiber'}</h4><small>${step==='energy'?'kcal':'g'} / 100 g</small><ol class="free-rank-board" id="prediction-${cat}-${step}" aria-label="${cat} ${step} ranking"></ol></div>`).join('')}</div></aside><figure class="swarm-figure"><h3>${cat}: ${distributionRevealed?'prediction & reality':'your prediction'}</h3><p>Left to right: calories · stack height: ${dataset.groups[cat].metric}</p><div class="named-swarm" id="swarm-${cat}"></div><figcaption>${distributionRevealed?'Hollow dots = your prediction. Filled dots = measured values.':'Starting positions are arbitrary guesses. Drag to change them; no actual food values are shown.'} Each dot = ${cat==='Protein'?'1 g protein':'1 g fiber'} per 100 g. A partially filled dot represents the remaining fraction of a gram; hover for exact values.</figcaption></figure></section>`).join('');
   const boards=document.createElement('div');boards.className='workspace-rankings';const charts=document.createElement('div');charts.className='workspace-charts';host.querySelectorAll('.rank-pair').forEach(pair=>{boards.append(pair.querySelector('aside'));charts.append(pair.querySelector('figure'));});host.replaceChildren(boards,charts);
   const active=category;Object.keys(dataset.groups).forEach(cat=>{category=cat;renderPrediction();});category=active;
-  if(!profileSelected.length)profileSelected=[current().selected];
   $('#food-comparison').hidden=!distributionRevealed;$('.details').hidden=!distributionRevealed;
   drawRankChart();if(distributionRevealed){drawComparison();renderSourceTable();}else{$('#data-table').replaceChildren();$('#ranking-source').textContent='Prediction stage: all chart values come from your estimates. Actual values and source records appear after Reveal.';}
   updateRevealControls();
@@ -54,7 +52,7 @@ function updateRevealControls(){
   $('.ranking-tools p').textContent=distributionRevealed?'Your prediction is shown in pale gray. Tomato-red dots show the real data. Each dot = 1 g. Predictions and real data use the same calorie scale; partial fills preserve decimals.':'Five foods per group. Drag to rank and adjust the gaps. Higher means more per 100 g. Starting positions are guesses, not actual values.';
   $('#reveal-status').textContent=distributionRevealed?'Your predictions are preserved in hollow dots. Select a food to compare exact values.':'Reveal whenever you are ready. Both columns update the chart immediately.';
 }
-function selectFood(id){category=foodById(id).category;current().selected=id;profileSelected=[id];renderPrediction();drawRankChart();if(distributionRevealed)drawComparison();}
+function selectFood(id){category=foodById(id).category;current().selected=id;renderPrediction();drawRankChart();if(distributionRevealed)drawComparison();}
 const boardTop=30,boardBottom=570,boardZero=600;
 function syncPositionEstimates(r){
   r.order.sort((a,b)=>r.positions[a]-r.positions[b]);
@@ -174,7 +172,7 @@ function drawRankChart(){
     });
   });
 }
-function profileFoods(){return (profileAll?foods:categoryOrder.flatMap(rankingFoods)).filter(f=>profileCategory==='All'||f.category===profileCategory);}
+function profileFoods(){return categoryOrder.flatMap(rankingFoods).filter(f=>profileCategory==='All'||f.category===profileCategory);}
 function profileValue(f,key){const v=f[key];return Number.isFinite(v)?profileBasis==='calories'?(f.energy_kcal_per_100g>0?v*100/f.energy_kcal_per_100g:NaN):v:NaN;}
 function passes(food){return Object.entries(profileRanges).every(([key,range])=>{const v=profileValue(food,key);return Number.isFinite(v)&&v>=range[0]-1e-8&&v<=range[1]+1e-8;});}
 function toggleProfile(id){profileSelected=profileSelected.includes(id)?profileSelected.filter(x=>x!==id):[...profileSelected.slice(-1),id];profileHover=null;drawComparison();}
@@ -183,7 +181,6 @@ function drawComparison(animate=false){
   const group=profileFoods(),width=1100,height=485,top=86,bottom=400;
   const keys=[profileKeys[0],profileKeys[3],...(profileBasis==='weight'?[profileKeys[4]]:[]),profileKeys[2],profileKeys[1]];
   const basis=profileBasis==='weight'?'100 g':'100 kcal';
-  $('#all-foods').textContent=profileAll?'Back to the selected 15':'Explore all 30 foods';$('#all-foods').setAttribute('aria-pressed',String(profileAll));
   document.querySelectorAll('[data-profile-basis]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.profileBasis===profileBasis)));
   $('#profile-basis-note').textContent=profileBasis==='weight'?'Equal weight. Compare the nutrients in 100 g of each food.':'Equal energy. Compare nutrients per 100 kcal; the corresponding food weight varies. Ranges reset when the basis changes.';
   const x=d3.scalePoint().domain(keys.map(k=>k[1])).range([65,870]);
@@ -207,11 +204,11 @@ function drawComparison(animate=false){
     if(profileRanges[key])bg.call(brush.move,profileRanges[key].map(scales[key]).sort((a,b)=>a-b));
   });
   const detail=svg.append('g').attr('class','profile-detail').attr('pointer-events','none');
-  const rack=$('#profile-stickers');rack.replaceChildren();group.forEach(f=>{const b=document.createElement('button');b.className='profile-sticker';b.dataset.profileFood=f.id;b.innerHTML=`<img src="${f.sticker}" alt=""><span>${name(f)}</span>`;b.onclick=()=>toggleProfile(f.id);rack.append(b);});
+  const rack=$('#profile-stickers');rack.replaceChildren();const categoryColors={Protein:'#946552',Vegetables:'#50765b',Staples:'#a18232'};categoryOrder.forEach(cat=>{const members=group.filter(f=>f.category===cat);if(!members.length)return;const section=document.createElement('section');section.className='profile-food-group';section.style.setProperty('--category-color',categoryColors[cat]);const heading=document.createElement('h4');heading.textContent=cat;section.append(heading);members.forEach(f=>{const b=document.createElement('button');b.className='profile-sticker';b.dataset.profileFood=f.id;b.innerHTML=`<img src="${f.sticker}" alt=""><span>${name(f)}</span>`;b.onclick=()=>toggleProfile(f.id);b.onmouseenter=b.onfocus=()=>{profileHover=f.id;paint();};b.onmouseleave=b.onblur=()=>{profileHover=null;paint();};section.append(b);});rack.append(section);});
   function paint(){
     const selected=profileSelected.filter(id=>group.some(f=>f.id===id));
-    const color=f=>profileColors[selected.indexOf(f.id)]||'#374936';
-    paths.attr('stroke',color).attr('stroke-width',f=>selected.includes(f.id)||profileHover===f.id?3:1.5).attr('opacity',f=>!passes(f)?.035:profileHover?profileHover===f.id?1:.12:selected.includes(f.id)?1:.17);
+    const color=f=>selected.length?(profileColors[selected.indexOf(f.id)]||'#8d9189'):categoryColors[f.category];
+    paths.attr('stroke',color).attr('stroke-width',f=>selected.includes(f.id)||profileHover===f.id?3:1.5).attr('opacity',f=>!passes(f)?.035:profileHover?profileHover===f.id?1:.12:selected.includes(f.id)?1:selected.length?.17:.52);
     paths.filter(f=>selected.includes(f.id)||profileHover===f.id).raise();detail.selectAll('*').remove();
     const display=(profileHover?[profileHover]:selected).map(foodById).filter(f=>passes(f));
     const lastKey=keys.at(-1)[1],ends=display.map(f=>({f,y:scales[lastKey](profileValue(f,lastKey))})).sort((a,b)=>a.y-b.y);
@@ -220,8 +217,9 @@ function drawComparison(animate=false){
     display.forEach((f,series)=>{keys.forEach(([,key,unit])=>{const v=profileValue(f,key);if(!Number.isFinite(v))return;detail.append('circle').attr('cx',x(key)).attr('cy',scales[key](v)).attr('r',4).attr('fill',color(f));detail.append('text').attr('class','profile-value').attr('x',x(key)+9).attr('y',scales[key](v)+(series?18:-10)).attr('fill',color(f)).text(`${fmt(v)} ${unit}`);});});
     const count=group.filter(passes).length;$('#filter-count').textContent=`${count} of ${group.length} foods match${count===0?' — clear a range to explore again.':''}`;
     svg.selectAll('.parallel-axis').each(function(_,i){const key=keys[i][1],r=profileRanges[key];d3.select(this).select('.range-label').text(r?`${fmt(r[0])}–${fmt(r[1])}`:'Drag to filter');});
-    $$('#profile-stickers button').forEach(b=>{const i=selected.indexOf(b.dataset.profileFood);b.setAttribute('aria-pressed',String(i>=0));b.style.setProperty('--food-color',profileColors[i]||'#374936');b.classList.toggle('excluded',!passes(foodById(b.dataset.profileFood)));});
+    $$('#profile-stickers button').forEach(b=>{const i=selected.indexOf(b.dataset.profileFood);b.setAttribute('aria-pressed',String(i>=0));b.style.setProperty('--food-color',profileColors[i]||'#374936');b.classList.toggle('excluded',!passes(foodById(b.dataset.profileFood)));b.classList.toggle('profile-hovered',profileHover===b.dataset.profileFood);});
     $('#profile-legend').replaceChildren(...selected.map((id,i)=>{const f=foodById(id),el=document.createElement('span');el.className='legend-item';el.style.setProperty('--food-color',profileColors[i]);el.textContent=`${name(f)}${profileBasis==='calories'?` · ${fmt(10000/f.energy_kcal_per_100g)} g of food = 100 kcal`:''}${passes(f)?'':' · outside range'}`;return el;}));
+    if(!selected.length)$('#profile-legend').textContent='These 15 foods: category colors show their nutrient profiles. Hover to follow one food; click to compare two.';
   }
   paint();
 }
