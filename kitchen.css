@@ -57,3 +57,26 @@
 .vegetable-zone .grocery-token.stored{width:88%;margin-inline:auto}
 
 @media(max-width:700px){#sort-panel{max-width:none}#sort-panel .task-title h3{font-size:28px}#sort-panel .kitchen-mobile-hint{margin:6px 0;font-size:12px}#sort-panel .activity-footer{flex-direction:row;flex-wrap:wrap}#sort-panel .activity-footer>div{width:auto}#sort-panel .method-note{font-size:10px}}
+
+/* Retain original guesses while corrected foods trace a persistent comparison. */
+.reviewing .grocery-token.stored{animation:none}
+.reviewing .kitchen-zone{z-index:4}
+.reviewing .tray-foods{overflow:visible}
+.reviewing .grocery-token.stored.review-answer{z-index:9}
+.review-wrong{filter:sepia(1) saturate(5) hue-rotate(320deg)!important;outline:2px solid #b94232;border-radius:5px}
+.review-guess{filter:grayscale(1) brightness(.65)!important;opacity:.48}
+.review-answer,.review-guess{pointer-events:auto!important;cursor:pointer!important}
+.review-pending{visibility:hidden}
+.review-trails{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;overflow:visible}
+.review-path{fill:none;stroke:#a54a36;stroke-width:2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;opacity:0}
+.review-path.shown{opacity:.75}
+.review-focus .review-path.shown{opacity:.1}
+.review-focus .review-path.review-active{opacity:1;stroke-width:2.5}
+.review-guess.review-active{opacity:.8;outline:2px dashed #a54a36}
+.review-answer.review-active{outline:2px solid #a54a36;border-radius:4px}
+
+#sort-panel{overflow-anchor:none}.review-path{filter:drop-shadow(0 0 1px #fff4df)}
+
+.kitchen-zone .grocery-token.stored{max-width:var(--token-max,100%);margin-inline:auto}
+
+.reviewing .drawer-glass,.reviewing .drawer-rim{z-index:5}
