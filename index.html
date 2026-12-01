@@ -1,27 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Did you eat what you thought you ate?</title><meta name="description" content="Explore what is in your food. Sort ingredients, make a prediction, and discover their nutrients."><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="chapter-02.css?v=profile-workspace-1"><script defer src="assets/vendor/d3.min.js"></script><script defer src="rank-story.js?v=profile-workspace-1"></script><script defer src="site.js?v=profile-workspace-1"></script><link rel="stylesheet" href="chapter-03.css?v=broccoli-scroll-1"><script defer src="chapter-03.js?v=broccoli-scroll-1"></script><link rel="stylesheet" href="chapter-04.css?v=plate-1"><script defer src="chapter-04.js?v=plate-1"></script><link rel="stylesheet" href="chapter-01.css?v=balanced-1"><script defer src="chapter-01.js?v=balanced-1"></script><link rel="stylesheet" href="cover.css?v=cover-2"><script defer src="cover.js?v=cover-2"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Did you eat what you thought you ate?</title><meta name="description" content="Explore what is in your food. Sort ingredients, make a prediction, and discover their nutrients."><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="chapter-02.css?v=profile-workspace-1"><script defer src="assets/vendor/d3.min.js"></script><script defer src="rank-story.js?v=profile-workspace-1"></script><script defer src="site.js?v=profile-workspace-1"></script><link rel="stylesheet" href="chapter-03.css?v=broccoli-scroll-1"><script defer src="chapter-03.js?v=broccoli-scroll-1"></script><link rel="stylesheet" href="chapter-04.css?v=plate-1"><script defer src="chapter-04.js?v=plate-1"></script><link rel="stylesheet" href="chapter-01.css?v=balanced-1"><link rel="stylesheet" href="cover.css?v=cover-3"><script defer src="cover.js?v=cover-3"></script></head>
 <body>
 <header class="nav"><a href="#home" class="wordmark">nutrition<br><strong>unpacked.</strong></a><nav aria-label="Main navigation"><a href="#explore">Explore the food</a><a href="stickers.html">All 30 food stickers</a><a href="credits.html">Sources</a></nav></header>
 <main>
 <section id="home" class="cover-story" aria-labelledby="cover-title">
 <div class="cover-stage">
 <div class="cover-type"><h1 id="cover-title"><span>Did you eat</span><span>what you thought</span><span>you ate?</span></h1><p class="cover-deck">A closer look at what<br>familiar foods give us.</p></div>
-<div class="cover-table" aria-hidden="true"><img src="assets/illustrations/tabletop-v1.png" alt=""></div>
-<div class="cover-dish" aria-hidden="true"><div></div></div>
-<img class="cover-food cover-broccoli" data-cover-food="broccoli" src="assets/food/broccoli.png" alt="Broccoli" draggable="false">
-<img class="cover-food cover-potato" data-cover-food="potato" src="assets/food/sweet-potato.png" alt="Sweet potato" draggable="false">
-<img class="cover-food cover-egg" data-cover-food="egg" src="assets/food/whole-egg.png" alt="Whole egg" draggable="false">
-<img class="cover-food cover-oats" data-cover-food="oats" src="assets/food/rolled-oats.png" alt="Rolled oats" draggable="false">
-<div class="cover-arrival"><p>Let’s start with a meal.</p><h2>What makes<br>a balanced plate?</h2><p class="cover-portion-note">Ingredient stickers, not serving sizes.</p></div>
+<div class="cover-table" aria-hidden="true"><img src="assets/illustrations/tabletop-v2.png" alt=""></div>
+<img class="cover-food cover-broccoli" src="assets/illustrations/broccoli-v1.png" alt="Illustrated cooked broccoli" draggable="false">
+<img class="cover-food cover-potato" src="assets/illustrations/salmon-v1.png" alt="Illustrated grilled salmon" draggable="false">
+<img class="cover-food cover-egg" src="assets/illustrations/tomatoes-v1.png" alt="Illustrated cherry tomatoes" draggable="false">
+<img class="cover-food cover-oats" src="assets/illustrations/rice-v1.png" alt="Illustrated cooked brown rice" draggable="false">
+<img class="cover-oil" src="assets/illustrations/oil-v1.png" alt="Olive oil bottle" draggable="false">
+<div class="cover-shade" aria-hidden="true"></div>
+<div class="cover-arrival"><h2>What makes<br>a balanced plate?</h2></div>
+<div class="plate-lessons">
+<section class="plate-lesson"><h3><span>½</span> Vegetables &amp; fruits</h3><p>Bring color and variety to your plate, along with fiber, vitamins, and minerals.</p></section>
+<section class="plate-lesson"><h3><span>¼</span> Whole grains</h3><p>Keep the fiber-rich bran and nutrient-rich germ. Choose whole grains over refined grains.</p></section>
+<section class="plate-lesson"><h3><span>¼</span> Healthy protein</h3><p>Protein helps build and repair the body. Choose sources such as fish, poultry, beans, and nuts.</p></section>
+<section class="plate-lesson"><h3>Healthy plant oils</h3><p>In moderation. Choose oils rich in unsaturated fats, such as olive oil, rather than butter.</p></section>
+<section class="plate-lesson"><h3>Water, your everyday drink</h3><p>Stay hydrated without added sugar. Water, unsweetened tea, or coffee can replace sugary drinks.</p></section>
+</div>
+<p class="plate-source">Based on <a href="https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/">Harvard’s Healthy Eating Plate</a><span>Approximate food-group proportions, not calorie or weight percentages.</span></p>
+<nav class="plate-controls" aria-label="Explore the balanced plate"><button data-lesson="0" aria-label="Vegetables and fruits">½</button><button data-lesson="1" aria-label="Whole grains">¼</button><button data-lesson="2" aria-label="Healthy protein">¼</button><button data-lesson="3">Oil</button><button data-lesson="4">Water</button><button data-lesson="5">All</button></nav>
 <a class="cover-scroll" href="#balanced-plate">Take a closer look <span aria-hidden="true">↓</span></a>
 <span class="cover-folio" aria-hidden="true">Food, intuition & a little evidence.</span>
-</div></section>
-<section id="balanced-plate" class="balance-chapter" aria-labelledby="balance-title">
-<div class="balance-scroll"><div class="balance-stage">
-<div class="balance-layout"><div class="balance-copy"><p class="small-intro">01 / A balanced plate</p><h2 id="balance-title">A starting point. <br>Not a formula.</h2><p class="balance-lead">A simple guide to food groups—not a formula for calories or nutrients.</p><div class="balance-steps" aria-label="Build the plate"><button data-balance-step="0"><strong>½</strong><span>Vegetables & fruit<small>Start with variety.</small></span></button><button data-balance-step="1"><strong>¼</strong><span>Whole grains<small>Make room for whole grains.</small></span></button><button data-balance-step="2"><strong>¼</strong><span>Protein<small>Include a variety of sources.</small></span></button></div><p class="balance-instruction">Scroll to build the plate. <br>Click a revealed section to swap its ingredients.</p></div>
-<div class="balance-visual"><div id="balance-chart"></div><p id="balance-selection" role="status" aria-live="polite">Food examples—not prescribed serving sizes.</p><div class="balance-extras"><span>Water as your main drink</span><span><img src="assets/food/olive-oil.svg" alt=""> Healthy plant oils in moderation</span></div></div></div>
-<div class="balance-progress" aria-hidden="true"><span></span></div><p class="balance-source">Adapted from <a href="https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/">Harvard Healthy Eating Plate</a>. Sections show approximate food-group proportions—not calorie, nutrient or gram percentages. Sticker sizes and counts do not represent portions.</p>
-</div></div>
+</div><span id="balanced-plate" class="plate-anchor" aria-hidden="true"></span></section>
+<section id="plate-bridge" class="balance-chapter" aria-label="From the plate to the ingredients">
 <div class="balance-bridge"><h3>A place on the plate<br>doesn’t tell the whole story.</h3><p>Foods in the same group can contain very different amounts of protein, fiber and energy.</p><p class="balance-scope">Next, we use broader meal-planning groups: Protein, Vegetables and Staples. Staples includes roots and refined grains—not only whole grains.</p><a href="#explore">Get to know your ingredients ↓</a></div>
 </section>
 <section id="explore" class="explore">
