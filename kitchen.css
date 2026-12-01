@@ -1,0 +1,50 @@
+@font-face{font-family:'Patrick Hand';src:url('assets/fonts/PatrickHand-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+#sort-panel{max-width:1320px;margin-inline:auto}
+#sort-panel .task-title{text-align:center;margin-top:50px}
+#sort-panel .task-title h3{font-size:clamp(32px,4vw,56px)}
+#sort-panel .task-title p{margin:auto;max-width:680px}
+#sort-panel .sort-progress{margin:18px 0 12px}
+.kitchen-viewport{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#b48868 #fff7e8}
+.kitchen-scene{position:relative;aspect-ratio:3/2;width:100%;isolation:isolate;container-type:inline-size;overflow:hidden}
+.kitchen-background{position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none}
+.kitchen-zone{position:absolute;z-index:2;border:0;background:none;border-radius:5px}
+.protein-zone{left:13.5%;top:0;width:35.5%;height:35.5%}
+.vegetable-zone{left:14%;top:37%;width:34%;height:18%}
+.staples-zone{left:69.5%;top:26%;width:25%;height:27%}
+.kitchen-zone.target{background:#fff5c52e;outline:3px dashed #fff0b5;outline-offset:-4px}
+.kitchen-zone .tray-heading{position:absolute;z-index:4;font:400 2.6cqw/1 'Patrick Hand',cursive;color:#5b302b;padding:0;display:flex;justify-content:center;white-space:nowrap;border-radius:5px;height:3.6cqw;min-height:0;letter-spacing:0;background:transparent;gap:.3em}
+.protein-zone .tray-heading{top:58%;left:34%;width:33%}
+.vegetable-zone .tray-heading{top:51%;left:30%;width:42%}
+.staples-zone .tray-heading{top:30.5%;left:28%;width:40%}
+.kitchen-zone .tray-count{font:400 1.3cqw 'Patrick Hand',cursive;align-self:center}
+.kitchen-zone.awaiting .tray-heading{box-shadow:0 0 0 2px #fbe2ad;background:#fff1d0}
+.kitchen-zone .tray-heading:hover{background:#ffedc3}
+.kitchen-zone .tray-heading:focus-visible{outline:3px solid #702819;outline-offset:2px;background:#fff1d0}
+.kitchen-zone .tray-foods{position:absolute;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:1%;min-height:0;overflow-y:auto;scrollbar-width:thin;width:96%;left:2%;height:92%;top:2%;padding:0}
+.protein-zone .tray-foods{top:26%;height:70%;padding-top:0;row-gap:10%}
+.vegetable-zone .tray-foods{top:0;height:92%;align-content:start}
+.staples-zone .tray-foods{grid-template-columns:repeat(3,minmax(0,1fr));top:1%;height:96%;row-gap:20%}
+.kitchen-zone .tray-foods:empty:after{display:none}
+.kitchen-scene #food-rack{position:absolute;inset:0;display:block;min-height:0;max-height:none;overflow:visible;padding:0;pointer-events:none}
+.grocery-token{border:0;background:none;padding:0;display:block;position:absolute;width:10%;color:#542821;cursor:grab;touch-action:pan-y;transform:translateX(-50%) rotate(var(--tilt,0deg));pointer-events:auto;user-select:none}
+.grocery-art{display:block;width:100%;aspect-ratio:0.9;background-image:url('assets/illustrations/grocery-atlas-v1.png');background-size:500% 300%;background-position:var(--sprite-x) var(--sprite-y);background-repeat:no-repeat;pointer-events:none}
+.grocery-token .grocery-name{position:absolute;left:50%;top:0;transform:translate(-50%,-15%);max-width:125%;min-width:75%;width:max-content;background:#fff2d9ed;box-shadow:0 1px 2px #54312b22;padding:1px 5px;border-radius:2px;font:400 1.55cqw/1.03 'Patrick Hand',cursive;text-align:center;pointer-events:none}
+.grocery-token[aria-pressed=true]{filter:drop-shadow(0 0 4px #fff9c9);outline:2px dashed #702819;outline-offset:3px;border-radius:10px;z-index:8}
+.grocery-token:focus-visible{outline:3px solid #702819;outline-offset:4px;border-radius:6px;z-index:8}
+.grocery-token:hover{filter:brightness(1.08);z-index:7}
+.grocery-token.lifted{visibility:hidden}
+.grocery-token.stored{position:relative;left:auto;top:auto;width:100%;transform:none;cursor:default;pointer-events:none;animation:put-away .28s ease-out}
+.grocery-token.stored .grocery-name{font-size:1.05cqw;top:auto;bottom:0;transform:translate(-50%,0);padding:0 2px;max-width:130%}
+.bag-fronts{position:absolute;inset:0;z-index:5;pointer-events:none;background:url('assets/illustrations/kitchen-empty-v1.png') 0 0/100% 100%;clip-path:polygon(0 86%,3% 90%,10% 93%,21% 91.5%,32% 87%,33.5% 83%,35% 88%,40% 90%,51% 90.5%,61% 89.5%,66% 86%,68% 85%,72% 89%,80% 90.5%,90% 89%,97% 86%,100% 83%,100% 100%,0 100%)}
+#sort-panel #counter-empty{position:absolute;z-index:6;left:35%;bottom:7%;width:30%;margin:0;text-align:center;color:#fff7e8;font:400 3cqw 'Patrick Hand',cursive;text-shadow:0 2px 2px #34233c}
+.grocery-token.dragging{position:fixed!important;z-index:1000!important;width:120px!important;pointer-events:none;transform:rotate(-7deg);filter:drop-shadow(0 10px 8px #32213b55);background:none;border:0}
+.grocery-token.dragging .grocery-name{font:17px/1 'Patrick Hand',cursive}
+.kitchen-mobile-hint{display:none}
+#sort-panel .method-note{font-size:12px}
+@keyframes put-away{from{opacity:.4;transform:translateY(-12px) scale(1.08)}to{opacity:1;transform:none}}
+@media(max-width:700px){.kitchen-scene{min-width:680px}.kitchen-mobile-hint{display:block;font-size:13px;text-align:center;color:#765e4b}.kitchen-viewport{margin-inline:-5.55%;padding-bottom:8px}#sort-panel .task-title p{font-size:14px}#sort-panel .activity-footer{gap:12px}#sort-panel .activity-footer>div{width:100%}#sort-panel .primary{min-height:44px}.kitchen-zone .tray-heading{min-height:32px}.grocery-token .grocery-name{font-size:13px}.grocery-token.stored .grocery-name{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.grocery-token.stored{animation:none}}
+/* Keep groceries clear of the painted shelf labels. */
+.staples-zone .tray-foods{row-gap:6%;grid-auto-rows:44%;height:96%;align-content:start}
+.staples-zone .grocery-token.stored{width:76%;margin-inline:auto}
+.vegetable-zone .grocery-token.stored{width:88%;margin-inline:auto}
