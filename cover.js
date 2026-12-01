@@ -14,12 +14,12 @@
     const w=tableImage.offsetWidth,ih=tableImage.offsetHeight,size=w*.45,cx=stage.offsetWidth*.5-w*.01,cy=h*tableY+ih*.10;
     foods.forEach((el,i)=>{const g=geometry[i];if(!g)return;const tx=cx+targets[i][0]*size,ty=cy+targets[i][1]*size,scale=1+(size*sizes[i]/g.w-1)*move;el.style.transform=`translate(${(tx-g.x)*move}px,${(ty-g.y)*move}px) rotate(${rotations[i]*(1-move)}deg) scale(${scale})`});
     const phase=(u-1.35)/.85,index=phase>=0&&phase<5?Math.floor(phase):-1,local=phase-Math.floor(phase),strength=index<0?0:Math.min(ease(local/.16),ease((1-local)/.16));
-    const oilX=cx-w*.36,oilY=h*tableY-ih*.39;
-    const spots=[[cx-size*.18,cy,size*.30,size*.44],[cx+size*.18,cy+size*.19,size*.27,size*.26],[cx+size*.18,cy-size*.15,size*.29,size*.23],[oilX,oilY,w*.12,ih*.25],[stage.offsetWidth*.5+w*.34,h*tableY-ih*.28,w*.13,ih*.22]];
+    const oilX=cx-w*.36,oilY=h*tableY-ih*.445;
+    const spots=[[cx-size*.18,cy,size*.30,size*.44],[cx+size*.18,cy+size*.19,size*.27,size*.26],[cx+size*.18,cy-size*.15,size*.29,size*.23],[oilX,oilY,w*.15,ih*.30],[stage.offsetWidth*.5+w*.34,h*tableY-ih*.28,w*.13,ih*.22]];
     if(index>=0){const [x,y,rx,ry]=spots[index];shade.style.setProperty('--sx',x+'px');shade.style.setProperty('--sy',y+'px');shade.style.setProperty('--rx',rx+'px');shade.style.setProperty('--ry',ry+'px')}
     shade.style.opacity=strength;section.classList.toggle('inspecting',strength>.4);
     lessons.forEach((el,i)=>{el.classList.toggle('active',i===index);el.style.opacity=i===index?strength:0;el.setAttribute('aria-hidden',String(!reduced.matches&&i!==index))});
-    const oilIn=ease((u-3.9)/.3);oil.style.width=w*.28+'px';oil.style.height=ih*.42+'px';oil.style.left=oilX-w*.14+'px';oil.style.top=oilY-ih*.21+'px';oil.style.opacity=oilIn;oil.style.transform=`translateX(${-(1-oilIn)*w*.3}px) rotate(-8deg)`;
+    const oilIn=ease((u-3.9)/.3);oil.style.width=w*.35+'px';oil.style.height=ih*.525+'px';oil.style.left=oilX-w*.175+'px';oil.style.top=oilY-ih*.2625+'px';oil.style.opacity=oilIn;oil.style.transform=`translateX(${-(1-oilIn)*w*.3}px) rotate(-8deg)`;
     [source,controls].forEach(el=>{el.style.opacity=ease((u-.9)/.25);el.style.visibility=u>.9?'visible':'hidden'});buttons.forEach((b,i)=>{if(i===(index<0?5:index))b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   }
   buttons.forEach((b,i)=>b.addEventListener('click',()=>{const top=section.getBoundingClientRect().top+scrollY+(i===5?5.9:1.35+i*.85+.4)*stage.offsetHeight;scrollTo({top,behavior:reduced.matches?'instant':'smooth'})}));
