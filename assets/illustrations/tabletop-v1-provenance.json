@@ -1,0 +1,7 @@
+{
+  "tool": "Built-in image_gen imagegen",
+  "transparent_background": false,
+  "prompt": "Create a production website background illustration, landscape 3:2. A perfectly overhead orthographic dining table, in the hand-painted 2D gouache game-art style of Venba: chalky stippled grain, irregular dry-brush contours, flat layered pastel color shapes, salmon coral and peach tabletop, blue-teal textiles, lavender blue shadows, buttery cream ceramic. NO food, NO lettering, NO characters. One large EMPTY perfectly circular dinner plate centered EXACTLY at x50%, y54% of image, diameter 47% of image HEIGHT. Plate creamy pale interior, hand-painted double muted blue rim, absolutely empty center for later compositing food photos. To left a folded blue teal napkin with restrained yellow botanical pattern and silver lavender fork, to right a lavender knife and spoon, at upper right a top-view glass of water on a round blue coaster; lower left edge a small coral cloth corner. Gentle wood grain in coral table as irregular brush lines, not notebook paper. Objects deliberately arranged around main plate, no overlap with plate. Upper 22% of image fairly empty and low contrast for website heading overlay. Rich tactile illustration as in a cozy narrative cooking videogame, not photoreal, not 3D, not clean vector, not cartoon faces. All objects true overhead top view. Soft solid offset painterly shadows. Table fills entire canvas to all edges. No typography, no watermark.",
+  "reference": "https://venbagame.com/",
+  "output": "tabletop-v1.png"
+}

@@ -4,6 +4,8 @@
   const stage = section.querySelector('.cover-stage');
   const type = section.querySelector('.cover-type');
   const dish = section.querySelector('.cover-dish');
+  const table = section.querySelector('.cover-table');
+  const tableImage = table.querySelector('img');
   const arrival = section.querySelector('.cover-arrival');
   const cue = section.querySelector('.cover-scroll');
   const folio = section.querySelector('.cover-folio');
@@ -22,6 +24,7 @@
     pending=false;
     if(reduced.matches){
       type.style.transform=''; type.style.opacity='';
+      table.style.opacity='0';arrival.style.opacity='0';
       foodNodes.forEach(el=>el.style.transform='');
       cue.style.opacity='';cue.style.visibility='';folio.style.opacity='';return;
     }
@@ -30,15 +33,18 @@
     type.style.transform=`translateY(${-fade*stage.offsetHeight*.28}px)`;
     type.style.opacity=1-fade;
     dish.style.opacity=ease((p-.32)/.38);
+    table.style.opacity=ease((p-.32)/.38);
     dish.style.transform=`translate(-50%,-50%) scale(${.8+.2*move})`;
     arrival.style.opacity=ease((p-.62)/.3);
     cue.style.opacity=1-ease(p/.2);cue.style.visibility=p>.3?'hidden':'visible';
     folio.style.opacity=1-ease(p/.2);
-    const size=dish.offsetWidth;
+    const size=tableImage.offsetWidth*.45;
+    const centerX=stage.offsetWidth*.5-tableImage.offsetWidth*.01;
+    const centerY=stage.offsetHeight*.55+tableImage.offsetHeight*.10;
     foodNodes.forEach((el,i)=>{
       const g=geometry[i];if(!g)return;
-      const tx=stage.offsetWidth*.5+targets[i][0]*size;
-      const ty=stage.offsetHeight*.54+targets[i][1]*size;
+      const tx=centerX+targets[i][0]*size;
+      const ty=centerY+targets[i][1]*size;
       const scale=1+(size*(i===2?.29:.46)/g.w-1)*move;
       el.style.transform=`translate(${(tx-g.x)*move}px,${(ty-g.y)*move}px) rotate(${rotations[i]*(1-move)}deg) scale(${scale})`;
     });
@@ -46,4 +52,5 @@
   addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(render)}},{passive:true});
   addEventListener('resize',measure);reduced.addEventListener('change',measure);
   document.fonts.ready.then(measure);measure();
+  tableImage.addEventListener('load',measure);
 })();

@@ -7,14 +7,13 @@ body{background:#fff7e8}
 .cover-type{position:absolute;inset:18% 0 auto;z-index:2;text-align:center;will-change:transform,opacity}
 .cover-type h1{font:600 clamp(74px,9.6vw,166px)/.99 'Fraunces',serif;letter-spacing:-.065em;margin:0 auto;width:94%;color:#b73524}
 .cover-type h1 span{display:block;white-space:nowrap}
-.cover-type h1 span:first-child{transform:translateX(-5%)}
-.cover-type h1 span:last-child{transform:translateX(5%)}
-.cover-deck{font:400 clamp(15px,1.4vw,20px)/1.45 'DM Sans',sans-serif;color:#702819;text-align:left;position:relative;width:max-content;margin:28px 0 0 50%}
+.cover-type h1 span:first-child,.cover-type h1 span:last-child{transform:none}
+.cover-deck{font:400 clamp(15px,1.4vw,20px)/1.45 'DM Sans',sans-serif;color:#702819;text-align:center;position:relative;width:max-content;margin:28px auto 0}
 .cover-food{position:absolute;object-fit:contain;z-index:3;pointer-events:none;filter:drop-shadow(0 7px 3px #70281919);will-change:transform;max-width:none}
 .cover-broccoli{width:34vw;height:42vh;left:-8vw;top:56%;transform:rotate(-20deg)}
 .cover-potato{width:35vw;height:38vh;left:79vw;top:23%;transform:rotate(-38deg)}
 .cover-egg{width:14vw;height:21vh;left:73vw;top:66%;transform:rotate(20deg)}
-.cover-oats{width:13vw;height:17vh;left:18vw;top:10%;transform:rotate(-12deg);z-index:1}
+.cover-oats{width:11vw;height:14vh;left:10vw;top:9%;transform:rotate(-12deg);z-index:1}
 .cover-scroll{position:absolute;left:50%;bottom:29px;transform:translateX(-50%);font:14px 'DM Sans',sans-serif;text-decoration:none;color:#702819;z-index:5;display:flex;align-items:center;gap:24px}
 .cover-scroll span{font-size:24px}.cover-folio{display:none}
 .cover-dish{position:absolute;width:min(48vw,64vh);aspect-ratio:1;left:50%;top:54%;transform:translate(-50%,-50%) scale(.8);border-radius:49% 51% 50% 50%;border:3px solid #658998;background:#f4eddc;box-shadow:inset 0 0 0 13px #fffaf0,inset 0 0 0 15px #b6c7c7,0 9px 0 #7028190b;opacity:0;z-index:0}
@@ -23,6 +22,12 @@ body{background:#fff7e8}
 .cover-arrival>p:first-child{font:14px 'DM Sans',sans-serif;color:#702819;margin:10px}
 .cover-arrival h2{font:500 clamp(30px,3.5vw,52px)/1.05 'Fraunces',serif;letter-spacing:-.04em;margin:0}
 .cover-portion-note{position:absolute;top:78svh;width:100%;font:11px 'DM Sans',sans-serif;color:#626b70}
+.cover-table{position:absolute;inset:0;background:#f6a18c;opacity:0;z-index:0;pointer-events:none}
+.cover-table img{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:min(100vw,135svh);height:auto;max-width:none;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 94%,transparent);mask-composite:intersect}
+.cover-stage .cover-dish{visibility:hidden}
+.cover-arrival{color:#702819}
+.cover-arrival .cover-portion-note{top:84svh;color:#702819}
 @media(min-width:1600px){.cover-type{top:16%}.cover-deck{margin-top:35px}}
 @media(max-width:700px){.nav{padding:20px 6%}.nav nav a{font-size:11px}.nav nav a[href="stickers.html"]{display:none}.nav nav{gap:15px}.cover-stage{min-height:560px}.cover-type{top:27%}.cover-type h1{font-size:10.7vw;line-height:1.1;width:100%;letter-spacing:-.06em}.cover-deck{font-size:14px;margin:25px 0 0 35%}.cover-broccoli{width:54vw;height:29vh;left:-18vw;top:65%}.cover-potato{width:50vw;height:25vh;left:77vw;top:35%}.cover-egg{width:22vw;height:17vh;left:73vw;top:68%}.cover-oats{width:22vw;height:16vh;left:12vw;top:12%}.cover-folio{display:none}.cover-dish{width:80vw}.cover-arrival{top:12%}.cover-arrival h2{font-size:34px}.cover-portion-note{top:69svh}.cover-scroll{font-size:12px;bottom:22px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.cover-story{height:100svh;min-height:600px}.cover-food,.cover-type{will-change:auto}.cover-arrival,.cover-dish{display:none}}
+@media(max-width:700px){.cover-deck{margin:25px auto 0}.cover-oats{left:7vw;top:13%;width:19vw}.cover-table img{width:112vw}.cover-arrival .cover-portion-note{top:75svh}}
