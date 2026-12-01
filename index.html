@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Did you eat what you thought you ate?</title><meta name="description" content="Explore what is in your food. Sort ingredients, make a prediction, and discover their nutrients."><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="chapter-02.css?v=profile-workspace-1"><script defer src="assets/vendor/d3.min.js"></script><script defer src="rank-story.js?v=profile-workspace-1"></script><script defer src="site.js?v=kitchen-2"></script><link rel="stylesheet" href="chapter-03.css?v=broccoli-scroll-1"><script defer src="chapter-03.js?v=broccoli-scroll-1"></script><link rel="stylesheet" href="chapter-04.css?v=plate-1"><script defer src="chapter-04.js?v=plate-1"></script><link rel="stylesheet" href="chapter-01.css?v=balanced-1"><link rel="stylesheet" href="cover.css?v=cover-6"><script defer src="cover.js?v=cover-6"></script><link rel="stylesheet" href="kitchen.css?v=kitchen-2"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Did you eat what you thought you ate?</title><meta name="description" content="Explore what is in your food. Sort ingredients, make a prediction, and discover their nutrients."><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="site.css?v=sources-1"><link rel="stylesheet" href="chapter-02.css?v=profile-workspace-1"><script defer src="assets/vendor/d3.min.js"></script><script defer src="rank-story.js?v=profile-workspace-1"></script><script defer src="site.js?v=kitchen-2"></script><link rel="stylesheet" href="chapter-03.css?v=broccoli-scroll-1"><script defer src="chapter-03.js?v=broccoli-scroll-1"></script><link rel="stylesheet" href="chapter-04.css?v=plate-1"><script defer src="chapter-04.js?v=plate-1"></script><link rel="stylesheet" href="chapter-01.css?v=balanced-1"><link rel="stylesheet" href="cover.css?v=cover-6"><script defer src="cover.js?v=cover-6"></script><link rel="stylesheet" href="kitchen.css?v=kitchen-2"></head>
 <body>
-<header class="nav"><a href="#home" class="wordmark">nutrition<br><strong>unpacked.</strong></a><nav aria-label="Main navigation"><a href="#explore">Explore the food</a><a href="stickers.html">All 30 food stickers</a><a href="credits.html">Sources</a></nav></header>
+<header class="nav"><a href="#home" class="wordmark">nutrition<br><strong>unpacked.</strong></a><nav aria-label="Main navigation"><a href="#explore">Explore the food</a><a href="stickers.html">All 30 food stickers</a><a href="#sources">Sources</a></nav></header>
 <main>
 <section id="home" class="cover-story" aria-labelledby="cover-title">
 <div class="cover-stage">
@@ -47,7 +47,7 @@
 <p id="counter-empty" hidden>All unpacked!</p>
 </div></div>
 <div class="activity-footer"><p id="sort-status" role="status" aria-live="polite">Choose your first ingredient.</p><div><button class="primary" id="check-sort" disabled>Check my groups</button><button class="primary" id="continue" hidden>Continue to ranking</button></div></div>
-<p class="method-note">Every food provides a mix of nutrients. These groups highlight each food’s role in a balanced meal: staples provide carbohydrate-rich energy, protein foods help build and repair the body, and vegetables add fiber, vitamins, and minerals.</p>
+
 </div>
 <div id="rank-panel" hidden>
 <div class="ranking-transition"><p class="small-intro">Next, look within each group</p><h3>Same group.<br>Different nutrients.</h3><p>A place on the plate is only the beginning. How would you order these foods when every portion weighs 100 g?</p><a href="#sort-panel">Revisit your groups</a></div>
@@ -108,5 +108,18 @@
 <div class="plate-progress" aria-hidden="true"><span></span></div><p class="plate-scroll-note">Scroll to change the meal. Hover or focus an ingredient to see its contribution.</p>
 </div></div>
 <div class="plate-method"><p>Serving weights are cooked and edible, except raw avocado and oil as served. Oil is counted as fully consumed. These are illustrative meals, not individual dietary prescriptions. Fiber-forward is a deliberately high-fiber example.</p><p>Source: <a href="https://fdc.nal.usda.gov/download-datasets/">USDA FoodData Central · SR Legacy (2018)</a>. Carbohydrate includes fiber. Macro-derived energy may differ from USDA energy; food weight is not measured satiety.</p><details><summary>Meal data, preparation & sources</summary><div id="plate-source-table"></div><a href="data/chapter-04.json" download>Download meal data (JSON)</a></details></div>
-</section></main><footer><a class="wordmark" href="#home">nutrition <strong>unpacked.</strong></a><p>A food & data exploration.<br>Explore 30 foods in chapter 02.</p><a href="credits.html">Photo credits & sources</a></footer>
+</section>
+<section class="source-notes" id="sources" aria-label="Sources and classification notes">
+<details><summary>Sources &amp; food-group definitions</summary>
+<h3>Balanced plate introduction</h3>
+<p>The opening plate proportions follow <a href="https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/">Harvard’s Healthy Eating Plate</a>, which recommends vegetables and fruits, whole grains, healthy protein, plant oils, and water.</p>
+<h3>Kitchen sorting activity</h3>
+<p>The sorting framework is adapted from the plate method described in the <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html">CDC’s Diabetes Meal Planning guidance</a>: nonstarchy vegetables, protein foods, and carbohydrate foods. This is a meal-planning framework, not a classification by the nutrient present in the greatest amount.</p>
+<p>For the activity’s selected foods, the short label <strong>Vegetables</strong> means nonstarchy vegetables. <strong>Staples</strong> covers grains and starchy roots within the carbohydrate-food category; it is our shortened activity label, not a CDC category name. <strong>Protein</strong> includes poultry, seafood, eggs, and edamame. Foods can contribute more than one nutrient and may serve more than one meal-planning role.</p>
+<p>Supporting food-specific references: the <a href="https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf">2020–2025 Dietary Guidelines for Americans</a> identify taro as a starchy vegetable; <a href="https://www.cdc.gov/diabetes/healthy-eating/choosing-healthy-carbs.html">CDC’s Choosing Healthy Carbs</a> includes sweet potatoes among starchy vegetables; <a href="https://nutritionsource.hsph.harvard.edu/soy/">Harvard’s soy reference</a> supports edamame as a protein source.</p>
+<p>The kitchen activity uses CDC’s broader carbohydrate grouping, while the opening Harvard plate specifically recommends whole grains. These frameworks are related but not identical. The CDC source concerns diabetes meal planning; the activity illustrates food groups rather than individual dietary targets.</p>
+<h3>Nutrient comparisons</h3>
+<p>Nutrient values come from <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a>. Individual records, preparation states, and calculation notes appear in each chapter’s expandable data tables. Nutrient values and food-group classifications are separate sources.</p>
+</details></section>
+</main><footer><a class="wordmark" href="#home">nutrition <strong>unpacked.</strong></a><p>A food & data exploration.<br>Explore 30 foods in chapter 02.</p><a href="credits.html">Photo credits & sources</a></footer>
 </body></html>
