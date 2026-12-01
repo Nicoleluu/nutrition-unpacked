@@ -1,9 +1,9 @@
 @font-face{font-family:'Patrick Hand';src:url('assets/fonts/PatrickHand-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-#sort-panel{max-width:1320px;margin-inline:auto}
-#sort-panel .task-title{text-align:center;margin-top:50px}
-#sort-panel .task-title h3{font-size:clamp(32px,4vw,56px)}
-#sort-panel .task-title p{margin:auto;max-width:680px}
-#sort-panel .sort-progress{margin:18px 0 12px}
+#sort-panel{width:100%;max-width:min(1320px,calc(150svh - 330px));margin-inline:auto;scroll-margin-top:8px!important}
+#sort-panel .task-title{text-align:center;margin:8px 0 4px}
+#sort-panel .task-title h3{font-size:clamp(28px,3.5vw,40px);line-height:1.1;margin:0 0 4px}
+#sort-panel .task-title p{margin:auto;max-width:680px;font-size:13px;line-height:1.3}
+#sort-panel .sort-progress{margin:4px 0 6px;font-size:12px;min-height:28px}#sort-panel .sort-progress button{padding:5px 0;font-size:12px}
 .kitchen-viewport{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#b48868 #fff7e8}
 .kitchen-scene{position:relative;aspect-ratio:3/2;width:100%;isolation:isolate;container-type:inline-size;overflow:hidden}
 .kitchen-background{position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none}
@@ -12,17 +12,16 @@
 .vegetable-zone{left:14%;top:37%;width:34%;height:18%}
 .staples-zone{left:69.5%;top:26%;width:25%;height:27%}
 .kitchen-zone.target{background:#fff5c52e;outline:3px dashed #fff0b5;outline-offset:-4px}
-.kitchen-zone .tray-heading{position:absolute;z-index:4;font:400 2.6cqw/1 'Patrick Hand',cursive;color:#5b302b;padding:0;display:flex;justify-content:center;white-space:nowrap;border-radius:5px;height:3.6cqw;min-height:0;letter-spacing:0;background:transparent;gap:.3em}
-.protein-zone .tray-heading{top:58%;left:34%;width:33%}
-.vegetable-zone .tray-heading{top:51%;left:30%;width:42%}
-.staples-zone .tray-heading{top:30.5%;left:28%;width:40%}
-.kitchen-zone .tray-count{font:400 1.3cqw 'Patrick Hand',cursive;align-self:center}
-.kitchen-zone.awaiting .tray-heading{box-shadow:0 0 0 2px #fbe2ad;background:#fff1d0}
-.kitchen-zone .tray-heading:hover{background:#ffedc3}
-.kitchen-zone .tray-heading:focus-visible{outline:3px solid #702819;outline-offset:2px;background:#fff1d0}
+.kitchen-zone .tray-heading{position:absolute;z-index:7;font:400 2.6cqw/1 'Patrick Hand',cursive;color:#5b302b;padding:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;border:0;border-radius:4px 6px 3px 5px;height:3.5cqw;min-height:0;letter-spacing:0;background:#ffe9c3;box-shadow:0 1px 2px #4d30232b;transform:translate(-50%,-50%);transition:none}
+.kitchen-zone .tray-heading span{display:block;transform:translateY(-.06em)}
+.protein-zone .tray-heading{top:63.5%;left:50%;width:36%}
+.vegetable-zone .tray-heading{top:108%;left:50%;width:45%}
+.staples-zone .tray-heading{top:60%;left:-34%;width:48%}
+.kitchen-zone .tray-heading:hover,.kitchen-zone.awaiting .tray-heading{background:#ffe9c3;box-shadow:0 1px 2px #4d30232b}
+.kitchen-zone .tray-heading:focus-visible{outline:2px solid #702819;outline-offset:3px}
 .kitchen-zone .tray-foods{position:absolute;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:min-content;align-content:start;gap:1%;min-height:0;overflow-y:auto;scrollbar-width:thin;width:96%;left:2%;height:92%;top:2%;padding:0}
 .protein-zone .tray-foods{top:26%;height:70%;padding-top:0;row-gap:10%}
-.vegetable-zone .tray-foods{top:0;height:92%;align-content:start}
+.vegetable-zone .tray-foods{top:14%;height:78%;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start;gap:2%;width:96%;left:2%}
 .staples-zone .tray-foods{grid-template-columns:repeat(3,minmax(0,1fr));top:1%;height:96%;row-gap:20%}
 .kitchen-zone .tray-foods:empty:after{display:none}
 .kitchen-scene #food-rack{position:absolute;inset:0;display:block;min-height:0;max-height:none;overflow:visible;padding:0;pointer-events:none}
@@ -35,16 +34,26 @@
 .grocery-token.lifted{visibility:hidden}
 .grocery-token.stored{position:relative;left:auto;top:auto;width:100%;transform:none;cursor:default;pointer-events:none;animation:put-away .28s ease-out}
 .grocery-token.stored .grocery-name{font-size:1.05cqw;top:auto;bottom:0;transform:translate(-50%,0);padding:0 2px;max-width:130%}
-.bag-fronts{position:absolute;inset:0;z-index:5;pointer-events:none;background:url('assets/illustrations/kitchen-empty-v1.png') 0 0/100% 100%;clip-path:polygon(0 86%,3% 90%,10% 93%,21% 91.5%,32% 87%,33.5% 83%,35% 88%,40% 90%,51% 90.5%,61% 89.5%,66% 86%,68% 85%,72% 89%,80% 90.5%,90% 89%,97% 86%,100% 83%,100% 100%,0 100%)}
+.bag-fronts{position:absolute;inset:0;z-index:5;pointer-events:none;background:url('assets/illustrations/kitchen-empty-v2.png') 0 0/100% 100%;clip-path:polygon(0 86%,3% 90%,10% 93%,21% 91.5%,32% 87%,33.5% 83%,35% 88%,40% 90%,51% 90.5%,61% 89.5%,66% 86%,68% 85%,72% 89%,80% 90.5%,90% 89%,97% 86%,100% 83%,100% 100%,0 100%)}
 #sort-panel #counter-empty{position:absolute;z-index:6;left:35%;bottom:7%;width:30%;margin:0;text-align:center;color:#fff7e8;font:400 3cqw 'Patrick Hand',cursive;text-shadow:0 2px 2px #34233c}
 .grocery-token.dragging{position:fixed!important;z-index:1000!important;width:120px!important;pointer-events:none;transform:rotate(-7deg);filter:drop-shadow(0 10px 8px #32213b55);background:none;border:0}
 .grocery-token.dragging .grocery-name{font:17px/1 'Patrick Hand',cursive}
 .kitchen-mobile-hint{display:none}
-#sort-panel .method-note{font-size:12px}
+#sort-panel .method-note{font-size:10px;line-height:1.3;margin:4px 0 0}
+#sort-panel .activity-footer{margin:6px 0 0;min-height:38px;justify-content:flex-end;align-items:center;gap:10px}
+#sort-panel .activity-footer .primary{padding:9px 18px;font-size:13px;min-height:38px}
+#sort-status:not(.result-visible){position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#sort-status.result-visible{font-size:12px!important;line-height:1.3;flex:1}
+.drawer-glass,.drawer-rim{position:absolute;inset:0;z-index:3;pointer-events:none;background:url('assets/illustrations/kitchen-empty-v2.png') 0 0/100% 100%}
+.drawer-glass{opacity:.38;clip-path:polygon(14.2% 41%,47.5% 41%,47.5% 54%,14.2% 54%)}
+.drawer-rim-left{clip-path:polygon(13.7% 40.1%,31.1% 40.1%,31.1% 54.8%,13.7% 54.8%,13.7% 40.1%,14.6% 41.5%,14.6% 53.6%,30.2% 53.6%,30.2% 41.5%,13.7% 40.1%)}
+.drawer-rim-right{clip-path:polygon(31.7% 40.1%,48% 40.1%,48% 54.8%,31.7% 54.8%,31.7% 40.1%,32.6% 41.5%,32.6% 53.6%,47.1% 53.6%,47.1% 41.5%,31.7% 40.1%)}
 @keyframes put-away{from{opacity:.4;transform:translateY(-12px) scale(1.08)}to{opacity:1;transform:none}}
-@media(max-width:700px){.kitchen-scene{min-width:680px}.kitchen-mobile-hint{display:block;font-size:13px;text-align:center;color:#765e4b}.kitchen-viewport{margin-inline:-5.55%;padding-bottom:8px}#sort-panel .task-title p{font-size:14px}#sort-panel .activity-footer{gap:12px}#sort-panel .activity-footer>div{width:100%}#sort-panel .primary{min-height:44px}.kitchen-zone .tray-heading{min-height:32px}.grocery-token .grocery-name{font-size:13px}.grocery-token.stored .grocery-name{font-size:10px}}
+@media(max-width:700px){.kitchen-scene{min-width:680px}.kitchen-mobile-hint{display:block;font-size:13px;text-align:center;color:#765e4b}.kitchen-viewport{margin-inline:-5.55%;padding-bottom:8px}#sort-panel .task-title p{font-size:14px}#sort-panel .activity-footer{gap:12px}#sort-panel .activity-footer>div{width:100%}#sort-panel .primary{min-height:44px}.grocery-token .grocery-name{font-size:13px}.grocery-token.stored .grocery-name{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.grocery-token.stored{animation:none}}
 /* Keep groceries clear of the painted shelf labels. */
 .staples-zone .tray-foods{row-gap:6%;grid-auto-rows:44%;height:96%;align-content:start}
 .staples-zone .grocery-token.stored{width:76%;margin-inline:auto}
 .vegetable-zone .grocery-token.stored{width:88%;margin-inline:auto}
+
+@media(max-width:700px){#sort-panel{max-width:none}#sort-panel .task-title h3{font-size:28px}#sort-panel .kitchen-mobile-hint{margin:6px 0;font-size:12px}#sort-panel .activity-footer{flex-direction:row;flex-wrap:wrap}#sort-panel .activity-footer>div{width:auto}#sort-panel .method-note{font-size:10px}}

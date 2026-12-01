@@ -11,7 +11,7 @@ const metric = () => dataset.groups[category].metric;
 const nutrient = food => food[`${metric()}_g_per_100g`];
 const fmt = value => value == null ? 'Not available' : Number(value.toFixed(2)).toString();
 const name = food => food.display_name;
-function say(message) { $('#sort-status').textContent = message; }
+function say(message) { $('#sort-status').textContent = message; $('#sort-status').classList.toggle('result-visible',checked); }
 function focusFood(id) { document.querySelector(`[data-food="${id}"]`)?.focus({preventScroll:true}); }
 // The sorting scene has its own 15-item selection; ranking keeps the full dataset.
 const groceryIds=['chicken-breast','salmon','whole-egg','edamame','shrimp','broccoli','carrot','zucchini','red-bell-pepper','green-beans','white-rice','rolled-oats','whole-wheat-bread','taro','sweet-potato'];
@@ -37,7 +37,6 @@ function renderSort(){
   const rack=$('#food-rack');rack.replaceChildren(...groceryFoods().filter(food=>!placements[food.id]).map(food=>makeToken(food)));
   for(const zone of $$('.kitchen-zone')){
     const assigned=groceryFoods().filter(food=>placements[food.id]===zone.dataset.group);
-    zone.querySelector('.tray-count').textContent=assigned.length?` · ${assigned.length}`:'';
     zone.querySelector('.tray-foods').replaceChildren(...assigned.map(food=>makeToken(food,true)));
     zone.classList.toggle('awaiting',selected!==null);
     zone.querySelector('.tray-heading').setAttribute('aria-label',`Place selected food in ${zone.dataset.group}`);
