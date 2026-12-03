@@ -38,7 +38,7 @@
       foods.forEach((el,i)=>{
         el.style.zIndex=travel>0?9:3;
         if(i>1){el.style.opacity=1-travel;el.style.transform+=` translateY(${depart}px)`;return;}
-        const token=kitchen.querySelector(`[data-food="${i===0?'broccoli':'salmon'}"] .grocery-art`);
+        const token=kitchen.querySelector(`[data-food="${i===0?'broccoli':'beef-ribeye'}"] .grocery-art`);
         if(!token){el.style.opacity=1-travel;return;}
         const box=token.getBoundingClientRect(),stageBox=stage.getBoundingClientRect(),g=geometry[i];
         const tx=box.left+box.width/2-stageBox.left,ty=box.top+box.height/2-stageBox.top;

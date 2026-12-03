@@ -131,3 +131,41 @@
 #perception-story .rank-count{font-size:17px}
 
 #perception-story .moving-rank{font:600 24px 'Trebuchet MS',sans-serif;fill:#236e82}
+
+/* A matching kitchen frame leads directly into the response pictograms. */
+#explore{padding-top:0}
+.explore #rank-panel{margin-top:0;padding-top:0;border-top:0}
+#perception-story{width:100vw;margin-left:calc((100% - 100vw)/2)}
+#perception-story .perception-cards{padding-top:365svh}
+.rank-kitchen-echo,.rank-bridge-shade,.rank-bridge-foods,.rank-bridge-copy{position:absolute;inset:0;pointer-events:none}
+.rank-kitchen-echo{z-index:4;background:#fff7e8}
+.rank-kitchen-copy.explore{max-width:none;padding:12px 5%;margin:0;background:none}
+.rank-kitchen-copy>div{width:100%;max-width:min(1320px,calc(150svh - 330px));margin:0 auto;padding-bottom:12px}
+.rank-kitchen-copy .task-title{text-align:center;margin:8px 0 4px}
+.rank-kitchen-copy .task-title h3{font-size:clamp(28px,3.5vw,40px);line-height:1.1;margin:0 0 4px}
+.rank-kitchen-copy .task-title p{margin:auto;max-width:680px;font-size:13px;line-height:1.3}
+.rank-kitchen-copy .sort-progress{margin:4px 0 6px;font-size:12px;min-height:28px}
+.rank-kitchen-copy .sort-progress button{padding:5px 0;font-size:12px}
+.rank-kitchen-copy .activity-footer{margin:6px 0 0;min-height:38px;justify-content:flex-end}
+.rank-kitchen-copy .activity-footer p{display:none}
+.rank-kitchen-copy .primary{padding:9px 18px;font-size:13px;min-height:38px}
+.rank-kitchen-copy [aria-label="Food in shopping bags"]{position:absolute;inset:0;pointer-events:none}
+.rank-bridge-shade{z-index:5;background:radial-gradient(ellipse 24% 22% at 33% 32%,transparent 10%,rgba(36,34,30,.65) 100%)}
+.rank-bridge-copy{z-index:7;text-align:center;color:#fff7e8}
+.rank-bridge-copy h3{position:absolute;top:52%;width:100%;font:500 clamp(30px,4vw,56px)/1.12 'Fraunces',serif;letter-spacing:-.035em;margin:0;padding:0 6%}
+.rank-bridge-copy p{position:absolute;top:15%;width:100%;color:#702819;font:500 clamp(26px,3vw,44px)/1.3 'Fraunces',serif;margin:0}
+.rank-bridge-copy p span{font:16px/2 'DM Sans',sans-serif}
+.rank-bridge-foods{z-index:6}
+.rank-bridge-foods img{position:absolute;transform:translate(-50%,-50%);object-fit:contain;aspect-ratio:1}
+.has-kitchen-intro .perception-heading,.has-kitchen-intro #perception-question,.has-kitchen-intro .perception-legend,.has-kitchen-intro .perception-scale-note,.has-kitchen-intro .perception-progress{visibility:hidden}
+@media(max-width:700px){.rank-kitchen-copy.explore{padding:8px 5%}.rank-kitchen-copy>div{max-width:none}}
+@media(prefers-reduced-motion:reduce){#perception-story .perception-cards{padding-top:30px}}
+@media(prefers-reduced-motion:no-preference){#explore{margin-top:-100svh;position:relative;background:transparent}}
+
+/* Anchor captions to the plotted region, including SVG letterboxing. */
+#perception-story .perception-plot{position:relative;box-sizing:border-box;padding:42px 0 76px}
+#perception-story #perception-question,#perception-story .perception-legend,#perception-story .perception-scale-note{position:absolute;margin:0;left:var(--plot-center,36%);width:var(--plot-caption-width,70%);transform:translateX(-50%);text-align:center}
+#perception-story #perception-question{top:var(--plot-top,42px);transform:translate(-50%,calc(-100% - 10px))}
+#perception-story .perception-legend{top:var(--plot-bottom,80%);gap:8px 22px;line-height:1.4}
+#perception-story .perception-scale-note{top:calc(var(--plot-bottom,80%) + var(--plot-legend-height,24px) + 5px);line-height:1.4!important}
+@media(max-width:700px){#perception-story .perception-plot{padding:42px 0 92px}}

@@ -93,3 +93,5 @@
  .kitchen-scroll{min-height:0}
  .kitchen-scroll > #sort-panel{position:relative;top:auto}
 }
+
+.grocery-ribeye .grocery-art{background-image:url('assets/illustrations/ribeye-v1.png');background-size:contain;background-position:center}

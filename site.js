@@ -14,13 +14,14 @@ const name = food => food.display_name;
 function say(message) { $('#sort-status').textContent = message; $('#sort-status').classList.toggle('result-visible',checked); }
 function focusFood(id) { document.querySelector(`[data-food="${id}"]`)?.focus({preventScroll:true}); }
 // The sorting scene has its own 15-item selection; ranking keeps the full dataset.
-const groceryIds=['chicken-breast','salmon','whole-egg','edamame','shrimp','broccoli','carrot','zucchini','red-bell-pepper','green-beans','white-rice','rolled-oats','whole-wheat-bread','taro','sweet-potato'];
-const bagOrder=['edamame','taro','carrot','salmon','rolled-oats','white-rice','broccoli','whole-egg','sweet-potato','shrimp','red-bell-pepper','chicken-breast','whole-wheat-bread','green-beans','zucchini'];
+const groceryIds=['chicken-breast','beef-ribeye','whole-egg','edamame','shrimp','broccoli','carrot','zucchini','red-bell-pepper','green-beans','white-rice','rolled-oats','whole-wheat-bread','taro','sweet-potato'];
+const bagOrder=['edamame','taro','carrot','beef-ribeye','rolled-oats','white-rice','broccoli','whole-egg','sweet-potato','shrimp','red-bell-pepper','chicken-breast','whole-wheat-bread','green-beans','zucchini'];
 const groceryFoods=()=>bagOrder.map(foodById).filter(Boolean);
 function makeToken(food, placed=false) {
   const el=document.createElement(placed?'div':'button');
   el.className='grocery-token'+(placed?' stored':'');el.dataset.food=food.id;
   const atlas=groceryIds.indexOf(food.id);
+  if(food.id==='beef-ribeye')el.classList.add('grocery-ribeye');
   el.style.setProperty('--sprite-x',`${atlas%5*25}%`);el.style.setProperty('--sprite-y',`${Math.floor(atlas/5)*50}%`);
   el.innerHTML=`<span class="grocery-art" aria-hidden="true"></span><span class="grocery-name">${name(food)}</span>`;
   if(placed){el.setAttribute('aria-label',`${name(food)}, in ${placements[food.id]}`);return el;}
