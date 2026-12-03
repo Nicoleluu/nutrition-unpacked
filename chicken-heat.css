@@ -65,3 +65,21 @@
 .chicken-heat .chicken-weight-panel svg{height:clamp(160px,27svh,245px)}
 .chicken-scene{min-height:0}.chicken-heat .chicken-header p{margin:5px 0}.chicken-heat .chicken-header h3{font-size:clamp(26px,3vw,38px);margin:3px 0}.chicken-heat .chicken-scenes{grid-template-rows:minmax(0,1fr)}.chicken-scene h4{font-size:clamp(20px,2vw,27px);margin:2px 0}.chicken-protocol{margin:0 0 2px}
 @media(max-width:600px){.chicken-heat .chicken-weight-panel svg{height:auto}.chicken-walkers{height:140px}.walkers-evidence{font-size:9px;max-width:280px;margin:2px auto}.chicken-heat .chicken-scenes{min-height:140px}.walkers-caption{font-size:10px}}
+
+/* The walkers share the heating interval and stay grounded at the scene edge. */
+.chicken-walkers{border-top:0}
+.walkers-track{inset:0}
+
+.chicken-chart-heading{justify-content:flex-end}
+
+/* Move the comparison together, keeping the title and walkers anchored. */
+#chicken-study .chicken-scenes,
+#chicken-study .chicken-chart-heading,
+#chicken-study .chicken-weight-charts,
+#chicken-study #mass-conclusion{position:relative;top:clamp(16px,3svh,36px)}
+@media(max-width:600px),(max-height:650px){
+ #chicken-study .chicken-scenes,
+ #chicken-study .chicken-chart-heading,
+ #chicken-study .chicken-weight-charts,
+ #chicken-study #mass-conclusion{top:12px}
+}

@@ -22,7 +22,7 @@ function mass(data){
   scene.innerHTML=`<h4>${d.method}</h4><p class="chicken-protocol">${d.protocol}</p><div class="chicken-art" aria-hidden="true"><div class="chicken-canvas"><img class="chicken-plate" src="${base}sweet-serving-plate.svg" alt=""><img class="chicken-appliance" src="${base}${i?'sweet-oven-v1':'chicken-bath-v1'}.png" alt=""><div class="chicken-warmth"></div><div class="chicken-juices"></div><div class="chicken-food"><img class="chicken-raw" src="${base}chicken-raw-v1.png" alt=""><img class="chicken-cooked" src="${base}chicken-${i?'roast':'sous'}-v1.png" alt=""></div>${i?'':'<div class="chicken-bag"></div>'}<div class="chicken-heat-waves"><i></i><i></i><i></i></div></div></div>`;
   section.querySelector('.chicken-scenes').append(scene);
   const panel=d3.select('#mass-chart').append('div').attr('class','chicken-weight-panel');
-  const chart=panel.append('svg').attr('viewBox','0 0 440 290').attr('role','img').attr('aria-label',`${d.method}: 100 g raw becomes ${100-d.loss} g cooked meat and ${d.loss} g cooking loss.`);
+  const chart=panel.append('svg').attr('viewBox','0 0 440 290').attr('role','img').attr('aria-label',`${d.method} cooked weight and cooking loss`);
   const keep=100-d.loss,parts=[],arc=d3.arc().innerRadius(0).outerRadius(5.4);let lostIndex=0;
   for(let j=0;j<100;j++){
    const retained=clamp(keep-j),x=35+(j%10)*16,y=36+Math.floor(j/10)*16;
@@ -31,24 +31,22 @@ function mass(data){
   }
   chart.append('rect').attr('x',23).attr('y',24).attr('width',168).attr('height',168).attr('rx',12).attr('fill','none').attr('stroke','#d7bc95').attr('stroke-dasharray','3 5');
   chart.append('rect').attr('x',273).attr('y',51).attr('width',88).attr('height',112).attr('rx',12).attr('fill','none').attr('stroke','#a08b73').attr('stroke-dasharray','3 5');
-  text(chart,107,15,'100 g starting portion','chicken-chart-caption','middle');
   const particles=chart.append('g').selectAll('path').data(parts).join('path').attr('d',v=>arc({startAngle:v.start,endAngle:v.end}));
   const number=text(chart,107,227,'100.0 g','chicken-weight-number','middle');
   const lost=text(chart,317,227,'0.0 g','chicken-loss-number','middle');
   text(chart,107,251,'In the portion','chicken-chart-caption','middle');text(chart,317,251,'Separated as loss','chicken-chart-caption','middle');
-  text(chart,220,280,`Final study result: ${keep.toFixed(1)} g cooked + ${d.loss.toFixed(1)} g loss`,'chicken-endpoint','middle');
   models.push({scene,particles,number,lost,d,lostIndex});
  });
  const walkers=document.createElement('div');walkers.className='chicken-walkers';
- walkers.innerHTML=`<p class="walkers-caption">Imagined reactions · not measured satiety</p><div class="walkers-track" aria-hidden="true"><div class="chicken-walker walker-left"><div class="walker-sprite"></div></div><div class="chicken-walker walker-right"><div class="walker-sprite"></div></div></div><p class="walkers-evidence">The study measured cooked weight, not whether either meal makes you feel fuller.</p>`;
+ walkers.innerHTML=`<div class="walkers-track" aria-hidden="true"><div class="chicken-walker walker-left"><div class="walker-sprite"></div></div><div class="chicken-walker walker-right"><div class="walker-sprite"></div></div></div>`;
  stage.append(walkers);
  const people=[...walkers.querySelectorAll('.chicken-walker')];
  let scheduled=false;
  function draw(progress){
   const p=reduced?(progress<.5?0:1):progress;
-  const heat=clamp(p/.65),cook=ease(clamp((heat-.06)/.63)),serve=ease(clamp((heat-.73)/.19));
-  const walk=clamp((p-.65)/.30),arrived=walk>=.98;
-  walkers.style.opacity=String(clamp((p-.61)/.06));
+  const heat=clamp(p/.95),cook=ease(clamp((heat-.06)/.63)),serve=ease(clamp((heat-.73)/.19));
+  const walk=clamp((heat-.06)/.63),arrived=walk>=1;
+  walkers.style.opacity='1';
   people.forEach((person,i)=>{const frame=Math.floor(walk*8)%4;person.style.left=(i?96-38*walk:4+38*walk)+'%';person.style.setProperty('--sprite-frame',String(frame));person.classList.toggle('has-arrived',arrived);});
   models.forEach(({scene,particles,number,lost,d,lostIndex},i)=>{
    scene.style.setProperty('--cooked',cook);scene.style.setProperty('--raw',1-cook);scene.style.setProperty('--food-scale',1-cook*(i?.20:.06));
@@ -69,13 +67,11 @@ function mass(data){
   });
   section.querySelector('#mass-stage-title').textContent=cook===0?'Two raw portions. 100 g each.':serve>.5?'Same start. Different cooked weights.':'The meat changes. So does its weight.';
   section.querySelector('#mass-conclusion').textContent=serve>.5?'Sous vide retains 14.8 g more cooked meat per 100 g raw.':cook===0?'Scroll to turn up the heat.':'The gray portion keeps track of what leaves the meat.';
-  d3.selectAll('[data-mass-step]').attr('aria-pressed',function(){return String(Number(this.dataset.massStep)===(p>.92?1:p<.06?0:-1));});
  }
  function geometry(){const intro=reduced?0:innerHeight*1.4;return {top:section.getBoundingClientRect().top+scrollY+intro,range:Math.max(1,section.offsetHeight-stage.offsetHeight-intro)};}
  function update(){scheduled=false;const g=geometry();draw(clamp((scrollY-g.top)/g.range));}
  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);new ResizeObserver(()=>{models.forEach(({scene})=>{const art=scene.querySelector('.chicken-art'),canvas=scene.querySelector('.chicken-canvas'),w=Math.min(art.clientWidth,art.clientHeight*1.5);canvas.style.width=w+'px';canvas.style.height=w/1.5+'px';});schedule();}).observe(stage);
- d3.selectAll('[data-mass-step]').on('click',function(){const g=geometry();scrollTo({top:g.top+g.range*Number(this.dataset.massStep),behavior:reduced?'instant':'smooth'});});
  update();
 }
 function sweet(data){

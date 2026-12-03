@@ -10,7 +10,7 @@
  .cooking-bridge,#cooking>.cook-intro,#cooking>.cook-mobile-hint{display:none}
  #cooking{padding-top:0;margin-top:-100svh;background:transparent;position:relative;pointer-events:none}
  #cooking>*{pointer-events:auto}
- #chicken-study{height:480svh;min-height:0;margin-top:0}
+ #chicken-study{height:400svh;min-height:0;margin-top:0}
  #chicken-study .chicken-stage{background:#fff7e8;visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){.rank-cooking-runway,.cooking-handoff{display:none}}
