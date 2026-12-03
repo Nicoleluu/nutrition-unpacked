@@ -1,0 +1,6 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Create one isolated raw beef ribeye steak illustration for a tiny pictogram in a food-data website. Match the supplied grocery illustration reference's exact handmade visual language: warm muted colors, flat gouache shapes, subtle grainy paper texture, softly irregular edges, simple highlights and lavender shadows. Steak has red-pink flesh, recognizable cream marbling and fat edge, top-down slightly angled, no packaging, no text, no plate, no drop shadow, no border. Fill 85% of square canvas. Transparent background. Input image is style reference only; output only one beef ribeye steak.",
+  "reference": "grocery-atlas-v1.png",
+  "output": "ribeye-v1.png"
+}

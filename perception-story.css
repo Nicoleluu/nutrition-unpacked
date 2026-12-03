@@ -7,7 +7,7 @@
 .perception-heading select{font:inherit;font-size:15px;padding:9px 30px 9px 10px;color:inherit;background:transparent;border:0;border-bottom:1px solid #b6987d;border-radius:0;max-width:100%}
 .perception-layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(220px,1fr);align-items:center;gap:5%}
 #perception-question{font-size:16px;margin:0 0 5px}
-#perception-chart svg{display:block;width:100%;overflow:visible}
+#perception-chart > svg{display:block;width:100%;overflow:visible}
 #perception-chart .scale-caption{font:13px sans-serif;fill:#8b7867}
 .perception-grid{stroke:#d9c7ac;stroke-width:.6;stroke-dasharray:2 5}
 .row-guide{stroke:#e5d6c2;stroke-width:1}
@@ -46,7 +46,7 @@
 #perception-story .perception-layout{display:block;width:100%;min-height:0;flex:1;max-width:1500px;margin:auto}
 #perception-story .perception-plot{height:100%;display:flex;flex-direction:column}
 #perception-story #perception-chart{flex:1;min-height:0;max-width:none}
-#perception-story #perception-chart svg{width:100%;height:100%;max-height:100%;overflow:visible}
+#perception-story #perception-chart > svg{width:100%;height:100%;max-height:100%;overflow:visible}
 #perception-story #perception-question{text-align:center;font-size:clamp(14px,1.4vw,20px);margin:0 0 10px}
 #perception-story .perception-legend{justify-content:center;font-size:14px;gap:24px;margin:8px 0}
 #perception-story .perception-scale-note{text-align:center;font-size:12px!important;margin:0}
@@ -93,3 +93,41 @@
  #perception-story .scale-caption{font-size:15px}
  #perception-story .difference-label{font-size:12px}
 }
+/* Keep the moving annotation in the right margin of the full-frame chart. */
+#perception-story .food-row-name{font-family:'Trebuchet MS','Avenir Next',sans-serif;font-size:22px;font-weight:600}
+#perception-story .perception-card-step{justify-content:flex-end;padding-right:clamp(24px,5vw,90px)}
+#perception-story .perception-card{width:clamp(270px,27vw,380px);padding:26px 28px}
+#perception-story .perception-card h4{font-size:28px}
+#perception-story .perception-card>p:not(.perception-card-kicker){font-size:18px}
+#perception-story .response-mark{stroke:#8d6038}
+#perception-story .row-guide{stroke:#cdbda6}
+#perception-story .perception-grid{stroke:#cdbda6}
+@media(max-width:999px){
+ #perception-story .perception-card{width:min(340px,80vw)}
+ #perception-story .food-row-name{font-size:18px}
+}
+@media(max-width:700px){
+ #perception-story .perception-card-step{padding-right:16px}
+ #perception-story .perception-card{padding:18px 20px}
+ #perception-story .perception-card h4{font-size:23px}
+ #perception-story .perception-card>p:not(.perception-card-kicker){font-size:15px}
+ #perception-story .perception-heading label{flex-wrap:wrap;gap:4px}
+}
+#perception-story .rank-column-title{font:600 24px 'Trebuchet MS',sans-serif;fill:#702819}
+#perception-story .rank-count{font:600 19px 'Trebuchet MS',sans-serif;fill:#805936}
+#perception-story .response-dot{fill:#a57a50}
+#perception-story .rank-reference-value{font:600 20px 'Trebuchet MS',sans-serif;fill:#236e82}
+#perception-story .density-value{font:600 22px 'Trebuchet MS',sans-serif;fill:#236e82}
+#perception-story .perception-heading h3{font-size:clamp(26px,3vw,44px)}
+.votes-key::before{content:'●';color:#a57a50}.reference-key::before{content:'▢';color:#236e82;font-size:20px}
+#perception-story .food-row-name{font:600 21px 'Trebuchet MS','Avenir Next',sans-serif}
+@media(max-width:799px){#perception-story .food-row-name{font-size:20px}#perception-story .rank-count{font-size:19px}#perception-story .density-value{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#perception-story .perception-stage{height:auto;min-height:0}#perception-story #perception-chart{flex:none}#perception-story #perception-chart > svg{height:auto;display:block}.density-static{margin-top:50px}}
+
+/* Pictogram votes use the same illustrated ingredients as the kitchen. */
+.votes-key::before{content:none}
+.reference-key::before{content:'';width:18px;height:14px;background:#b6d2da;border-radius:3px}
+.rank-responses:focus-visible{outline:2px solid #702819;outline-offset:3px}
+#perception-story .rank-count{font-size:17px}
+
+#perception-story .moving-rank{font:600 24px 'Trebuchet MS',sans-serif;fill:#236e82}

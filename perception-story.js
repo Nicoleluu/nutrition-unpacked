@@ -1,87 +1,121 @@
-/* Scroll reveals evidence in layers. Participant positions never move toward truth. */
-let perceptionData=null,perceptionTask=1,perceptionFrame=0,perceptionPhase=-1;
-const phaseLabels=['The question','Thirty answers','The middle answer','The reference','The difference'];
+/* Two distinct questions: reported ranks per 100 g, then reference protein per 100 kcal. */
+let perceptionData=null,perceptionFrame=0;
+const clampStory=v=>Math.max(0,Math.min(1,v));
 function initRankStory(){
   distributionRevealed=true;
   document.querySelectorAll('[data-profile-basis]').forEach(b=>b.onclick=()=>{profileBasis=b.dataset.profileBasis;profileRanges={};drawComparison(true);});
   $('#profile-category').onchange=e=>{profileCategory=e.target.value;profileSelected=[];drawComparison();};
   $('#clear-brush').onclick=()=>{profileRanges={};drawComparison();};
-  $('#perception-task').onchange=e=>{perceptionTask=+e.target.value;drawPerception();updatePerception();};
   window.addEventListener('scroll',()=>{if(!perceptionFrame)perceptionFrame=requestAnimationFrame(()=>{perceptionFrame=0;updatePerception();});},{passive:true});
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>updatePerception());
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{if(perceptionData){drawPerception();updatePerception();}});
   fetch('data/participant-spacing.json').then(r=>{if(!r.ok)throw Error('Response data unavailable');return r.json();}).then(data=>{
-    if(data.n!==30||data.tasks.length!==6||data.tasks.some(t=>t.foods.length!==5||t.foods.some(f=>f.responses.length!==30)))throw Error('Incomplete response dataset');
-    perceptionData=data;
-    $('#perception-task').innerHTML=data.tasks.map((t,i)=>`<option value="${i}">${t.category} · ${t.metric}</option>`).join('');$('#perception-task').value=perceptionTask;
+    const task=data.tasks.find(t=>t.category==='Protein'&&t.metric==='Protein');
+    if(data.n!==30||!task||task.foods.length!==5||task.foods.some(f=>f.responses.length!==30))throw Error('Incomplete response dataset');
+    perceptionData=task.foods.map(f=>({...f,rank:1+task.foods.filter(o=>o.value>f.value).length,counts:d3.range(1,6).map(n=>f.responses.filter(r=>r.rank===n).length),density:f.value/foodById(f.id).energy_kcal_per_100g*100}));
     drawPerception();updatePerception();
-  }).catch(e=>{$('#perception-question').textContent='The response data could not load. Please refresh to try again.';console.error(e);});
+  }).catch(e=>{$('#perception-question').textContent='The responses could not load. Please refresh to try again.';console.error(e);});
 }
-function renderRank(){
-  $('#food-comparison').hidden=false;renderSourceTable();drawComparison();
-}
+function renderRank(){ $('#food-comparison').hidden=false;renderSourceTable();drawComparison(); }
 function drawRankChart(){if(perceptionData){drawPerception();updatePerception();}drawComparison();}
 function drawPerception(){
-  const task=perceptionData.tasks[perceptionTask],small=innerWidth<650;
-  // Fixed row order throughout the reveal; true rankings are disclosed by the markers.
-  const rows=[...task.foods].sort((a,b)=>a.name.localeCompare(b.name));
-  const W=small?420:1200,left=small?120:205,right=W-(small?48:90),H=small?480:570;
-  const x=d3.scaleLinear().domain([0,100]).range([left,right]);
-  const svg=d3.select('#perception-chart').selectAll('svg').data([null]).join('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','group').attr('aria-label',`${task.category}: participant positions and reference ${task.metric.toLowerCase()}`);
+  const small=innerWidth<800,W=small?600:1200,H=600,left=small?140:220,right=small?525:780;
+  const rows=[...perceptionData].sort((a,b)=>a.name.localeCompare(b.name));
+  const svg=d3.select('#perception-chart').selectAll(':scope > svg').data([null]).join('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Five protein foods: 30 participant rankings compared with USDA ranks, followed by protein per 100 kcal. Exact counts and values are in the data table below.');
   svg.selectAll('*').remove();
-  svg.append('text').attr('x',left).attr('y',22).attr('class','scale-caption').text('Less');svg.append('text').attr('x',right).attr('y',22).attr('text-anchor','end').attr('class','scale-caption').text('More');
-  [0,25,50,75,100].forEach(v=>{svg.append('line').attr('class','perception-grid').attr('x1',x(v)).attr('x2',x(v)).attr('y1',35).attr('y2',H-35);svg.append('text').attr('class','scale-caption').attr('x',x(v)).attr('y',H-12).attr('text-anchor','middle').text(v);});
-  rows.forEach((f,i)=>{
-    const y=85+i*(small?78:100),mid=d3.median(f.responses,r=>r.position),g=svg.append('g').attr('class','perception-row');
-    g.append('image').attr('href',foodById(f.id).sticker).attr('x',0).attr('y',y-22).attr('width',small?38:55).attr('height',44);
-    const label=g.append('text').attr('class','food-row-name').attr('x',small?42:65).attr('y',y-3);
-    const words=f.name.replace(' (with peel)','').split(' ');let line='';const lines=[];words.forEach(w=>{if((line+' '+w).trim().length>(small?11:17)){lines.push(line);line=w;}else line=(line+' '+w).trim();});if(line)lines.push(line);
-    lines.forEach((l,j)=>label.append('tspan').attr('x',small?42:65).attr('dy',j?18:0).text(l));
-    g.append('line').attr('class','row-guide').attr('x1',left).attr('x2',right).attr('y1',y).attr('y2',y);
-    const lanes=[];[...f.responses].sort((a,b)=>a.position-b.position||a.record.localeCompare(b.record)).forEach(r=>{
-      const px=x(r.position);let lane=lanes.findIndex(last=>px-last>5);if(lane<0)lane=lanes.length;lanes[lane]=px;
-      // Compressed vertical lanes keep even 30 identical endpoint responses distinct.
-      const yy=y-28+(lane%30)*2;
-      g.append('line').attr('class','response-mark').attr('x1',px-4).attr('x2',px+4).attr('y1',yy).attr('y2',yy).attr('stroke-width',1.4).attr('tabindex',0).attr('role','img').attr('aria-label',`${f.name}, ${r.record}: rank ${r.rank}, relative position ${r.position.toFixed(1)}`).append('title').text(`${r.record} · rank ${r.rank} · position ${r.position.toFixed(1)}`);
-    });
-    g.append('line').attr('class','difference-mark').attr('x1',x(mid)).attr('x2',x(f.actual)).attr('y1',y+37).attr('y2',y+37).attr('pathLength',1);
-    g.append('path').attr('class','median-mark').attr('d',`M${x(mid)},${y-34}l-6,-8h12z`);
-    const truth=g.append('g').attr('class','truth-mark');truth.append('line').attr('x1',x(f.actual)).attr('x2',x(f.actual)).attr('y1',y-29).attr('y2',y+37);
-    truth.append('circle').attr('cx',x(f.actual)).attr('cy',y+37).attr('r',4);
-    truth.append('text').attr('x',x(f.actual)+(f.actual>85?-7:7)).attr('y',y+33).attr('text-anchor',f.actual>85?'end':'start').text(`${f.value} ${task.unit}`);
-    g.append('text').attr('class','difference-label').attr('x',right+12).attr('y',y+4).text(`${Math.abs(mid-f.actual).toFixed(0)} pts`);
+  const rankScene=svg.append('g').attr('class','rank-scene');
+  const densityScene=svg.append('g').attr('class','density-scene');
+  function foodArt(g,f,x,y,size){
+    const asset=f.id==='beef-ribeye'?'ribeye-v1':`${f.id}-unpacked-v1`;
+    return g.append('image').attr('href',`assets/illustrations/${asset}.png`).attr('x',x).attr('y',y).attr('width',size).attr('height',size);
+  }
+  function foodLabel(g,f){
+    foodArt(g,f,0,-22,small?36:50);
+    const text=g.append('text').attr('class','food-row-name').attr('x',small?42:62).attr('y',-5);
+    const parts=f.name.split(' ');if(parts.join(' ').length>12){text.append('tspan').attr('x',small?42:62).text(parts[0]);text.append('tspan').attr('x',small?42:62).attr('dy',23).text(parts.slice(1).join(' '));}else text.attr('y',6).text(f.name);
+  }
+  const rx=d3.scalePoint().domain([1,2,3,4,5]).range([small?65:85,right]);
+  [1,2,3,4,5].forEach(n=>{
+    rankScene.append('text').attr('class','rank-column-title').attr('x',rx(n)).attr('y',25).attr('text-anchor','middle').text(`#${n}`);
+    rankScene.append('line').attr('class','perception-grid').attr('x1',rx(n)).attr('x2',rx(n)).attr('y1',45).attr('y2',555);
   });
-  $('#perception-question').textContent=`Which ${task.category==='Protein'?'protein foods':task.category==='Vegetables'?'vegetables':'staples'} contain more ${task.metric.toLowerCase()} per 100 g?`;
-  $('#perception-data-table').innerHTML=`<table><caption>${task.category} · ${task.metric} · 30 responses</caption><thead><tr><th>Food</th><th>Median position</th><th>Reference position</th><th>Value / 100 g</th><th>Exact rank matches</th></tr></thead><tbody>${rows.map(f=>{const rank=1+rows.filter(o=>o.value>f.value).length;return `<tr><th><a href="${f.source}" target="_blank" rel="noopener">${f.name}</a></th><td>${d3.median(f.responses,r=>r.position).toFixed(1)}</td><td>${f.actual.toFixed(1)}</td><td>${f.value} ${task.unit}</td><td>${f.responses.filter(r=>r.rank===rank).length} / 30</td></tr>`;}).join('')}</tbody></table>`;
-  renderPerceptionCards();perceptionPhase=-1;
+  rankScene.append('text').attr('class','scale-caption').attr('x',rx(1)).attr('y',588).attr('text-anchor','middle').text('Most protein');
+  rankScene.append('text').attr('class','scale-caption').attr('x',right).attr('y',588).attr('text-anchor','middle').text('Least protein');
+  rows.forEach((f,i)=>{
+    const y=100+i*100,g=rankScene.append('g').attr('transform',`translate(0,${y})`);
+    g.append('title').text(f.name);
+    const truth=g.append('g').attr('class','rank-truth').attr('aria-label',`${f.name}: actual rank ${f.rank}, ${f.value} g protein per 100 g`);
+    truth.append('rect').attr('x',rx(f.rank)-(small?54:70)).attr('y',-57).attr('width',small?108:140).attr('height',109).attr('rx',6).attr('fill','#b6d2da').attr('fill-opacity',.65);
+    truth.append('title').text(`${f.name}: actual rank #${f.rank} · ${f.value} g protein / 100 g`);
+    g.append('line').attr('class','row-guide').attr('x1',rx(1)-56).attr('x2',right+56).attr('y1',52).attr('y2',52);
+    f.counts.forEach((count,j)=>{
+      const label=`${f.name}: ${count} of 30 participants chose rank ${j+1}. Actual rank: ${f.rank}; ${f.value} g protein per 100 g.`;
+      const cell=g.append('g').datum({correct:j+1===f.rank}).attr('class','rank-responses').attr('role','img').attr('tabindex',0).attr('aria-label',label);
+      cell.append('title').text(label);
+      for(let k=0;k<count;k++)foodArt(cell,f,rx(j+1)+(k%6-2.5)*(small?16:22)-(small?9:11),29-Math.floor(k/6)*16,small?18:22).attr('class',`response-sticker${j+1===f.rank&&k===0?' chosen-sticker':''}`);
+    });
+  });
+  const max=d3.max(rows,f=>f.density),dx=d3.scaleLinear().domain([0,Math.ceil(max/5)*5]).range([left,right]);
+  dx.ticks(4).forEach(v=>{densityScene.append('line').attr('class','perception-grid').attr('x1',dx(v)).attr('x2',dx(v)).attr('y1',45).attr('y2',555);densityScene.append('text').attr('class','scale-caption').attr('x',dx(v)).attr('y',585).attr('text-anchor','middle').text(v);});
+  densityScene.append('text').attr('class','scale-caption').attr('x',left).attr('y',25).text('Protein (g) per 100 kcal');
+  const ordered=[...rows].sort((a,b)=>b.density-a.density);
+  rows.forEach((f,i)=>{
+    const d={f,sourceX:rx(f.rank)-2.5*(small?16:22),sourceY:100+i*100+29+(small?9:11),rankY:90+(f.rank-1)*100,densityY:90+ordered.indexOf(f)*100,centerX:small?185:470,finalX:small?30:45,initialSize:small?18:22,left,barWidth:dx(f.density)-left};
+    const g=svg.append('g').datum(d).attr('class','moving-food');
+    foodArt(g,f,0,0,22).attr('class','moving-sticker');
+    g.append('text').attr('class','moving-rank').attr('text-anchor','end').text(`#${f.rank}`);
+    const label=g.append('text').attr('class','food-row-name moving-name');
+    const words=f.name.split(' ');label.append('tspan').text(words[0]);if(words.length>1)label.append('tspan').attr('dy',22).text(words.slice(1).join(' '));
+    g.append('text').attr('class','rank-reference-value moving-protein').attr('y',40).text(`${f.value} g / 100 g`);
+    g.append('rect').attr('class','density-bar').attr('x',left).attr('y',-15).attr('height',30).attr('rx',2).attr('fill',f===ordered[0]?'#236e82':'#9bb6bc');
+    g.append('text').attr('class','density-value').attr('y',6).text(`${f.density.toFixed(1)} g`);
+    g.append('title').text(`${f.name}: ${f.value} g protein / 100 g; ${f.density.toFixed(2)} g protein / 100 kcal`);
+  });
+  $('#perception-data-table').innerHTML=`<table><caption>30 responses · five foods · protein rankings per 100 g</caption><thead><tr><th>Food</th>${[1,2,3,4,5].map(n=>`<th>#${n} votes</th>`).join('')}<th>Actual rank</th><th>Protein / 100 g</th><th>kcal / 100 g</th><th>Protein / 100 kcal</th></tr></thead><tbody>${rows.map(f=>`<tr><th><a href="${f.source}" target="_blank" rel="noopener">${f.name}</a></th>${f.counts.map(n=>`<td>${n}</td>`).join('')}<td>#${f.rank}</td><td>${f.value} g</td><td>${foodById(f.id).energy_kcal_per_100g}</td><td>${f.density.toFixed(2)} g</td></tr>`).join('')}</tbody></table>`;
+  const egg=rows.find(f=>f.id==='whole-egg'),top=[...rows].sort((a,b)=>a.rank-b.rank)[0];
+  const cards=[
+    ['The question','Who did we think had the most protein?',`Thirty people ranked these five foods by protein per <strong>100 g of food</strong>. First place means the most protein.`],
+    ['The guesses','Thirty guesses for each food.',`Each mini food illustration represents one person’s answer. See how the choices spread across the five ranks.`],
+    ['The reference','The actual ranks light up.',`Blue backgrounds mark the ranking in the selected USDA records. <strong>${egg.counts[0]} people put whole egg first; the reference places it fifth.</strong>`],
+    ['Keep the correct ranks','Let the other guesses fade.',`Only the highlighted rank remains for each food. Now we can see the reference order more clearly.`],
+    ['One food, one place','Follow one illustration from each group.',`One sticker grows out of each highlighted cell. It now represents the food, rather than a participant.`],
+    ['Equal weight','Most protein to least protein.',`For <strong>100 g of each food</strong>, the order is chicken breast, shrimp, beef ribeye, edamame, then whole egg.`],
+    ['Equal energy','Same calories. More protein?',`The foods move aside as bars grow to show protein in <strong>100 kcal</strong>. The order still follows the previous, equal-weight ranking.`],
+    ['A new ranking','Watch the order change.',`Now the same five foods rearrange from the most to the least protein <strong>per 100 kcal</strong>.`],
+    ['Protein density',`${ordered[0].name} comes out on top.`,`For the same 100 kcal, it supplies <strong>${ordered[0].density.toFixed(1)} g protein</strong>.`, 'A protein-density comparison, not an overall health ranking.']
+  ];
+  $('.perception-cards').innerHTML=cards.map(([kicker,title,copy,note],i)=>`<div class="perception-card-step" data-phase="${i}"><article class="perception-card"><p class="perception-card-kicker">${i+1} / ${cards.length} · ${kicker}</p><h4>${title}</h4><p>${copy}</p>${note?`<p class="perception-card-note">${note}</p>`:''}</article></div>`).join('');
 }
+
 function updatePerception(){
   if(!perceptionData)return;
-  const el=$('#perception-story'),rect=el.getBoundingClientRect();
-  const p=reduceMotion()?4:Math.max(0,Math.min(4,(-rect.top/innerHeight-.30)/1.05));paintPerception(p);
+  const rect=$('#perception-story').getBoundingClientRect();
+  const p=reduceMotion()?8:Math.max(0,Math.min(8,(-rect.top/innerHeight-.30)/1.05));paintPerception(p);
 }
 function paintPerception(p){
-  if(!perceptionData)return;
-  const clamp=v=>Math.max(0,Math.min(1,v));
-  d3.selectAll('#perception-chart .response-mark').attr('opacity',clamp(p)).attr('tabindex',p>.05?0:-1).attr('aria-hidden',p>.05?'false':'true');
-  d3.selectAll('#perception-chart .median-mark').attr('opacity',clamp(p-1));
-  d3.selectAll('#perception-chart .truth-mark').attr('opacity',clamp(p-2));
-  d3.selectAll('#perception-chart .difference-mark').attr('stroke-dasharray',1).attr('stroke-dashoffset',1-clamp(p-3)).attr('opacity',clamp(p-3));
-  d3.selectAll('#perception-chart .difference-label').attr('opacity',clamp(p-3));
-  $$('.perception-legend span').forEach((el,i)=>{el.style.opacity=String(.25+.75*clamp(p-i));});
-  $('.perception-progress span').style.width=`${p*25}%`;
-  const phase=Math.min(4,Math.floor(p+.12));if(phase===perceptionPhase)return;perceptionPhase=phase;
-  $$('.perception-card-step').forEach((el,i)=>el.classList.toggle('is-active',i===phase));
-}
-function renderPerceptionCards(){
-  const t=perceptionData.tasks[perceptionTask],ranked=[...t.foods].sort((a,b)=>b.value-a.value),largest=[...t.foods].sort((a,b)=>Math.abs(d3.median(b.responses,r=>r.position)-b.actual)-Math.abs(d3.median(a.responses,r=>r.position)-a.actual))[0];
-  const median=d3.median(largest.responses,r=>r.position),gap=Math.abs(median-largest.actual);
-  const exact=t.foods.reduce((sum,f)=>sum+f.responses.filter(r=>r.rank===ranked.indexOf(f)+1).length,0);
-  const cards=[
-    ['Same weight. Different expectations.',`We asked 30 people to rank these five foods, then adjust the gaps between them. Every comparison is per 100 g.`],
-    ['These are their answers.',`Each brown mark is one response. Read from left to right: less to more. Spread-out marks mean people placed the food differently.`],
-    ['Where does the group meet?',`The brown triangle marks the middle response. The individual answers stay visible, so you can still see the disagreement.`],
-    ['Now, the measured values.',`Blue marks the selected USDA reference. ${ranked[0].name} contains the most ${t.metric.toLowerCase()} here: <strong>${ranked[0].value} ${t.unit} per 100 g.</strong>`],
-    [`Look at ${largest.name.toLowerCase()}.`,`Its median position is <strong>${gap.toFixed(0)} points ${median>largest.actual?'above':'below'}</strong> the reference—the largest gap in this comparison. Follow the blue line to see the difference.`,`${exact} of 150 food rankings matched the reference rank. Relative spacing and ranking reveal different parts of the story.`]
-  ];
-  $('.perception-cards').innerHTML=cards.map(([title,copy,note],i)=>`<div class="perception-card-step" data-phase="${i}"><article class="perception-card"><p class="perception-card-kicker">${i+1} / 5 · ${phaseLabels[i]}</p><h4>${title}</h4><p>${copy}</p>${note?`<p class="perception-card-note">${note}</p>`:''}</article></div>`).join('');
+  const reduced=reduceMotion(),ease=v=>d3.easeCubicInOut(clampStory(v));
+  const reveal=clampStory(p),highlight=clampStory(p-1),discard=ease(p-2),extract=ease(p-3),gather=ease(p-4),shift=ease(p-5),sort=ease(p-6.5);
+  const svg=d3.select('#perception-chart > svg');
+  svg.select('.rank-scene').attr('opacity',1-gather).attr('aria-hidden',gather===1?'true':'false');
+  svg.selectAll('.rank-responses').attr('opacity',d=>reveal*(d.correct?1-extract:1-discard)).attr('tabindex',gather===1?-1:0);
+  svg.selectAll('.chosen-sticker').attr('opacity',p>=3?0:1);
+  svg.selectAll('.rank-truth').attr('opacity',highlight*(1-extract));
+  svg.selectAll('.rank-scene .perception-grid,.rank-column-title,.row-guide,.rank-scene .scale-caption').attr('opacity',1-discard);
+  svg.select('.density-scene').attr('opacity',shift).attr('aria-hidden',shift===0?'true':'false');
+  svg.selectAll('.moving-food').each(function(d){
+    const g=d3.select(this),center=d.sourceX+(d.centerX-d.sourceX)*gather,cx=center+(d.finalX-center)*shift;
+    const rankedY=d.sourceY+(d.rankY-d.sourceY)*gather,y=rankedY+(d.densityY-d.rankY)*sort;
+    const size=(d.initialSize+(76-d.initialSize)*extract)*(1-shift)+50*shift;
+    g.attr('transform',`translate(0,${y})`).attr('opacity',p>=3?1:0).attr('aria-hidden',p<3?'true':'false');
+    g.select('.moving-sticker').attr('x',cx-size/2).attr('y',-size/2).attr('width',size).attr('height',size);
+    g.select('.moving-rank').attr('x',cx-52).attr('y',7).attr('opacity',gather*(1-shift));
+    g.select('.moving-name').attr('x',cx+45).attr('y',-10).attr('opacity',gather).selectAll('tspan').attr('x',cx+45);
+    g.select('.moving-protein').attr('x',cx+45).attr('opacity',gather*(1-shift));
+    g.select('.density-bar').attr('width',d.barWidth*shift).attr('opacity',shift);
+    g.select('.density-value').attr('x',d.left+d.barWidth*shift+9).attr('opacity',shift);
+  });
+  $('#perception-title').textContent=p>=5.5?'Same calories. More protein?':p>=4?'The actual protein ranking.':'Did intuition get the ranking right?';
+  $('#perception-question').textContent=p>=5.5?'Protein density · grams of protein per 100 kcal':'Protein ranking · equal 100 g portions';
+  $('.perception-legend').innerHTML=p>=5.5?'<span>Longer bar = more protein per 100 kcal</span>':p>=3.5?'<span>One enlarged illustration = one food</span>':'<span class="votes-key">One mini food = one person</span><span class="reference-key">Blue background = actual rank</span>';
+  $('.perception-scale-note').textContent=p>=5.5?'Reference calculation: protein ÷ calories × 100. Compared among these five foods.':p>=3.5?'Reference protein per 100 g. Full participant counts remain in the data table below.':'Rank 1 = most protein · rank 5 = least. Each food has 30 illustrated responses.';
+  $('.perception-progress span').style.width=`${p/8*100}%`;
 }

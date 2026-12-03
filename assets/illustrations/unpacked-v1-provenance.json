@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "ribeye-v1.png",
+  "assets": [
+    {
+      "file": "edamame-unpacked-v1.png",
+      "prompt": "Use case: illustration-story. Create a single isolated food pictogram: one whole closed green edamame soybean pod, three rounded bean bulges visible through its fuzzy green skin, not split open, no loose beans. Match the supplied steak reference's handmade flat gouache illustration style, warm muted colors, soft paper grain, simple painted highlights, gently irregular edges. Recognizable at 24 pixels. Fill 85% of square canvas, centered, transparent background. NO packaging, trays, bags, cartons, plates, text, border, loose extra food or cast shadow. Reference is for style only; do not include steak."
+    },
+    {
+      "file": "chicken-breast-unpacked-v1.png",
+      "prompt": "Use case: illustration-story. Create a single isolated food pictogram: one raw boneless skinless chicken breast, pink teardrop-shaped fillet. Match the supplied steak reference's handmade flat gouache illustration style, warm muted colors, soft paper grain, simple painted highlights, gently irregular edges. Recognizable at 24 pixels. Fill 85% of square canvas, centered, transparent background. NO packaging, trays, bags, cartons, plates, text, border, loose extra food or cast shadow. Reference is for style only; do not include steak."
+    },
+    {
+      "file": "shrimp-unpacked-v1.png",
+      "prompt": "Use case: illustration-story. Create a single isolated food pictogram: one single raw peeled shrimp with tail, curled C silhouette, pale gray-peach translucent flesh and subtle pink tail. Match the supplied steak reference's handmade flat gouache illustration style, warm muted colors, soft paper grain, simple painted highlights, gently irregular edges. Recognizable at 24 pixels. Fill 85% of square canvas, centered, transparent background. NO packaging, trays, bags, cartons, plates, text, border, loose extra food or cast shadow. Reference is for style only; do not include steak."
+    },
+    {
+      "file": "whole-egg-unpacked-v1.png",
+      "prompt": "Use case: illustration-story. Create a single isolated food pictogram: one single whole uncracked brown chicken egg, simple oval silhouette. Match the supplied steak reference's handmade flat gouache illustration style, warm muted colors, soft paper grain, simple painted highlights, gently irregular edges. Recognizable at 24 pixels. Fill 85% of square canvas, centered, transparent background. NO packaging, trays, bags, cartons, plates, text, border, loose extra food or cast shadow. Reference is for style only; do not include steak."
+    }
+  ]
+}
