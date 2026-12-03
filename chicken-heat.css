@@ -1,0 +1,51 @@
+/* Shared scroll progress drives separate food, apparatus and weight layers. */
+.chicken-heat{height:265svh;min-height:0;margin-bottom:0;scroll-margin-top:0}
+.chicken-heat .chicken-stage{top:0;height:100svh;box-sizing:border-box;padding:20px 0 12px;display:flex;flex-direction:column;overflow:hidden}
+.chicken-heat .chicken-header{display:block;text-align:center;flex:none}
+.chicken-heat .chicken-header h3{font-size:clamp(28px,3.3vw,46px);margin:5px 0 8px}
+.chicken-heat .chicken-header p{font-size:14px}
+.chicken-heat .chicken-header .cook-kicker{text-transform:uppercase;font-size:11px;letter-spacing:.15em}
+.chicken-heat .mass-steps{justify-content:center;margin:10px 0 6px;flex-direction:row}
+.chicken-heat .mass-steps button{font-size:11px;padding:5px 12px}
+.chicken-scenes{display:grid;grid-template-columns:1fr 1fr;gap:4%;flex:1;min-height:0;width:100%;max-width:1100px;margin:0 auto}
+.chicken-scene{min-width:0;text-align:center;display:flex;flex-direction:column;--cooked:0;--raw:1;--food-scale:1;--appliance-x:0%;--appliance-opacity:1;--plate-x:125%;--plate-opacity:0;--warmth:0;--juices:0;--wave-y:0px}
+.chicken-scene h4{font:600 clamp(21px,2.4vw,31px) 'Fraunces',serif;margin:6px 0 2px}
+.chicken-protocol{font:12px 'DM Sans',sans-serif;color:#836f60;margin:0 0 5px}
+.chicken-art{position:relative;flex:1;min-height:0;width:100%;max-width:530px;aspect-ratio:1.5;margin:auto;isolation:isolate;overflow:hidden}
+.chicken-art>img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;pointer-events:none}
+.chicken-appliance{transform:translateX(var(--appliance-x));opacity:var(--appliance-opacity)}
+.chicken-plate{transform:translateX(var(--plate-x));opacity:var(--plate-opacity)}
+.chicken-food{position:absolute;width:46%;height:45%;left:27%;top:32%;transform:scale(var(--food-scale));z-index:3}
+.chicken-food img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+.chicken-raw{opacity:var(--raw)}.chicken-cooked{opacity:var(--cooked)}
+.chicken-roast .chicken-food{left:23%;top:38%}
+.chicken-bag{position:absolute;z-index:4;left:24%;top:27%;width:52%;height:51%;border:2px solid #f6f1dca6;border-radius:9% 12% 8% 15%;background:linear-gradient(125deg,#fff7df20 5%,transparent 22%,#fff7df38 25%,transparent 29%,transparent 70%,#fff7df38 73%,transparent 78%);box-shadow:inset 0 7px 0 #c1d6cf66,inset 0 10px 0 #fff8e577;transform:rotate(-5deg);opacity:var(--appliance-opacity)}
+.chicken-juices{position:absolute;left:28%;top:61%;width:44%;height:12%;border-radius:50%;background:#d9ba6a80;filter:blur(3px);opacity:var(--juices);z-index:2}
+.chicken-roast .chicken-juices{left:23%;top:65%;background:#9a613caa}
+.chicken-warmth{position:absolute;inset:15% 22%;border-radius:50%;background:radial-gradient(ellipse,#ffbf6750,transparent 70%);opacity:var(--warmth);z-index:2}
+.chicken-heat-waves{position:absolute;inset:18% 32% 30%;display:flex;justify-content:space-around;opacity:var(--warmth);transform:translateY(var(--wave-y));z-index:5;pointer-events:none}
+.chicken-heat-waves i{height:65%;width:12%;border-left:3px solid #fff1ce;border-radius:50%;filter:blur(1px);transform:rotate(9deg)}
+.chicken-chart-heading{display:flex;justify-content:space-between;gap:10px;width:100%;max-width:1000px;margin:10px auto 0;font-size:13px;font-weight:500}
+.chicken-chart-key{display:flex;gap:6px;align-items:center;font-size:11px;color:#756d66}
+.chicken-chart-key i{display:inline-block;width:9px;height:9px;background:#6c8871;border-radius:2px}.chicken-chart-key i:nth-of-type(2){background:#aaa6ac;margin-left:9px}
+.chicken-weight-charts{display:grid;grid-template-columns:1fr 1fr;gap:4%;width:100%;max-width:1100px;margin:0 auto;flex:none}
+.chicken-weight-panel svg{display:block;width:100%;height:clamp(105px,18svh,155px);font-family:'DM Sans',sans-serif;overflow:visible}
+.chicken-weight-number{font-size:27px;font-weight:700;fill:#702819}.chicken-loss-number{font-size:21px;font-weight:500;fill:#7b7880}.chicken-chart-caption{font-size:13px;fill:#756d66}
+.chicken-heat #mass-conclusion{text-align:center;font-size:clamp(14px,1.5vw,19px);margin:0 0 5px;min-height:24px}
+.chicken-animation-note{text-align:center;font-size:10px;color:#8a7e70;margin:0}
+.chicken-study-notes{padding:14px 0 50px;font-size:12px;color:#796d61}
+@media(max-width:600px){.chicken-heat .chicken-stage{padding-top:22px}.chicken-scenes{gap:1%;flex:0 1 40svh;margin-top:16px}.chicken-scene h4{font-size:22px}.chicken-protocol{font-size:9px;min-height:26px}.chicken-art{width:115%;margin-left:-7.5%}.chicken-chart-heading{flex-direction:column;align-items:center;margin-top:18px}.chicken-weight-charts{gap:1%}.chicken-weight-panel svg{height:auto}.chicken-heat #mass-conclusion{margin-top:18px}.chicken-animation-note{margin-top:7px}}
+@media(max-height:650px) and (min-width:601px){.chicken-heat .chicken-stage{padding-top:8px}.chicken-heat .chicken-header h3{font-size:27px}.chicken-heat .mass-steps{margin:4px}.chicken-scene h4{font-size:21px}.chicken-weight-panel svg{height:100px}.chicken-chart-heading{margin-top:3px}}
+/* Anchor every layer to the same 3:2 image canvas, not its letterboxed container. */
+.chicken-art{display:grid;place-items:center;aspect-ratio:auto;overflow:visible}
+.chicken-canvas{position:relative;flex:none;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1.5}
+.chicken-canvas>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.chicken-food,.chicken-roast .chicken-food{width:46%;height:45%;left:var(--food-x,50%);top:var(--food-y,50%);transform:translate(-50%,-50%) scale(var(--food-scale));}
+.chicken-bag{left:24%;top:25%;height:50%}
+.chicken-juices{top:60%}.chicken-roast .chicken-juices{top:62%;left:22%}
+.chicken-weight-panel svg{height:clamp(190px,32svh,290px)}
+.chicken-weight-number{fill:#b73524;font-size:30px}.chicken-loss-number{fill:#657682;font-size:30px;font-weight:700}
+.chicken-endpoint{font-size:12px;fill:#756d66}
+.chicken-chart-key i{background:#b73524;border-radius:50%}
+@media(max-width:600px){.chicken-scenes{flex:1;min-height:180px;margin-top:5px}.chicken-art{width:100%;margin:0}.chicken-weight-panel svg{height:auto}.chicken-chart-heading{margin-top:8px}.chicken-heat #mass-conclusion{margin-top:8px}.chicken-chart-key{font-size:10px}}
+@media(max-height:650px) and (min-width:601px){.chicken-weight-panel svg{height:185px}.chicken-protocol{font-size:10px}.chicken-scene h4{margin:1px 0}.chicken-heat #mass-conclusion{font-size:13px;min-height:18px}}

@@ -14,61 +14,61 @@ fetch('data/chapter-03.json').then(r=>{if(!r.ok)throw Error('data');return r.jso
  mass(data.chicken);sweet(data.gi);vitamin(data.vitamin_c);enzyme(data.broccoli_time);tables(data);
 }).catch(error=>{document.querySelector('#cook-status').textContent='The cooking studies could not load. Please reload this page.';console.error(error);});
 function mass(data){
- const section=document.querySelector('#chicken-study');
- const stage=section.querySelector('.chicken-stage');
- const panels=d3.select('#mass-chart').selectAll('.mass-particle-panel').data(data.records).join('section').attr('class','mass-particle-panel');
- const models=[];
- panels.each(function(d,index){
-  const panel=d3.select(this);panel.append('h4').text(d.method);panel.append('p').attr('class','mass-protocol').text(d.protocol);
-  const s=panel.append('svg').attr('viewBox','0 0 440 305').attr('role','img').attr('aria-label',`${d.method}: 100 g raw becomes ${n(100-d.loss)} g cooked meat and ${d.loss} g cooking loss.`);
-  s.append('title').text(`${d.method} weight allocation`);
-  // Equal-area circular sectors conserve fractional grams exactly.
-  const keep=100-d.loss, radius=5.4,spacing=16;
-  const arc=d3.arc().innerRadius(0).outerRadius(radius);
-  const parts=[];let lostIndex=0;
-  for(let i=0;i<100;i++){
-   const retained=Math.max(0,Math.min(1,keep-i));
-   const x=35+(i%10)*spacing,y=36+Math.floor(i/10)*spacing;
-   if(retained>0)parts.push({kind:'keep',mass:retained,x,y,tx:x,ty:y,start:0,end:retained*2*Math.PI});
-   if(retained<1){parts.push({kind:'loss',mass:1-retained,x,y,tx:285+(lostIndex%5)*spacing,ty:68+Math.floor(lostIndex/5)*spacing,start:retained*2*Math.PI,end:2*Math.PI,order:lostIndex});lostIndex++;}
+ const section=document.querySelector('#chicken-study'),stage=section.querySelector('.chicken-stage');
+ const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),models=[];
+ const base='assets/illustrations/';
+ data.records.forEach((d,i)=>{
+  const scene=document.createElement('section');scene.className='chicken-scene '+(i?'chicken-roast':'chicken-sous');
+  scene.innerHTML=`<h4>${d.method}</h4><p class="chicken-protocol">${d.protocol}</p><div class="chicken-art" aria-hidden="true"><div class="chicken-canvas"><img class="chicken-plate" src="${base}sweet-serving-plate.svg" alt=""><img class="chicken-appliance" src="${base}${i?'sweet-oven-v1':'chicken-bath-v1'}.png" alt=""><div class="chicken-warmth"></div><div class="chicken-juices"></div><div class="chicken-food"><img class="chicken-raw" src="${base}chicken-raw-v1.png" alt=""><img class="chicken-cooked" src="${base}chicken-${i?'roast':'sous'}-v1.png" alt=""></div>${i?'':'<div class="chicken-bag"></div>'}<div class="chicken-heat-waves"><i></i><i></i><i></i></div></div></div>`;
+  section.querySelector('.chicken-scenes').append(scene);
+  const panel=d3.select('#mass-chart').append('div').attr('class','chicken-weight-panel');
+  const chart=panel.append('svg').attr('viewBox','0 0 440 290').attr('role','img').attr('aria-label',`${d.method}: 100 g raw becomes ${100-d.loss} g cooked meat and ${d.loss} g cooking loss.`);
+  const keep=100-d.loss,parts=[],arc=d3.arc().innerRadius(0).outerRadius(5.4);let lostIndex=0;
+  for(let j=0;j<100;j++){
+   const retained=clamp(keep-j),x=35+(j%10)*16,y=36+Math.floor(j/10)*16;
+   if(retained>0)parts.push({kind:'keep',mass:retained,x,y,start:0,end:retained*2*Math.PI});
+   if(retained<1){parts.push({kind:'loss',mass:1-retained,x,y,tx:285+(lostIndex%5)*16,ty:68+Math.floor(lostIndex/5)*16,start:retained*2*Math.PI,end:2*Math.PI,order:lostIndex});lostIndex++;}
   }
-  s.append('rect').attr('x',23).attr('y',24).attr('width',168).attr('height',168).attr('rx',12).attr('fill','none').attr('stroke','#d7bc95').attr('stroke-dasharray','3 5');
-  text(s,107,15,'100 g starting portion','chart-small','middle');
-  const target=s.append('rect').attr('x',273).attr('y',51).attr('width',88).attr('height',112).attr('rx',12).attr('fill','none').attr('stroke','#a08b73').attr('stroke-dasharray','3 5');
-  const particles=s.append('g').selectAll('path').data(parts).join('path').attr('d',p=>arc({startAngle:p.start,endAngle:p.end})).attr('fill',RED);
-  const remain=text(s,107,231,'100.0 g','mass-number','middle');text(s,107,254,'In the portion','mass-caption','middle');
-  const lost=text(s,317,231,'0.0 g','mass-number mass-lost-number','middle');text(s,317,254,'Separated as loss','mass-caption','middle');
-  text(s,220,289,`Final study result: ${n(keep)} g cooked + ${d.loss} g loss`,'mass-endpoint','middle');
-  models.push({particles,remain,lost,target,loss:d.loss,totalLost:lostIndex});
+  chart.append('rect').attr('x',23).attr('y',24).attr('width',168).attr('height',168).attr('rx',12).attr('fill','none').attr('stroke','#d7bc95').attr('stroke-dasharray','3 5');
+  chart.append('rect').attr('x',273).attr('y',51).attr('width',88).attr('height',112).attr('rx',12).attr('fill','none').attr('stroke','#a08b73').attr('stroke-dasharray','3 5');
+  text(chart,107,15,'100 g starting portion','chicken-chart-caption','middle');
+  const particles=chart.append('g').selectAll('path').data(parts).join('path').attr('d',v=>arc({startAngle:v.start,endAngle:v.end}));
+  const number=text(chart,107,227,'100.0 g','chicken-weight-number','middle');
+  const lost=text(chart,317,227,'0.0 g','chicken-loss-number','middle');
+  text(chart,107,251,'In the portion','chicken-chart-caption','middle');text(chart,317,251,'Separated as loss','chicken-chart-caption','middle');
+  text(chart,220,280,`Final study result: ${keep.toFixed(1)} g cooked + ${d.loss.toFixed(1)} g loss`,'chicken-endpoint','middle');
+  models.push({scene,particles,number,lost,d,lostIndex});
  });
- const clamp=v=>Math.max(0,Math.min(1,v));let scheduled=false,last=-1;
+ let scheduled=false;
  function draw(progress){
-  const p=reduced?(progress>=.5?1:0):progress;
-  if(Math.abs(p-last)<.0001)return;last=p;
-  models.forEach(m=>{
+  const p=reduced?(progress<.5?0:1):progress;
+  const cook=ease(clamp((p-.06)/.63)),serve=ease(clamp((p-.73)/.19));
+  models.forEach(({scene,particles,number,lost,d,lostIndex},i)=>{
+   scene.style.setProperty('--cooked',cook);scene.style.setProperty('--raw',1-cook);scene.style.setProperty('--food-scale',1-cook*(i?.20:.06));
+   scene.style.setProperty('--appliance-x',`${-serve*125}%`);scene.style.setProperty('--appliance-opacity',1-serve);
+   scene.style.setProperty('--plate-x',`${(1-serve)*125}%`);scene.style.setProperty('--plate-opacity',serve);
+   scene.style.setProperty('--warmth',Math.sin(Math.PI*cook)*.65);scene.style.setProperty('--juices',cook*(1-serve));
+   scene.style.setProperty('--wave-y',`${-cook*24}px`);
+   scene.style.setProperty('--food-x',`${i?44+6*serve:50}%`);
+   scene.style.setProperty('--food-y',`${i?52-2*serve:50}%`);
    let separated=0;
-   m.particles.attr('transform',d=>{
-    if(d.kind==='keep')return `translate(${d.x},${d.y})`;
-    const delay=d.order/Math.max(1,m.totalLost-1)*.30;
-    const local=d3.easeCubicInOut(clamp((p-delay)/.70));
-    separated+=d.mass*local;
-    const x=d.x+(d.tx-d.x)*local;
-    const y=d.y+(d.ty-d.y)*local-Math.sin(Math.PI*local)*(38+(d.order%4)*8);
-    return `translate(${x},${y})`;
-   }).attr('fill',d=>d.kind==='loss'?d3.interpolateRgb(RED,'#7e8c95')(p):RED);
-   m.remain.text(`${(100-separated).toFixed(1)} g`);m.lost.text(`${separated.toFixed(1)} g`);m.target.attr('opacity',.25+.75*p);
+   particles.attr('transform',v=>{
+    if(v.kind==='keep')return `translate(${v.x},${v.y})`;
+    const local=ease(clamp((cook-v.order/Math.max(1,lostIndex-1)*.30)/.70));
+    separated+=v.mass*local;
+    return `translate(${v.x+(v.tx-v.x)*local},${v.y+(v.ty-v.y)*local-Math.sin(Math.PI*local)*(38+(v.order%4)*8)})`;
+   }).attr('fill',v=>v.kind==='loss'?d3.interpolateRgb(RED,'#7e8c95')(cook):RED);
+   number.text(`${(100-separated).toFixed(1)} g`);lost.text(`${separated.toFixed(1)} g`);
   });
-  d3.select('.mass-progress span').style('width',`${p*100}%`);
-  document.querySelector('#mass-stage-title').textContent=p<.01?'Start with 100 g each.':p>.99?'Same start. Different cooked weights.':'Watch the cooking loss separate.';
-  document.querySelector('#mass-conclusion').textContent=p>.99?'Sous vide retains 14.8 g more cooked weight per 100 g raw in this study.':p<.01?'Scroll down to separate the weight. Scroll back to rewind.':'Illustrated allocation in motion — measured final results are shown below each diagram.';
-  d3.selectAll('[data-mass-step]').attr('aria-pressed',function(){return String(Number(this.dataset.massStep)===(p>.99?1:p<.01?0:-1));});
+  section.querySelector('#mass-stage-title').textContent=cook===0?'Two raw portions. 100 g each.':serve>.5?'Same start. Different cooked weights.':'The meat changes. So does its weight.';
+  section.querySelector('#mass-conclusion').textContent=serve>.5?'Sous vide retains 14.8 g more cooked meat per 100 g raw.':cook===0?'Scroll to turn up the heat.':'The gray portion keeps track of what leaves the meat.';
+  d3.selectAll('[data-mass-step]').attr('aria-pressed',function(){return String(Number(this.dataset.massStep)===(p>.92?1:p<.06?0:-1));});
  }
- function geometry(){const rect=section.getBoundingClientRect();return {top:rect.top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
- function update(){scheduled=false;const g=geometry();draw(clamp((scrollY-g.top+20)/g.range));}
+ function geometry(){return {top:section.getBoundingClientRect().top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
+ function update(){scheduled=false;const g=geometry();draw(clamp((scrollY-g.top)/g.range));}
  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
- window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
- new ResizeObserver(schedule).observe(stage);
- d3.selectAll('[data-mass-step]').on('click',function(){const g=geometry();window.scrollTo({top:g.top-20+g.range*Number(this.dataset.massStep),behavior:reduced?'instant':'smooth'});});
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);new ResizeObserver(()=>{models.forEach(({scene})=>{const art=scene.querySelector('.chicken-art'),canvas=scene.querySelector('.chicken-canvas'),w=Math.min(art.clientWidth,art.clientHeight*1.5);canvas.style.width=w+'px';canvas.style.height=w/1.5+'px';});schedule();}).observe(stage);
+ d3.selectAll('[data-mass-step]').on('click',function(){const g=geometry();scrollTo({top:g.top+g.range*Number(this.dataset.massStep),behavior:reduced?'instant':'smooth'});});
  update();
 }
 function sweet(data){

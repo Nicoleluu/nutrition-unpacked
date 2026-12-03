@@ -1,0 +1,23 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "reference-based transparent asset generation",
+  "assets": [
+    {
+      "path": "assets/illustrations/chicken-raw-v1.png",
+      "prompt": "Create a separate isolated game food sprite: ONE raw boneless skinless chicken breast, plump teardrop shape with rounded left end and tapered right end, viewed from slightly above, horizontal. Pale coral pink with subtle hand-painted muscle fibers. Match the supplied kitchen prop's warm gouache brush grain, cream highlights and muted lilac shadows exactly. No packaging, no plate, no utensils, no background, no text. Centered with modest transparent margins. This is an illustration not a photograph. Transparent PNG."
+    },
+    {
+      "path": "assets/illustrations/chicken-sous-v1.png",
+      "prompt": "Make the COOKED SOUS VIDE version of this exact single chicken breast sprite. Preserve canvas, orientation, footprint, painted gouache grain and lighting. Flesh now ivory cream white, moist plump smooth surface, faint muscle fibers and soft lilac shadows. No browning or grill marks. No plate, packaging, utensils, text or background. Transparent cutout."
+    },
+    {
+      "path": "assets/illustrations/chicken-roast-v1.png",
+      "prompt": "Make the OVEN ROASTED version of this exact single chicken breast sprite. Preserve canvas, orientation and footprint, gouache grain and soft lilac shadows. Surface now golden ochre with toasted brown patches at edges, fine wrinkles, warm cream highlights, slightly drier rounded appearance. No grill stripes, no herbs, no plate, packaging, utensils or text. Transparent cutout. Not photographic."
+    },
+    {
+      "path": "assets/illustrations/chicken-bath-v1.png",
+      "prompt": "Edit this sage green top-down water pot into a sous vide water bath, same exact painterly gouache style and canvas. Add a slim ivory and muted lavender immersion circulator clipped at upper right rim, viewed overhead, its small dark display reading 60\u00b0. Water is calm with faint ripples, no boiling bubbles. Center stays completely empty for separate chicken sprite. No food, no bag, no lid. Transparent exterior, preserve cream rim and lilac shadow.",
+      "cleanup": "Remove all exterior background, preserve pot and circulator; genuine transparent alpha. image_gen.imagegen reference edit."
+    }
+  ]
+}
