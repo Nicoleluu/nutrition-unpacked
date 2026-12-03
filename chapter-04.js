@@ -16,7 +16,7 @@ fetch('data/chapter-04.json').then(r=>{if(!r.ok)throw Error('Meal data unavailab
  rulers.forEach(r=>{r.x=d3.scaleLinear().domain([0,r.max]).range([140,574]);r.g=svg.append('g').attr('transform',`translate(0,${r.y})`);r.g.append('text').attr('y',4).text(r.label);r.g.append('g').call(d3.axisBottom(r.x).ticks(4).tickSize(4));r.g.append('circle').attr('cx',r.x(base.totals[r.key])).attr('r',6).attr('fill','none').attr('stroke','#a99f91').attr('stroke-width',2);r.dot=r.g.append('circle').attr('r',5).attr('fill','#b73524');r.value=r.g.append('text').attr('x',574).attr('y',-15).attr('text-anchor','end').attr('class','meal-macro-value');});
  const tabs=d3.select('#plate-tabs').selectAll('button').data(meals).join('button').text(d=>d.title).on('click',(event,d)=>{const i=meals.indexOf(d),g=geometry();select(i);window.scrollTo({top:g.top+g.range*(i+.1)/4,behavior:reduced?'instant':'smooth'});});
  function highlight(id){svg.selectAll('.meal-energy-dot').attr('opacity',d=>!id||d.food===id?1:.16);d3.selectAll('#plate-ingredients button,#meal-dish button').classed('is-emphasis',function(){return this.dataset.food===id;});}
- function select(index){if(current===index)return;current=index;const meal=meals[index],duration=reduced?0:700;highlight(null);
+ function select(index,instant=false){if(current===index)return;current=index;const meal=meals[index],duration=reduced||instant?0:700;highlight(null);
   document.querySelector('#plate-counter').textContent=`${String(index+1).padStart(2,'0')} / 04 meals`;
   document.querySelector('#plate-name').textContent=meal.title;document.querySelector('#plate-description').textContent=copy[index][1];
   animateNumber(document.querySelector('#plate-kcal'),meal.totals.energy_kcal,1,duration);
@@ -52,10 +52,12 @@ fetch('data/chapter-04.json').then(r=>{if(!r.ok)throw Error('Meal data unavailab
  const heading=stage.querySelector('.plate-bridge-question');
  if(heading){const original=document.createElement('span');original.className='plate-question-original';original.textContent=heading.textContent;const final=document.createElement('span');final.className='plate-question-final';final.textContent='A closer look at your plate';heading.replaceChildren(original,final);}
  const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v);};
- let endGeometry=null;
+ let endGeometry=null,lastEnding=null,endingSettled=false;
  function measureEnding(){const w=left.clientWidth,tile=w*.46;stage.style.setProperty('--plate-outro-center',(left.offsetTop+40+tile/1.52+12)+'px');endGeometry={x:-dishNode.offsetLeft,y:40-dishNode.offsetTop,scale:tile/dishNode.offsetWidth};}
  function updateEnding(){
   const g=geometry(),p=clamp((scrollY-g.top-g.range)/(stage.offsetHeight*1.15)),exit=ease(p/.32),move=ease((p-.12)/.62),arrive=ease((p-.42)/.5);
+  if(p===lastEnding&&endGeometry)return;lastEnding=p;
+  if(p>0&&!endingSettled){current=-1;select(3,true);endingSettled=true;}else if(p===0)endingSettled=false;
   stage.style.setProperty('--plate-outro-exit',exit);stage.style.setProperty('--plate-outro-arrive',arrive);
   stage.style.setProperty('--plate-outro-title',ease((p-.28)/.3));
   if(!endGeometry)measureEnding();

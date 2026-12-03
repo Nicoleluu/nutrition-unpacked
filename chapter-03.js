@@ -41,9 +41,10 @@ function mass(data){
  walkers.innerHTML=`<div class="walkers-track" aria-hidden="true"><div class="chicken-walker walker-left"><div class="walker-sprite"></div></div><div class="chicken-walker walker-right"><div class="walker-sprite"></div></div></div>`;
  stage.append(walkers);
  const people=[...walkers.querySelectorAll('.chicken-walker')];
- let scheduled=false;
+ let scheduled=false,lastProgress=null;
  function draw(progress){
   const p=reduced?(progress<.5?0:1):progress;
+  if(p===lastProgress)return;lastProgress=p;
   const heat=clamp(p/.95),cook=ease(clamp((heat-.06)/.63)),serve=ease(clamp((heat-.73)/.19));
   const walk=clamp((heat-.06)/.63),arrived=walk>=1;
   walkers.style.opacity='1';
@@ -105,10 +106,10 @@ function sweet(data){
   const holes=Array.from({length:6},(_,j)=>`<circle cx="${edge+(j%2?2:0)}" cy="${j*20}" r="13" fill="black"/>`).join('');
   return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect width='100' height='100' fill='white'/><rect x='${edge}' width='100' height='100' fill='black'/>${holes}</svg>`)}")`;
  });
- let progress=0,frame=false,lastBite=-1,lastMeal=null;
+ let progress=0,frame=false,lastBite=-1,lastMeal=null,lastRendered=null;
  const panels=[...section.querySelectorAll('.heat-panel')];
  function render(p){
-  p=Math.round(clamp(p)*10000)/10000;progress=p;const cook=clamp(p/.25),transfer=ease(clamp((p-.25)/.15)),meal=clamp((p-.4)/.5),isMeal=p>=.4;
+  p=Math.round(clamp(p)*10000)/10000;if(p===lastRendered)return;lastRendered=p;progress=p;const cook=clamp(p/.25),transfer=ease(clamp((p-.25)/.15)),meal=clamp((p-.4)/.5),isMeal=p>=.4;
   const cookMinutes=cook*30,minutes=isMeal?meal*120:cookMinutes;
   section.dataset.phase=isMeal?'meal':p>=.25?'serving':'cooking';
   section.dataset.minutes=minutes.toFixed(1);section.style.setProperty('--meal-transfer',transfer);
@@ -213,8 +214,10 @@ function enzyme(data){
   s.attr('aria-label',`${time} min: myrosinase approximately ${panels[0].rows[index].value}% of raw; sulforaphane ${panels[1].rows[index].value} µmol per 100 g fresh weight. At 3 minutes, zero means no activity reported.`);
  }
  function geometry(){return {top:section.getBoundingClientRect().top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
+ let lastAppearance=null;
  function update(){
   pending=false;const g=geometry(),progress=Math.max(0,Math.min(1,(scrollY-g.top)/g.range));
+  if(progress===lastAppearance)return;lastAppearance=progress;
   const cooking=Math.min(1,progress/.82),index=Math.min(4,Math.floor(cooking*5));
   if(index!==current)render(index,false);
   const appearance=reduced?index/4:cooking;

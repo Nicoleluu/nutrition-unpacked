@@ -5,10 +5,11 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),rotations=[-20,-30,18,-12],targets=[[-.18,-.13],[.18,-.15],[-.18,.19],[.18,.19]],sizes=[.47,.43,.36,.40];
   const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>{n=clamp(n);return n*n*(3-2*n)};
   const kitchen=section.querySelector('.kitchen-scroll'),question=section.querySelector('.kitchen-question');
-  let geometry=[],pending=false;
-  function measure(){geometry=foods.map(el=>({x:el.offsetLeft+el.offsetWidth/2,y:el.offsetTop+el.offsetHeight/2,w:el.offsetWidth}));render()}
+  let geometry=[],pending=false,lastU=null;
+  function measure(){lastU=null;geometry=foods.map(el=>({x:el.offsetLeft+el.offsetWidth/2,y:el.offsetTop+el.offsetHeight/2,w:el.offsetWidth}));render()}
   function render(){
     pending=false;const h=reduced.matches?850:stage.offsetHeight,u=reduced.matches?6.1:Math.max(0,-section.getBoundingClientRect().top/h),p=clamp(u),move=ease((p-.05)/.85),fade=ease(p/.6);
+    if(u===lastU||(u>8.3&&lastU>8.3))return;lastU=u;
     type.style.opacity=1-fade;type.style.transform=`translateY(${-fade*h*.25}px)`;
     table.style.opacity=ease((p-.25)/.55);arrival.style.opacity=ease((p-.65)/.35);cue.style.opacity=1-ease(p/.2);cue.style.visibility=p>.3?'hidden':'visible';
     const tableY=stage.offsetWidth<=700?.56:.52;

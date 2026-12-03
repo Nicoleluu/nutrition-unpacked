@@ -71,3 +71,6 @@
 
 /* Align the closing paragraph with the center of the two plate rows. */
 @media(min-width:761px){#your-plate .plate-outro-copy{top:var(--plate-outro-center,50%)}}
+
+/* Keep incoming and outgoing ingredient stickers inside the plate column. */
+#meal-dish{overflow:hidden}

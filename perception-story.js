@@ -1,5 +1,5 @@
 /* Two distinct questions: reported ranks per 100 g, then reference protein per 100 kcal. */
-let perceptionData=null,perceptionFrame=0;
+let perceptionData=null,perceptionFrame=0,lastPerceptionPosition=null;
 const clampStory=v=>Math.max(0,Math.min(1,v));
 function initRankStory(){
   distributionRevealed=true;
@@ -15,6 +15,7 @@ function initRankStory(){
 function renderRank(){renderSourceTable();}
 function drawRankChart(){if(perceptionData){drawPerception();updatePerception();}}
 function drawPerception(){
+  lastPerceptionPosition=null;
   const small=innerWidth<800,W=small?600:1200,H=600,left=small?140:220,right=small?525:780;
   const rows=[...perceptionData].sort((a,b)=>a.name.localeCompare(b.name));
   const svg=d3.select('#perception-chart').selectAll(':scope > svg').data([null]).join('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Five protein foods: 30 participant rankings compared with USDA ranks, followed by protein per 100 kcal. Exact counts and values are in the data table below.');
@@ -94,7 +95,10 @@ function updatePerception(){
   $('#explore').style.pointerEvents=awaitingHandoff?'none':'';
   if(awaitingHandoff&&perceptionAwaitingHandoff)return;
   perceptionAwaitingHandoff=awaitingHandoff;
-  const p=reduceMotion()?8:Math.max(1,Math.min(8,((intro-3)-.30)/1.05));paintPerception(p);
+  const p=reduceMotion()?8:Math.max(1,Math.min(8,((intro-3)-.30)/1.05));
+  const position=intro<3?`intro:${intro}`:`rank:${p}`;
+  if(position===lastPerceptionPosition)return;lastPerceptionPosition=position;
+  paintPerception(p);
   paintKitchenBridge(intro);
   alignPerceptionCaptions();
 }
