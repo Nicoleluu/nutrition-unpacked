@@ -132,8 +132,7 @@ function sweet(data){
   panels.forEach(panel=>panel.querySelector('.heat-potato').style.opacity=meal>=.98?0:1);
   if(isMeal!==lastMeal){lastMeal=isMeal;
    section.querySelector('.clock-label').textContent=isMeal?'TIME AFTER EATING':'COOKING TIME';
-   section.querySelector('#sweet-heat-title').textContent=isMeal?'What happens after the first bite?':'One sweet potato. Two transformations.';
-   section.querySelector('.heat-phase-toggle').textContent=isMeal?'Replay the cooking':'Skip to the meal';
+   section.querySelector('#sweet-heat-title').textContent=isMeal?'From cooking to eating.':'Can cooking change your blood sugar response?';
    section.querySelector('.heat-clock').setAttribute('aria-label',isMeal?'Time after the meal. Select a milestone.':'Cooking time. Select a milestone.');
    section.querySelectorAll('[data-sweet-step]').forEach((b,i)=>{b.textContent=i===0?(isMeal?'0/120':'0'):String(i*(isMeal?30:10));b.setAttribute('aria-label',`${i*(isMeal?30:10)} minutes ${isMeal?'after the meal':'cooking'}`);});
    section.querySelector('[data-sweet-step="0"]').setAttribute('aria-label',isMeal?'0 minutes after the meal':'Raw, 0 cooking minutes');
@@ -163,9 +162,6 @@ function sweet(data){
  function update(){frame=false;if(reduced)return;const g=geometry();render(clamp((scrollY-g.top)/g.range));}
  function schedule(){if(!frame){frame=true;requestAnimationFrame(update);}}
  section.querySelectorAll('[data-sweet-step]').forEach(button=>button.addEventListener('click',()=>{const minute=+button.dataset.sweetStep*(progress>=.4?30:10);go(progress>=.4?.4+(minute/120)*.5:(minute/30)*.25);}));
- section.querySelector('.heat-phase-toggle').addEventListener('click',()=>go(progress>=.4?0:.4));
- // Explicit final milestone also supports keyboard and reduced-motion readers.
- const end=document.createElement('button');end.type='button';end.className='meal-end-button';end.textContent='See the full response';end.addEventListener('click',()=>go(.98));section.querySelector('.clock-readout').append(end);
  new IntersectionObserver(entries=>section.classList.toggle('heat-in-view',entries.some(e=>e.isIntersecting)),{threshold:0}).observe(stage);
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);render(0);update();
 }

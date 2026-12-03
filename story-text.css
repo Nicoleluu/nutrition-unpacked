@@ -19,3 +19,11 @@
  .sweet-heat .heat-gi{bottom:7svh}
  .broccoli-heat #steam-readout{padding:0 10px}
 }
+
+/* Read the changing sentence directly beneath the sweet-potato question. */
+.sweet-heat .heat-heading #sweet-story-caption{position:static;max-width:78ch;margin:10px auto 0;padding:0 16px}
+.sweet-heat .heat-clock-timeline{top:18svh}
+@media(max-width:700px){.sweet-heat .heat-clock-timeline{top:22svh}.sweet-heat .heat-heading #sweet-story-caption{margin-top:8px}}
+
+/* Meal narration belongs to the chart, above its question. */
+.sweet-heat .heat-gi #sweet-story-caption{position:static;max-width:78ch;margin:0 auto 12px;padding:0 16px}
