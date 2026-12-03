@@ -3,9 +3,6 @@ let perceptionData=null,perceptionFrame=0;
 const clampStory=v=>Math.max(0,Math.min(1,v));
 function initRankStory(){
   distributionRevealed=true;
-  document.querySelectorAll('[data-profile-basis]').forEach(b=>b.onclick=()=>{profileBasis=b.dataset.profileBasis;profileRanges={};drawComparison(true);});
-  $('#profile-category').onchange=e=>{profileCategory=e.target.value;profileSelected=[];drawComparison();};
-  $('#clear-brush').onclick=()=>{profileRanges={};drawComparison();};
   window.addEventListener('scroll',()=>{if(!perceptionFrame)perceptionFrame=requestAnimationFrame(()=>{perceptionFrame=0;updatePerception();});},{passive:true});
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{if(perceptionData){drawPerception();updatePerception();}});
   fetch('data/participant-spacing.json').then(r=>{if(!r.ok)throw Error('Response data unavailable');return r.json();}).then(data=>{
@@ -15,8 +12,8 @@ function initRankStory(){
     drawPerception();updatePerception();
   }).catch(e=>{$('#perception-question').textContent='The responses could not load. Please refresh to try again.';console.error(e);});
 }
-function renderRank(){ $('#food-comparison').hidden=false;renderSourceTable();drawComparison(); }
-function drawRankChart(){if(perceptionData){drawPerception();updatePerception();}drawComparison();}
+function renderRank(){renderSourceTable();}
+function drawRankChart(){if(perceptionData){drawPerception();updatePerception();}}
 function drawPerception(){
   const small=innerWidth<800,W=small?600:1200,H=600,left=small?140:220,right=small?525:780;
   const rows=[...perceptionData].sort((a,b)=>a.name.localeCompare(b.name));

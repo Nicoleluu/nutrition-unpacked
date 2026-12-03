@@ -39,10 +39,17 @@ function mass(data){
   text(chart,220,280,`Final study result: ${keep.toFixed(1)} g cooked + ${d.loss.toFixed(1)} g loss`,'chicken-endpoint','middle');
   models.push({scene,particles,number,lost,d,lostIndex});
  });
+ const walkers=document.createElement('div');walkers.className='chicken-walkers';
+ walkers.innerHTML=`<p class="walkers-caption">Imagined reactions · not measured satiety</p><div class="walkers-track" aria-hidden="true"><div class="chicken-walker walker-left"><div class="walker-sprite"></div></div><div class="chicken-walker walker-right"><div class="walker-sprite"></div></div></div><p class="walkers-evidence">The study measured cooked weight, not whether either meal makes you feel fuller.</p>`;
+ stage.append(walkers);
+ const people=[...walkers.querySelectorAll('.chicken-walker')];
  let scheduled=false;
  function draw(progress){
   const p=reduced?(progress<.5?0:1):progress;
-  const cook=ease(clamp((p-.06)/.63)),serve=ease(clamp((p-.73)/.19));
+  const heat=clamp(p/.65),cook=ease(clamp((heat-.06)/.63)),serve=ease(clamp((heat-.73)/.19));
+  const walk=clamp((p-.65)/.30),arrived=walk>=.98;
+  walkers.style.opacity=String(clamp((p-.61)/.06));
+  people.forEach((person,i)=>{const frame=Math.floor(walk*8)%4;person.style.left=(i?96-38*walk:4+38*walk)+'%';person.style.setProperty('--sprite-frame',String(frame));person.classList.toggle('has-arrived',arrived);});
   models.forEach(({scene,particles,number,lost,d,lostIndex},i)=>{
    scene.style.setProperty('--cooked',cook);scene.style.setProperty('--raw',1-cook);scene.style.setProperty('--food-scale',1-cook*(i?.20:.06));
    scene.style.setProperty('--appliance-x',`${-serve*125}%`);scene.style.setProperty('--appliance-opacity',1-serve);

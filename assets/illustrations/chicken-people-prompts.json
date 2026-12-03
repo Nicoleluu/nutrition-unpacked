@@ -1,0 +1,18 @@
+{
+  "tool": "built-in imagegen",
+  "reference": "chicken-roast-v1.png",
+  "prompts": [
+    {
+      "side": "left",
+      "prompt": "Use case: illustration-story. Create ONE horizontal animation sprite sheet, exactly FOUR equal-width cells in one row. Transparent background. Same full-body young adult male in every cell, light brown skin, short black hair, sage green shirt, navy trousers, facing right. Warm handpainted gouache, grainy brushwork, muted lilac shadows, matching the food reference medium. Cute miniature human proportions but adult, clean silhouette. Each figure fully contained centered in its own quarter, same scale and feet baseline, no dividing lines or text. Cell 1: walking stride A holding a small piece of pale cooked sous vide boneless chicken breast in hand. Cell 2: opposite walking stride B, hand raises same chicken to mouth, biting. Cell 3: walking chewing, tiny remaining chicken piece near mouth, opposite stride. Cell 4: stopped standing, chicken finished, satisfied smile, eyes gently closed and one hand patting full belly. No plate, no scenery, no background shadow outside feet. Four distinct separate figures evenly spaced at 12.5%,37.5%,62.5%,87.5% sheet width. Maintain consistent character identity."
+    },
+    {
+      "side": "right",
+      "prompt": "Use case: illustration-story. Create ONE horizontal animation sprite sheet, exactly FOUR equal-width cells in one row. Transparent background. Same full-body young adult male in every cell, light brown skin, short black hair, rust red shirt, navy trousers, facing left. Warm handpainted gouache, grainy brushwork, muted lilac shadows, matching the food reference medium. Cute miniature human proportions but adult, clean silhouette. Each figure fully contained centered in its own quarter, same scale and feet baseline, no dividing lines or text. Cell 1: walking stride A holding a small piece of golden roasted boneless chicken breast in hand. Cell 2: opposite walking stride B, hand raises same chicken to mouth, biting. Cell 3: walking chewing, tiny remaining chicken piece near mouth, opposite stride. Cell 4: stopped standing, chicken finished, still hungry, mildly puzzled expression, one hand on stomach and other palm open. No plate, no scenery, no background shadow outside feet. Four distinct separate figures evenly spaced at 12.5%,37.5%,62.5%,87.5% sheet width. Maintain consistent character identity."
+    }
+  ],
+  "assets": [
+    "chicken-man-sous-v1.png",
+    "chicken-man-roast-v1.png"
+  ]
+}

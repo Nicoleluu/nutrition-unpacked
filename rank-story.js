@@ -2,7 +2,7 @@
 const profileKeys=[['Protein','protein_g_per_100g','g'],['Fiber','fiber_g_per_100g','g'],['Carbohydrate','carbohydrate_g_per_100g','g'],['Fat','fat_g_per_100g','g'],['Energy','energy_kcal_per_100g','kcal']];
 const profileColors=['#ae3827','#236e82'];
 let distributionRevealed=false,revealMotion=false,revealBusy=false;
-let profileBasis='weight', profileCategory='All', profileSelected=[], profileRanges={}, profileHover=null, rankingDrag=false;
+let profileBasis='weight', profileCategory='All', profileSelected=['chicken-breast','beef-ribeye'], profileRanges={}, profileHover=null, rankingDrag=false;
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rankingSelection={Protein:['chicken-breast','shrimp','beef-ribeye','whole-egg','edamame'],Vegetables:['kale','brussels-sprouts','broccoli','zucchini','cucumber'],Staples:['sweet-potato','taro','whole-wheat-bread','white-rice','rolled-oats']};
 function rankingFoods(cat){return dataset.groups[cat].foods.filter(f=>rankingSelection[cat].includes(f.id));}
