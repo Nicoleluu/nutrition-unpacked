@@ -1,0 +1,22 @@
+/* A quiet reading space after the final interactive meal. */
+.closing-essay{width:min(680px,calc(100% - 48px));margin:clamp(110px,18vh,220px) auto 0;padding:0;color:#433b34;font-family:'DM Sans',sans-serif}
+.closing-essay h2{font-family:'Fraunces',serif;font-size:clamp(29px,3vw,40px);line-height:1.2;letter-spacing:-.025em;color:#702819;margin:0 0 28px}
+.closing-essay p{font-size:clamp(17px,1.45vw,20px);line-height:1.8;margin:0 0 25px}
+.closing-essay h2:not(:first-child){margin-top:76px}
+#sources.source-notes{width:min(680px,calc(100% - 48px));max-width:none;margin:72px auto 64px;padding:0;font-family:'DM Sans',sans-serif;color:#433b34}
+#sources .source-directory>summary{font-size:21px;padding:18px 0;border:0;color:#702819}
+#sources .source-topics{padding:12px 0 0}
+#sources details{margin:0;padding:0;max-width:100%;background:none;box-shadow:none;border:0;border-radius:0;color:inherit}
+#sources summary{border:0;text-decoration:none;cursor:pointer;line-height:1.5}
+#sources .source-topic>summary{font-size:16px;padding:15px 0;font-weight:600}
+#sources .source-topic[open]{padding-bottom:26px}
+#sources .source-topic p{font-size:15px;line-height:1.75;margin:15px 0;max-width:none}
+#sources h3,#sources h4{font:600 18px/1.4 'DM Sans',sans-serif;color:#702819;margin:24px 0 10px}
+#sources .source-topic details{margin:18px 0 0;padding-left:18px}
+#sources table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:13px;margin:20px 0;line-height:1.5}
+#sources th,#sources td{text-align:left;padding:10px 12px;border-bottom:1px solid #dfd2bf;vertical-align:top}
+#sources th{font-weight:600;color:#702819}
+#sources a{overflow-wrap:anywhere}
+#sources .cook-visual{min-width:0;padding:0;background:none}
+#sources .cook-chart{min-width:0;overflow-x:auto}
+@media(max-width:600px){.closing-essay h2:not(:first-child){margin-top:56px}#sources.source-notes{margin-top:52px}.closing-essay p{line-height:1.75}}
