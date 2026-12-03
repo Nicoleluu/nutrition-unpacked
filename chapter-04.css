@@ -8,3 +8,66 @@
 @media(max-width:600px){.plate-chapter{padding-left:4%;padding-right:4%}#plate-tabs{gap:10px}#plate-tabs button{font-size:10px;flex:1}.plate-left h3{font-size:24px}#plate-description{font-size:11px}.meal-dish{width:82vw;height:24svh}#plate-ingredients{gap:0 9px}#plate-ingredients button{font-size:10px}.plate-chart-head h3{font-size:18px}.plate-chart-head strong{font-size:23px}#meal-chart{height:29svh;min-height:190px}.plate-key{font-size:9px}#plate-finding{font-size:12px}.plate-footnote,.plate-scroll-note{font-size:9px}}
 @media(max-height:740px){.plate-stage{padding:3px 0}.meal-dish{height:22svh;min-height:115px}.plate-image-note,.plate-scroll-note{display:none}#plate-description{margin:2px auto}.plate-left h3{font-size:23px}#meal-chart{height:29svh;min-height:165px}.plate-chart-head h3{font-size:19px}.plate-chart-head strong{font-size:23px}#plate-ingredients button{font-size:10px}.plate-footnote{margin:2px 0}}
 .plate-stage{position:sticky}
+
+/* Keep the meal beside its nutrient profile on wider screens. */
+@media(min-width:761px){
+ .plate-stage{max-width:1360px;padding:24px 0;gap:16px}
+ .plate-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(28px,4vw,64px);padding-top:18px}
+ .plate-left{min-width:0}
+ .plate-left h3{margin:0 0 20px}
+ .meal-dish{width:100%;height:auto;aspect-ratio:1.52;min-height:0;margin:0 auto 14px}
+ #plate-ingredients{max-width:440px;margin:10px auto;gap:4px 14px}
+ #plate-ingredients button{font-size:12px}
+ .plate-image-note{font-size:11px}
+ .plate-right{width:100%;margin:0;padding:0}
+ .plate-chart-head{display:block}
+ .plate-chart-head h3{font-size:clamp(22px,2.1vw,29px);margin-bottom:12px}
+ .plate-chart-head p{text-align:left;font-size:14px}
+ .plate-chart-head strong{font-size:34px}
+ .plate-chart-head span{font-size:11px}
+ .plate-key{font-size:12px;line-height:1.5;margin:14px 0 8px}
+ #meal-chart{height:clamp(260px,36svh,380px);min-height:0}
+ #your-plate #plate-finding{text-align:left;font-size:16px;margin:12px 0 8px}
+ .plate-footnote{text-align:left;font-size:11px;line-height:1.5}
+}
+@media(min-width:761px) and (max-height:760px){
+ .plate-stage{padding:10px 0;gap:8px}
+ .plate-layout{padding-top:6px}
+ .plate-left h3{margin-bottom:10px}
+ .plate-chart-head h3{font-size:22px;margin-bottom:6px}
+ .plate-chart-head strong{font-size:28px}
+ .plate-key{font-size:10px;margin:8px 0 4px}
+ #meal-chart{height:32svh;min-height:200px}
+ #your-plate #plate-finding{font-size:14px;margin:6px 0}
+}
+
+/* The last meal becomes a four-plate closing scene in the same sticky stage. */
+#your-plate .plate-layout{position:relative}
+#meal-dish{transform-origin:top left;will-change:transform}
+#your-plate .plate-stage #plate-tabs,#your-plate .plate-stage #plate-name,
+#your-plate .plate-stage .plate-image-note,#your-plate .plate-stage #plate-ingredients,
+#your-plate .plate-stage .plate-right{opacity:calc(var(--plate-arrive,1) * (1 - var(--plate-outro-exit,0)))!important}
+.plate-outro-gallery{position:absolute;inset:0;pointer-events:none}
+.plate-outro-dish{position:absolute;width:46%;aspect-ratio:1.52;background:url('assets/illustrations/sweet-serving-plate.svg') center/100% 100% no-repeat;opacity:0;will-change:transform,opacity}
+.plate-outro-dish[data-slot='1']{left:54%;top:40px}
+.plate-outro-dish[data-slot='2']{left:0;top:calc(40px + 30.263cqw + 24px)}
+.plate-outro-dish[data-slot='3']{left:54%;top:calc(40px + 30.263cqw + 24px)}
+.plate-left{container-type:inline-size}
+.plate-outro-dish img{position:absolute;object-fit:contain;transform:translate(-50%,-50%)}
+#your-plate .plate-outro-copy{position:absolute;left:calc((100% - clamp(28px,4vw,64px))/2.1 + clamp(28px,4vw,64px));right:0;top:50%;margin:0;font:400 clamp(18px,1.65vw,24px)/1.8 'DM Sans',sans-serif;color:#433b34;opacity:var(--plate-outro-arrive,0);transform:translateY(calc(-50% + (1 - var(--plate-outro-arrive,0))*80px));pointer-events:none}
+.plate-question-original{display:block;opacity:calc(1 - var(--plate-outro-exit,0))}
+.plate-question-final{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:var(--plate-outro-title,0);transform:translateY(calc((1 - var(--plate-outro-title,0))*20px))}
+@media(max-width:760px){
+ #your-plate .plate-outro-copy{left:3%;right:3%;top:auto;bottom:30px;font-size:clamp(15px,2.8vw,20px);line-height:1.7;transform:translateY(calc((1 - var(--plate-outro-arrive,0))*60px))}
+ .plate-outro-dish[data-slot='1']{top:40px}
+}
+@media(prefers-reduced-motion:reduce){#your-plate .plate-outro-copy,.plate-question-final{transform:none}.plate-outro-dish{will-change:auto}}
+#your-plate .plate-scroll{height:570svh}
+.plate-bridge-enabled #your-plate .plate-scroll{height:750svh}
+.plate-question-original{display:block;opacity:calc(1 - var(--plate-outro-exit,0))}
+.plate-question-final{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:var(--plate-outro-arrive,0);transform:translateY(calc((1 - var(--plate-outro-arrive,0))*24px))}
+
+@media(max-width:760px){#your-plate .plate-outro-copy{left:0;right:0}}
+
+/* Align the closing paragraph with the center of the two plate rows. */
+@media(min-width:761px){#your-plate .plate-outro-copy{top:var(--plate-outro-center,50%)}}

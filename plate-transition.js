@@ -16,8 +16,9 @@
  let titleOffset=0,titleScale=1;
  function local(node,parent){const r=node.getBoundingClientRect(),p=parent.getBoundingClientRect();return {x:r.left-p.left,y:r.top-p.top,w:r.width,h:r.height};}
  function fit(r,ratio){const w=Math.min(r.w,r.h*ratio),h=w/ratio;return {x:r.x+(r.w-w)/2,y:r.y+(r.h-h)/2,w,h};}
+ function layoutBox(node){let x=0,y=0,n=node;while(n&&n!==stage){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}return {x,y,w:node.offsetWidth,h:node.offsetHeight};}
  function measure(){
-  const a=local(out.querySelector('.broccoli-art'),out),f=local(out.querySelector('.broccoli-food'),out),b=local(dish,stage);
+  const a=local(out.querySelector('.broccoli-art'),out),f=local(out.querySelector('.broccoli-food'),out),b=layoutBox(dish);
   const ox=out.getBoundingClientRect().left-stage.getBoundingClientRect().left;
   // Measure the final layout box, independently of the animated transform.
   titleOffset=stage.offsetHeight*.46-(heading.offsetTop+heading.offsetHeight/2);

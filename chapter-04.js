@@ -35,8 +35,38 @@ fetch('data/chapter-04.json').then(r=>{if(!r.ok)throw Error('Meal data unavailab
   const findings=['A reference plate: 533.9 kcal, 44.6 g protein and 6.9 g fiber.','52% more energy, but only 9% more protein than the starting plate.','25% less energy, similar protein, and 73 g more food than the starting plate.','Similar energy, 3.7× the fiber — with 31% less protein than the starting plate.'];document.querySelector('#plate-finding').textContent=findings[index];
   svg.attr('aria-label',`${meal.title}: ${meal.totals.energy_kcal} kcal; ${meal.totals.protein_g.toFixed(1)} g protein; ${meal.totals.carbohydrate_g.toFixed(1)} g carbohydrate; ${meal.totals.fat_g.toFixed(1)} g fat; ${meal.totals.fiber_g.toFixed(1)} g fiber; ${meal.totals.food_weight_g} g food.`);
  }
- function geometry(){const intro=document.documentElement.classList.contains('plate-bridge-enabled')?stage.offsetHeight*1.8:0;return {top:scroll.getBoundingClientRect().top+scrollY+intro,range:Math.max(1,scroll.offsetHeight-stage.offsetHeight-intro)};}
- function update(){queued=false;const g=geometry(),p=Math.max(0,Math.min(1,(scrollY-g.top+12)/g.range));select(Math.min(3,Math.floor(p*4)));d3.select('.plate-progress span').style('width',p*100+'%');}
+ function geometry(){const intro=document.documentElement.classList.contains('plate-bridge-enabled')?stage.offsetHeight*1.8:0;return {top:scroll.getBoundingClientRect().top+scrollY+intro,range:Math.max(1,scroll.offsetHeight-stage.offsetHeight-intro-stage.offsetHeight*1.5)};}
+ const ending=document.createElement('div');ending.className='plate-outro-gallery';ending.setAttribute('aria-hidden','true');
+ const left=stage.querySelector('.plate-left'),dishNode=stage.querySelector('#meal-dish');left.append(ending);
+ meals.slice(0,3).forEach((meal,i)=>{
+  const plate=document.createElement('div');plate.className='plate-outro-dish';plate.dataset.slot=String(i+1);
+  meal.ingredients.forEach(ingredient=>{
+   const id=ingredient.ingredient_id,p=placement[id],size=p[2]*Math.sqrt(ingredient.served_weight_g/p[3]);
+   const img=document.createElement('img');img.src='assets/illustrations/'+assets[id];img.alt='';
+   Object.assign(img.style,{left:p[0]+'%',top:p[1]+'%',width:size+'%',height:size*1.5+'%'});plate.append(img);
+  });ending.append(plate);
+ });
+ const endingCopy=document.createElement('p');endingCopy.className='plate-outro-copy';
+ endingCopy.textContent='A balanced plate begins with proportions, but the details matter too. Comparing equal weights can tell a different story from comparing equal calories. Cooking can change what remains in a food and how the body responds to it. And changing the ingredients or portions can build a meal around different goals.';
+ stage.querySelector('.plate-layout').append(endingCopy);
+ const heading=stage.querySelector('.plate-bridge-question');
+ if(heading){const original=document.createElement('span');original.className='plate-question-original';original.textContent=heading.textContent;const final=document.createElement('span');final.className='plate-question-final';final.textContent='A closer look at your plate';heading.replaceChildren(original,final);}
+ const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v);};
+ let endGeometry=null;
+ function measureEnding(){const w=left.clientWidth,tile=w*.46;stage.style.setProperty('--plate-outro-center',(left.offsetTop+40+tile/1.52+12)+'px');endGeometry={x:-dishNode.offsetLeft,y:40-dishNode.offsetTop,scale:tile/dishNode.offsetWidth};}
+ function updateEnding(){
+  const g=geometry(),p=clamp((scrollY-g.top-g.range)/(stage.offsetHeight*1.15)),exit=ease(p/.32),move=ease((p-.12)/.62),arrive=ease((p-.42)/.5);
+  stage.style.setProperty('--plate-outro-exit',exit);stage.style.setProperty('--plate-outro-arrive',arrive);
+  stage.style.setProperty('--plate-outro-title',ease((p-.28)/.3));
+  if(!endGeometry)measureEnding();
+  dishNode.style.transform=`translate3d(${endGeometry.x*move}px,${endGeometry.y*move}px,0) scale(${1+(endGeometry.scale-1)*move})`;
+  ending.querySelectorAll('.plate-outro-dish').forEach((el,i)=>{const t=ease((p-.24-i*.09)/.48);el.style.opacity=t;el.style.transform=`translateY(${reduced?0:(1-t)*110}px)`;});
+  const hidden=p>.2;stage.querySelectorAll('#plate-tabs,#plate-ingredients,#meal-dish,.plate-right').forEach(el=>{if(p>0)el.inert=hidden;else if(!stage.classList.contains('plate-bridge-active'))el.inert=false;});
+  endingCopy.setAttribute('aria-hidden',String(arrive===0));
+  if(heading){heading.querySelector('.plate-question-original').setAttribute('aria-hidden',String(p>.3));heading.querySelector('.plate-question-final').setAttribute('aria-hidden',String(p<=.3));}
+ }
+ window.addEventListener('resize',()=>{endGeometry=null;schedule();});
+ function update(){queued=false;const g=geometry(),p=Math.max(0,Math.min(1,(scrollY-g.top+12)/g.range));select(Math.min(3,Math.floor(p*4)));d3.select('.plate-progress span').style('width',p*100+'%');updateEnding();}
  function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
  const host=d3.select('#plate-source-table');const t=host.append('table');t.append('thead').append('tr').selectAll('th').data(['Meal','kcal','Protein (g)','Carbs (g)','Fat (g)','Fiber (g)','Weight (g)']).join('th').attr('scope','col').text(d=>d);t.append('tbody').selectAll('tr').data(meals).join('tr').selectAll('td').data(m=>[m.title,...['energy_kcal','protein_g','carbohydrate_g','fat_g','fiber_g','food_weight_g'].map(k=>m.totals[k].toFixed(1))]).join('td').text(d=>d);
