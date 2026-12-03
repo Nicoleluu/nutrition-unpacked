@@ -11,7 +11,7 @@ function inspect(selection,content){selection.attr('tabindex',0).attr('aria-desc
 window.addEventListener('scroll',()=>tip.style('display','none'),{passive:true});
 fetch('data/chapter-03.json').then(r=>{if(!r.ok)throw Error('data');return r.json();}).then(data=>{
  document.querySelector('#cook-status').hidden=true;
- mass(data.chicken);sweet(data.sweet_potato_time);vitamin(data.vitamin_c);enzyme(data.broccoli_time);tables(data);
+ mass(data.chicken);sweet(data.gi);vitamin(data.vitamin_c);enzyme(data.broccoli_time);tables(data);
 }).catch(error=>{document.querySelector('#cook-status').textContent='The cooking studies could not load. Please reload this page.';console.error(error);});
 function mass(data){
  const section=document.querySelector('#chicken-study');
@@ -72,47 +72,99 @@ function mass(data){
  update();
 }
 function sweet(data){
- const rows=data.records,section=document.querySelector('#sweet-potato-study'),stage=section.querySelector('.sweet-stage');
- const s=d3.select('#sweet-stage-chart').append('svg').attr('role','img');s.append('title').text('Measured water percentage during roasting: raw 69.4%, 30 min 61.4%, 60 min 61.3%, 90 min 53.8%.');
- const y=d3.scaleLinear().domain([0,100]).range([242,32]),x=d3.scaleLinear().domain([0,90]);
- const composition=s.append('g');composition.append('rect').attr('x',8).attr('y',32).attr('width',40).attr('height',210).attr('fill','#e4bd65');
- const water=composition.append('rect').attr('x',8).attr('width',40).attr('fill',BLUE);
- text(composition,28,265,'100%','roast-small','middle');
- const axisY=s.append('g'),axisX=s.append('g');const title=text(s,110,16,'Water (%)','roast-small');
- const trajectory=s.append('path').attr('fill','none').attr('stroke',BLUE).attr('stroke-width',2).attr('stroke-dasharray','5 5');
- const cursor=s.append('line').attr('y1',32).attr('y2',242).attr('stroke',RED).attr('stroke-dasharray','2 5').attr('opacity',.5);
- const marks=s.selectAll('.roast-point').data(rows).join('g').attr('class','roast-point');marks.append('circle').attr('r',5);marks.append('text').attr('text-anchor','middle').attr('dy',-14).text(d=>d.value+'%');
- const axisTitle=text(s,0,302,'Roasting time (min)','roast-small','middle');
- let width=800,current=-1,frame=false;
- function render(index,animate=true){
-  current=index;const row=rows[index],duration=reduced||!animate?0:750;
-  x.range([110,width-25]);s.attr('viewBox',`0 0 ${width} 340`).attr('aria-label',`Measured at ${row.time_min} minutes: ${row.value}% water. Composition, not weight loss.`);
-  axisY.attr('transform','translate(82,0)').call(d3.axisLeft(y).tickValues([0,25,50,75,100]).tickSize(0)).call(g=>g.select('.domain').remove());
-  axisX.attr('transform','translate(0,242)').call(d3.axisBottom(x).tickValues([0,30,60,90]).tickFormat(d=>d===0?'Raw':d));axisTitle.attr('x',(110+width-25)/2);
-  const line=d3.line().x(d=>x(d.time_min)).y(d=>y(d.value));
-  // The composition column and trajectory share the same percentage scale.
-  const waterMotion=water.interrupt().transition().duration(duration).ease(d3.easeCubicInOut).attr('y',y(row.value)).attr('height',242-y(row.value));
-  trajectory.interrupt().attr('d',line(rows.slice(0,index+1))).attr('opacity',duration?0:1).transition().duration(duration).attr('opacity',1);
-  cursor.interrupt().transition().duration(duration).attr('x1',x(row.time_min)).attr('x2',x(row.time_min));
-  marks.interrupt().attr('transform',d=>`translate(${x(d.time_min)},${y(d.value)})`).attr('opacity',(d,i)=>i<=index?1:0);
-  marks.select('circle').attr('fill',(d,i)=>i===index?RED:BLUE).attr('r',(d,i)=>i===index?7:5);
-  marks.select('text').attr('fill',(d,i)=>i===index?RED:INK);
-  document.querySelector('#sweet-time').textContent=index===0?'Raw · before heating':`${row.time_min} min · measured sample`;
-  document.querySelector('#sweet-moisture').innerHTML=`${row.value.toFixed(1)}<span>% water</span>`;
-  const insights=['Water makes up 69.4% of the raw sample’s weight.','At 30 min, the measured water share is 8.0 percentage points below raw.','30 to 60 min: the reported water share changes by just 0.1 percentage point.','At 90 min, the water share is 15.6 percentage points below raw.'];
-  document.querySelector('#sweet-insight').textContent=insights[index];
-  document.querySelector('#sweet-motion-note').textContent=duration?'Moving to a measured snapshot. Animation frames are not measurements.':'Scroll to the next measured time. Dashed connections guide the eye; they are not continuous measurements.';
-  waterMotion.on('end',()=>{document.querySelector('#sweet-motion-note').textContent='Scroll to the next measured time. Dashed connections guide the eye; they are not continuous measurements.';});
-  d3.selectAll('[data-sweet-step]').attr('aria-pressed',function(){return String(+this.dataset.sweetStep===index);});
+ const section=document.querySelector('#sweet-potato-study'),stage=section.querySelector('.sweet-stage');
+ const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v);
+ // Figure 2 coordinates are approximate readings, not raw participant data.
+ const chart=d3.select('#heat-gi-chart').append('svg').attr('viewBox','0 0 800 250').attr('role','img');
+ chart.append('title').text('BB00105.10 · Astawan & Widowati (2011), Figure 2');
+ const x=d3.scaleLinear().domain([0,120]).range([65,680]),y=d3.scaleLinear().domain([0,70]).range([190,25]);
+ chart.append('g').attr('transform','translate(65,0)').call(d3.axisLeft(y).tickValues([0,20,40,60]).tickSize(-615)).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('.tick line').attr('stroke','#e5d8c3'));
+ chart.append('g').attr('transform','translate(0,190)').call(d3.axisBottom(x).tickValues([0,30,60,90,120]));
+ text(chart,65,14,'Blood glucose change · mg/dL','');
+ text(chart,372,230,'Minutes after eating','','middle');
+ const clip=chart.append('defs').append('clipPath').attr('id','meal-curve-clip').append('rect').attr('x',60).attr('y',20).attr('height',177);
+ const cursor=chart.append('line').attr('y1',25).attr('y2',190).attr('stroke','#a58b70').attr('stroke-dasharray','3 4');
+ const curves=data.records.map((d,i)=>{
+  const color=i?'#a74430':'#527152',g=chart.append('g').attr('clip-path','url(#meal-curve-clip)');
+  g.append('path').datum(d.curve).attr('d',d3.line().x(r=>x(r.minute)).y(r=>y(r.change_mg_dl))).attr('fill','none').attr('stroke',color).attr('stroke-width',3).attr('stroke-dasharray',i?'7 4':null);
+  g.selectAll('circle').data(d.curve).join('circle').attr('cx',r=>x(r.minute)).attr('cy',r=>y(r.change_mg_dl)).attr('r',4).attr('fill','#fff7e8').attr('stroke',color).attr('stroke-width',2);
+  const marker=chart.append('circle').attr('r',5).attr('fill',color);
+  const label=text(chart,698,60+i*28,d.method,'').attr('fill',color).attr('font-weight',700);
+  return {d,marker,label,color};
+ });
+ const result=section.querySelector('.meal-gi-result');
+ stage.append(result);
+ const scenes=section.querySelector('.heat-scenes'),clock=section.querySelector('.heat-clock-timeline');
+ // Precompute scalloped bite masks. Both foods stay anchored while bites disappear.
+ const biteMasks=Array.from({length:10},(_,i)=>{
+  if(!i)return 'none';
+  const edge=94-i*8;
+  const holes=Array.from({length:6},(_,j)=>`<circle cx="${edge+(j%2?2:0)}" cy="${j*20}" r="13" fill="black"/>`).join('');
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect width='100' height='100' fill='white'/><rect x='${edge}' width='100' height='100' fill='black'/>${holes}</svg>`)}")`;
+ });
+ let progress=0,frame=false,lastBite=-1,lastMeal=null;
+ const panels=[...section.querySelectorAll('.heat-panel')];
+ function render(p){
+  p=Math.round(clamp(p)*10000)/10000;progress=p;const cook=clamp(p/.25),transfer=ease(clamp((p-.25)/.15)),meal=clamp((p-.4)/.5),isMeal=p>=.4;
+  const cookMinutes=cook*30,minutes=isMeal?meal*120:cookMinutes;
+  section.dataset.phase=isMeal?'meal':p>=.25?'serving':'cooking';
+  section.dataset.minutes=minutes.toFixed(1);section.style.setProperty('--meal-transfer',transfer);
+  section.classList.toggle('is-heating',cook>0&&p<.25);
+  section.classList.toggle('boil-finished',cookMinutes>=30);
+  section.querySelector('.sweet-progress span').style.width=`${p*100}%`;
+  section.querySelector('.heat-gi').style.opacity=transfer;
+  section.querySelector('.heat-gi').setAttribute('aria-hidden',String(transfer<.95));
+  section.querySelector('.heat-scenes').style.transform=`translateY(${-transfer*9}svh)`;
+  panels.forEach(panel=>{
+   panel.querySelector('.heat-appliance').style.transform=`translateX(${-transfer*140}%)`;
+   panel.querySelector('.heat-appliance').style.opacity=1-transfer;
+   panel.querySelector('.heat-plate').style.transform=`translate(-50%,-50%) translateX(${(1-transfer)*150}%)`;
+   panel.querySelector('.heat-plate').style.opacity=transfer;
+   const fraction=(panel.classList.contains('heat-steam')?clamp(cookMinutes/30):cook)*3,low=Math.floor(fraction),high=Math.min(3,low+1),mix=fraction-low;
+   panel.querySelectorAll('.heat-frame').forEach(img=>{const f=+img.dataset.frame;img.style.opacity=f===low?1:f===high?mix:0;});
+  });
+  const bite=Math.min(9,Math.floor(meal*10));
+  if(bite!==lastBite){lastBite=bite;panels.forEach(panel=>{const food=panel.querySelector('.heat-potato');food.style.maskImage=biteMasks[bite];food.style.webkitMaskImage=biteMasks[bite];food.style.opacity=meal>=.98?0:1;food.setAttribute('aria-label',isMeal?`Illustrative eating sequence, ${bite} bites removed`:`Illustrated sweet potato after ${Math.round(cookMinutes)} minutes of heating`);});}
+  // Reset final disappearance when scrolling backwards within the last bite.
+  panels.forEach(panel=>panel.querySelector('.heat-potato').style.opacity=meal>=.98?0:1);
+  if(isMeal!==lastMeal){lastMeal=isMeal;
+   section.querySelector('.clock-label').textContent=isMeal?'TIME AFTER EATING':'COOKING TIME';
+   section.querySelector('#sweet-heat-title').textContent=isMeal?'What happens after the first bite?':'One sweet potato. Two transformations.';
+   section.querySelector('.heat-phase-toggle').textContent=isMeal?'Replay the cooking':'Skip to the meal';
+   section.querySelector('.heat-clock').setAttribute('aria-label',isMeal?'Time after the meal. Select a milestone.':'Cooking time. Select a milestone.');
+   section.querySelectorAll('[data-sweet-step]').forEach((b,i)=>{b.textContent=i===0?(isMeal?'0/120':'0'):String(i*(isMeal?30:10));b.setAttribute('aria-label',`${i*(isMeal?30:10)} minutes ${isMeal?'after the meal':'cooking'}`);});
+   section.querySelector('[data-sweet-step="0"]').setAttribute('aria-label',isMeal?'0 minutes after the meal':'Raw, 0 cooking minutes');
+  }
+  section.querySelector('#sweet-time').textContent=p>=.25&&!isMeal?'Time to eat':`${Math.round(minutes)} minutes`;
+  section.querySelector('.clock-hand').style.transform=`rotate(${minutes*(isMeal?3:9)}deg)`;
+  section.querySelector('.clock-elapsed').style.strokeDasharray=`${minutes*(isMeal?1:3)} 120`;
+  section.querySelectorAll('[data-sweet-step]').forEach(b=>{const target=+b.dataset.sweetStep*(isMeal?30:10),active=Math.abs(target-minutes)<2.5||(isMeal&&target===0&&minutes>=119.5);b.setAttribute('aria-pressed',String(active));b.classList.toggle('is-milestone',target>0&&active);});
+  const t=meal*120;
+  clip.attr('width',Math.max(0,x(t)-60+5));cursor.attr('x1',x(t)).attr('x2',x(t));
+  curves.forEach(({d,marker})=>{
+   const idx=Math.min(3,Math.floor(t/30)),a=d.curve[idx],b=d.curve[idx+1],v=a.change_mg_dl+(b.change_mg_dl-a.change_mg_dl)*(t-a.minute)/30;
+   marker.attr('cx',x(t)).attr('cy',y(v));
+  });
+  const reveal=ease(clamp((p-.9)/.08));
+  result.style.opacity=clamp(reveal*3);result.style.transform=`translateX(-50%) translateY(${(1-reveal)*48}svh) scale(${.32+.68*reveal})`;
+  result.setAttribute('aria-hidden',String(reveal<.95));
+  scenes.style.opacity=1-reveal;scenes.style.transform=`translateY(${-transfer*9-reveal*7}svh)`;
+  scenes.setAttribute('aria-hidden',String(reveal>.95));
+  clock.style.opacity=1-reveal;clock.style.transform=`translateX(-50%) translateY(${-reveal*8}svh)`;
+  clock.inert=reveal>.95;clock.setAttribute('aria-hidden',String(reveal>.95));
+  chart.attr('aria-label',`Blood glucose change through ${Math.round(t)} minutes after eating. Boiled and baked BB00105.10 sweet potato. Approximate Figure 2 readings; lines interpolate between 30-minute measurements.`);
+
  }
- // Explicit legend for the complementary composition areas.
- const legend=s.append('g').attr('transform','translate(8,326)');legend.append('rect').attr('width',10).attr('height',10).attr('y',-9).attr('fill',BLUE);text(legend,16,0,'Water','roast-small');legend.append('rect').attr('x',84).attr('width',10).attr('height',10).attr('y',-9).attr('fill','#e4bd65');text(legend,100,0,'Non-water portion','roast-small');
  function geometry(){return {top:section.getBoundingClientRect().top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
- function update(){frame=false;const g=geometry(),p=Math.max(0,Math.min(1,(scrollY-g.top+20)/g.range));const index=Math.min(3,Math.floor(p*4));d3.select('.sweet-progress span').style('width',`${p*100}%`);if(index!==current)render(index);}
+ function go(p){if(reduced){render(p);return;}const g=geometry();window.scrollTo({top:g.top+g.range*p,behavior:'instant'});render(p);}
+ function update(){frame=false;if(reduced)return;const g=geometry();render(clamp((scrollY-g.top)/g.range));}
  function schedule(){if(!frame){frame=true;requestAnimationFrame(update);}}
- d3.selectAll('[data-sweet-step]').on('click',function(){const g=geometry();window.scrollTo({top:g.top-20+g.range*[0,.375,.625,.9][+this.dataset.sweetStep],behavior:reduced?'instant':'smooth'});});
- new ResizeObserver(entries=>{const w=Math.round(entries[0].contentRect.width);if(w&&w!==width){width=w;render(current<0?0:current,false);}schedule();}).observe(document.querySelector('#sweet-stage-chart'));
- window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);render(0,false);update();
+ section.querySelectorAll('[data-sweet-step]').forEach(button=>button.addEventListener('click',()=>{const minute=+button.dataset.sweetStep*(progress>=.4?30:10);go(progress>=.4?.4+(minute/120)*.5:(minute/30)*.25);}));
+ section.querySelector('.heat-phase-toggle').addEventListener('click',()=>go(progress>=.4?0:.4));
+ // Explicit final milestone also supports keyboard and reduced-motion readers.
+ const end=document.createElement('button');end.type='button';end.className='meal-end-button';end.textContent='See the full response';end.addEventListener('click',()=>go(.98));section.querySelector('.clock-readout').append(end);
+ new IntersectionObserver(entries=>section.classList.toggle('heat-in-view',entries.some(e=>e.isIntersecting)),{threshold:0}).observe(stage);
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);render(0);update();
 }
 function vitamin(data){
  const s=svg('#vitamin-chart',285,'Vitamin C true retention relative to raw broccoli: blanched 88.86 percent, boiled 52.85 percent, steamed 111.21 percent.');

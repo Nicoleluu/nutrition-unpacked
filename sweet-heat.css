@@ -1,0 +1,105 @@
+/* Independent art layers: tune appliance and potato position per method here. */
+#sweet-potato-study.sweet-heat{height:440svh;min-height:0;width:calc(100vw - 32px);margin-left:calc((100% - 100vw + 32px)/2);margin-bottom:0;scroll-margin-top:0;border-top:1px solid #d7bc95}
+.sweet-heat .sweet-stage{position:sticky;top:0;height:100svh;max-width:1600px;padding:24px clamp(18px,4vw,64px) 16px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#fff7e8;box-sizing:border-box}
+.heat-heading{text-align:center}.heat-heading .cook-kicker{margin:0 0 8px;font-size:13px;color:#91684d}.heat-heading h3{font:600 clamp(28px,3.4vw,49px)/1.08 'Fraunces',serif;letter-spacing:-.035em;margin:0;color:#702819}
+.heat-timeline{display:flex;align-items:center;justify-content:center;gap:26px;margin:8px 0}.sweet-heat .sweet-steps{margin:0}.sweet-heat .sweet-steps button{color:#702819;cursor:pointer}.sweet-heat .sweet-steps button[aria-pressed=true]{color:#fff7e8}.sweet-heat .sweet-steps button:focus-visible{outline:3px solid #658998;outline-offset:3px}.sweet-heat #sweet-time{font:600 16px 'DM Sans',sans-serif;min-width:130px;color:#702819;margin:0}
+.heat-scenes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,50px);width:100%;max-width:1400px;margin:0 auto;min-height:0;align-items:center}
+.heat-panel{min-width:0;text-align:center}.heat-panel h4{font:600 clamp(24px,2.5vw,36px) 'Fraunces',serif;margin:0 0 4px;color:#702819}.heat-steam h4{color:#527152}.heat-roast h4{color:#a74430}
+.heat-art{position:relative;width:100%;aspect-ratio:3/2;isolation:isolate}.heat-appliance{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0;pointer-events:none}
+.heat-steam{--food-x:50%;--food-y:49%;--food-width:53%;--food-angle:-22deg;--food-squash:1}
+.heat-roast{--food-x:44%;--food-y:52%;--food-width:48%;--food-angle:0deg;--food-squash:.66}
+.heat-potato{position:absolute;left:var(--food-x);top:var(--food-y);width:var(--food-width);aspect-ratio:3/2;transform:translate(-50%,-50%) rotate(var(--food-angle)) scaleY(var(--food-squash));z-index:2;pointer-events:none;filter:drop-shadow(0 5px 3px #462b3826)}
+.heat-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s ease;pointer-events:none}.heat-frame.is-active{opacity:1}
+.heat-vapor{position:absolute;z-index:3;left:28%;top:6%;width:42%;height:64%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .7s}.heat-vapor path{fill:none;stroke:#fff9e8;stroke-width:8;stroke-linecap:round;opacity:0;filter:blur(2px);animation:heat-rise 3.4s ease-in-out infinite;animation-play-state:paused}.heat-vapor path:nth-child(2){animation-delay:-1.1s}.heat-vapor path:nth-child(3){animation-delay:-2.2s}.heat-roast .heat-vapor{left:25%;top:19%;height:44%;width:35%}.heat-roast .heat-vapor path{stroke:#efb975;stroke-width:4;filter:blur(1px);animation-duration:2.8s}
+.heat-glow{position:absolute;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s}.heat-roast .heat-glow{left:15%;top:20%;width:58%;height:48%;border-radius:12%;background:radial-gradient(ellipse at 50% 90%,#ef8f365e,transparent 75%);animation:oven-warmth 2.6s ease-in-out infinite alternate;animation-play-state:paused}
+.sweet-heat.is-heating .heat-vapor{opacity:.75}.sweet-heat.is-heating .heat-glow{opacity:1}.sweet-heat.is-heating.heat-in-view .heat-vapor path,.sweet-heat.is-heating.heat-in-view .heat-glow{animation-play-state:running}
+.heat-caption{font:400 clamp(14px,1.4vw,18px)/1.5 'DM Sans',sans-serif;color:#79533c;max-width:430px;min-height:3em;margin:6px auto 0;padding:0 8px}
+.sweet-heat .sweet-progress{width:100%;height:2px;margin:8px 0 0;flex-shrink:0}.heat-reading-note,.heat-scroll-hint{text-align:center;font:12px/1.4 'DM Sans',sans-serif;color:#8b7867;margin:0}.heat-scroll-hint{color:#702819}
+.heat-evidence{max-width:1100px;margin:24px auto 80px;font:14px/1.6 'DM Sans',sans-serif;color:#79533c}.heat-evidence summary{cursor:pointer;padding:12px 0;border-bottom:1px solid #d7bc95}.heat-evidence details details{margin-top:12px}
+@keyframes heat-rise{0%{transform:translateY(15px) scaleX(.85);opacity:0}35%{opacity:.5}100%{transform:translateY(-28px) scaleX(1.08);opacity:0}}
+@keyframes oven-warmth{from{filter:brightness(.9)}to{filter:brightness(1.18)}}
+@media(max-height:760px) and (min-width:701px){.sweet-heat .sweet-stage{padding-top:12px;padding-bottom:10px;gap:4px}.heat-heading h3{font-size:32px}.heat-scenes{max-width:min(1280px,160vh)}.heat-panel h4{font-size:26px}.heat-caption{font-size:14px}.heat-timeline{margin:4px 0}.heat-reading-note,.heat-scroll-hint{font-size:11px}}
+@media(max-width:700px){.sweet-heat .sweet-stage{padding:18px 8px;gap:12px}.heat-heading h3{font-size:29px}.heat-timeline{flex-direction:column;gap:10px}.sweet-heat #sweet-time{min-width:0}.heat-scenes{gap:4px}.heat-panel h4{font-size:26px}.heat-caption{font-size:13px;min-height:6em;padding:0 5px}.heat-reading-note{font-size:11px}.heat-art{margin:10px 0}.heat-vapor path{stroke-width:6}}
+@media(prefers-reduced-motion:reduce){#sweet-potato-study.sweet-heat{height:auto}.sweet-heat .sweet-stage{position:relative;height:auto;min-height:80svh}.heat-frame{transition:none}.heat-vapor path,.heat-glow{animation:none!important}.sweet-heat.is-heating .heat-vapor path{opacity:.3}.heat-scroll-hint{display:none}}
+/* Keep the cooking scene and its evidence visible together. */
+.sweet-heat .sweet-stage{gap:5px;padding-top:14px;padding-bottom:12px}
+.sweet-heat .heat-heading h3{font-size:clamp(26px,3vw,40px)}
+.sweet-heat .heat-scenes{max-width:min(1150px,115vh)}
+.sweet-heat .heat-frame{transition:none}
+.heat-gi{width:100%;max-width:850px;margin:5px auto 0;flex-shrink:0;color:#79533c}
+.heat-gi h4{font:600 22px 'Fraunces',serif;text-align:center;margin:0 0 2px}
+#heat-gi-chart svg{width:100%;height:clamp(145px,23vh,220px);display:block;overflow:visible;font:13px 'DM Sans',sans-serif}
+#heat-gi-chart .domain,#heat-gi-chart .tick line{stroke:#b69d80}
+#heat-gi-chart .gi-value{font-weight:700;font-size:17px}
+#heat-gi-chart .gi-protocol{font-size:12px}
+#heat-gi-status{font:14px/1.4 'DM Sans',sans-serif;text-align:center;margin:0;min-height:20px}
+.heat-gi-source{font:11px/1.4 'DM Sans',sans-serif;text-align:center;margin:4px 0 0;color:#8b7867}
+.heat-gi-source a{color:inherit}
+@media(max-width:700px){.sweet-heat .sweet-stage{gap:5px;padding:12px 6px}.sweet-heat .heat-heading h3{font-size:25px}.heat-heading .cook-kicker{font-size:11px;margin-bottom:4px}.heat-timeline{gap:5px;margin:3px 0}.heat-panel h4{font-size:23px}.heat-art{margin:2px 0}.heat-caption{min-height:3em;font-size:12px;margin:3px auto 0}.heat-gi h4{font-size:20px}#heat-gi-chart svg{height:auto;min-height:135px}#heat-gi-status{font-size:12px;min-height:34px}.heat-gi-source{font-size:10px}.heat-reading-note,.heat-scroll-hint{font-size:10px}}
+@media(max-height:760px) and (min-width:701px){.sweet-heat .heat-scenes{max-width:80vh}.heat-caption{font-size:12px;min-height:3em}.heat-heading .cook-kicker{margin:0}.sweet-heat .heat-heading h3{font-size:28px}.heat-panel h4{font-size:23px}.heat-gi h4{font-size:20px}#heat-gi-chart svg{height:155px}.heat-gi-source{font-size:10px}}
+/* Cooking timer: one revolution represents 120 elapsed minutes. */
+.heat-clock-timeline{flex-direction:row;gap:18px;margin:0;flex-shrink:0}
+.heat-clock{position:relative;width:116px;height:116px;flex:0 0 116px}
+.heat-clock svg{display:block;width:100%;height:100%;overflow:visible}
+.clock-face{fill:#f7ecd6;stroke:#b69d80;stroke-width:1.5}
+.clock-track{fill:none;stroke:#e1cfb0;stroke-width:2;stroke-dasharray:1 9.21}
+.clock-elapsed{fill:none;stroke:#b73524;stroke-width:3;stroke-dasharray:0 120;transform:rotate(-90deg);transform-origin:60px 60px;opacity:.65}
+.clock-hand{transform-origin:60px 60px}.clock-hand path{fill:none;stroke:#702819;stroke-width:3;stroke-linecap:round}.clock-pin{fill:#702819}
+.heat-clock .clock-mark{position:absolute;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#fff7e8;color:#79533c;font:600 14px 'DM Sans',sans-serif;cursor:pointer;transform:translate(-50%,-50%);transition:background .2s,color .2s;}
+.clock-mark[data-sweet-step="0"]{left:50%;top:8%}.clock-mark[data-sweet-step="1"]{left:92%;top:50%}.clock-mark[data-sweet-step="2"]{left:50%;top:92%}.clock-mark[data-sweet-step="3"]{left:8%;top:50%}
+.heat-clock .clock-mark[aria-pressed=true]{background:#b73524;color:#fff7e8}
+.clock-mark:focus-visible{outline:3px solid #658998;outline-offset:3px}
+.clock-mark.is-milestone{animation:clock-milestone .8s ease-out 1}
+.clock-label{display:block;font:600 10px 'DM Sans',sans-serif;letter-spacing:.12em;color:#91684d;margin-bottom:5px}
+.clock-hint{display:block;font:11px 'DM Sans',sans-serif;color:#91684d;margin-top:5px}
+.sweet-heat .heat-scenes{max-width:min(1150px,96vh)}
+@keyframes clock-milestone{0%,100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 0 0 0 #b7352400}40%{transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 0 8px #b735241c}}
+@media(max-width:700px){.heat-clock-timeline{gap:14px}.heat-clock{width:96px;height:96px;flex-basis:96px}.heat-clock .clock-mark{width:26px;height:26px;font-size:12px}.clock-hint{font-size:10px}.sweet-heat .heat-scenes{max-width:100%}}
+@media(max-height:760px) and (min-width:701px){.heat-clock{width:90px;height:90px;flex-basis:90px}.heat-clock .clock-mark{width:25px;height:25px;font-size:12px}.sweet-heat .heat-scenes{max-width:65vh}}
+@media(prefers-reduced-motion:reduce){.clock-mark.is-milestone{animation:none}.heat-clock .clock-mark{transition:none}}
+/* Heating → serving → post-meal response: one continuous scene. */
+#sweet-potato-study.sweet-heat{height:320svh;overflow:clip;overflow-clip-margin:0}
+.sweet-heat .sweet-stage{display:block;max-width:none;overflow:hidden}
+.sweet-heat .heat-heading{position:absolute;top:3svh;left:0;right:0}
+.sweet-heat .heat-clock-timeline{position:absolute;top:14svh;left:50%;transform:translateX(-50%);width:max-content}
+.sweet-heat .heat-scenes{position:absolute;top:34svh;left:0;right:0;width:96%;max-width:min(1150px,115svh);will-change:transform}
+.sweet-heat .heat-art{overflow:visible}
+.heat-plate{position:absolute;left:var(--food-x);top:var(--food-y);width:90%;height:auto;z-index:0;opacity:0;transform:translate(-50%,-50%) translateX(150%);pointer-events:none}
+.heat-potato{mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}
+.sweet-heat .heat-gi{position:absolute;bottom:5svh;left:50%;transform:translateX(-50%);width:min(92%,950px);opacity:0;margin:0}
+#heat-gi-chart svg{height:clamp(170px,27svh,280px);font-size:13px}
+.sweet-heat .sweet-progress{position:absolute;bottom:1svh;left:5%;width:90%}
+.meal-legend{display:flex;gap:30px;justify-content:center;font:600 15px 'DM Sans',sans-serif;margin:6px 0}
+.steam-key{color:#527152}.bake-key{color:#a74430}.steam-key:before,.bake-key:before{content:'';display:inline-block;vertical-align:middle;width:26px;border-top:3px solid;margin-right:8px}.bake-key:before{border-top-style:dashed}
+.heat-phase-toggle,.meal-end-button{display:block;background:none;border:0;border-bottom:1px solid #ccb496;padding:3px 0;margin:0 0 9px;color:#79533c;font:12px 'DM Sans',sans-serif;cursor:pointer}
+.meal-end-button{display:none;margin:7px 0 0} [data-phase=meal] .meal-end-button{display:block}
+.heat-phase-toggle:focus-visible,.meal-end-button:focus-visible{outline:2px solid #658998;outline-offset:4px}
+.heat-clock .clock-mark[data-sweet-step="0"]{font-size:11px;width:38px}
+.sweet-heat .heat-vapor{transition:none}
+@media(max-width:700px){.sweet-heat .heat-heading{top:4svh;padding:0 12px}.sweet-heat .heat-clock-timeline{top:17svh}.sweet-heat .heat-scenes{top:39svh;width:100%;gap:0}.sweet-heat .heat-panel h4{font-size:22px}.sweet-heat .heat-gi{bottom:8svh;width:96%}#heat-gi-chart svg{height:auto;min-height:0}.meal-legend{font-size:12px;gap:16px}.sweet-heat .heat-gi h4{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#sweet-potato-study.sweet-heat{height:auto}.sweet-heat .sweet-stage{height:100svh;min-height:720px}.heat-appliance,.heat-plate,.heat-scenes{will-change:auto}}
+
+.heat-potato{mask-mode:luminance}
+/* Water remains a separate animated layer behind the serving transition. */
+.boil-bubbles{position:absolute;inset:15% 24%;z-index:3;pointer-events:none;opacity:0}
+.is-heating .boil-bubbles{opacity:.8}
+.boil-bubbles i{position:absolute;width:15px;height:15px;border:2px solid #e9f1d9;border-radius:50%;box-shadow:inset 1px 1px 2px #86aba5;animation:boil-pop 1.6s infinite ease-out;animation-play-state:paused}
+.heat-in-view.is-heating .boil-bubbles i{animation-play-state:running}
+.boil-bubbles i:nth-child(1){left:10%;top:25%}.boil-bubbles i:nth-child(2){left:75%;top:65%;animation-delay:-.3s}.boil-bubbles i:nth-child(3){left:60%;top:10%;animation-delay:-.8s}.boil-bubbles i:nth-child(4){left:15%;top:75%;animation-delay:-1.1s}.boil-bubbles i:nth-child(5){left:85%;top:30%;animation-delay:-.5s}
+@keyframes boil-pop{0%{transform:scale(.2);opacity:0}35%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.boil-bubbles i{animation:none}}
+.sweet-heat.boil-finished .heat-steam .heat-vapor,.sweet-heat.boil-finished .boil-bubbles{opacity:0}
+/* Restore the post-meal clock and reveal published GI only at the end. */
+.meal-gi-result{display:flex;justify-content:center;gap:42px;opacity:0;font:15px 'DM Sans',sans-serif;min-height:30px}
+.meal-gi-result strong{font-size:24px;margin-left:8px}
+.meal-gi-result .steam-key:before,.meal-gi-result .bake-key:before{display:none}
+.sweet-heat .meal-legend{display:none}
+#heat-gi-chart svg{height:clamp(160px,25svh,260px)}
+.sweet-heat .heat-gi{bottom:4svh}
+@media(max-width:700px){.meal-gi-result{gap:24px;font-size:13px}.meal-gi-result strong{font-size:20px}#heat-gi-chart svg{height:auto}.sweet-heat .heat-gi h4{font-size:19px}.sweet-heat .heat-gi-source{font-size:9px;padding:0 16px}}
+
+/* Final GI values take the places of the two plates. */
+.sweet-stage > .meal-gi-result{position:absolute;top:34svh;left:50%;width:96%;max-width:min(1150px,115svh);display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,50px);text-align:center;transform-origin:50% 50%;pointer-events:none;z-index:4}
+.sweet-stage > .meal-gi-result > span{display:flex;flex-direction:column;gap:12px;font:600 clamp(22px,3vw,36px)/1.1 'Fraunces',serif}
+.sweet-stage > .meal-gi-result strong{display:block;margin:0;font:600 clamp(48px,7vw,96px)/1 'DM Sans',sans-serif;letter-spacing:-.05em}
+@media(max-width:700px){.sweet-stage > .meal-gi-result{top:36svh;width:100%;gap:0}.sweet-stage > .meal-gi-result > span{font-size:24px}.sweet-stage > .meal-gi-result strong{font-size:clamp(42px,10vw,68px)}}

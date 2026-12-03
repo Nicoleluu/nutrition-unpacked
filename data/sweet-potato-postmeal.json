@@ -1,0 +1,64 @@
+{
+  "source_url": "https://doi.org/10.21082/ijas.v12n1.2011.p40-46",
+  "source": "Astawan & Widowati (2011), Figure 2 and text",
+  "cultivar": "BB00105.10",
+  "sample_size": 10,
+  "available_carbohydrate_g": 50,
+  "curve_note": "Approximate readings from Figure 2, rounded to whole mg/dL; not raw data. Linear interpolation is visual only.",
+  "records": [
+    {
+      "method": "Boiled",
+      "value": 62,
+      "cooking_minutes": 30,
+      "curve": [
+        {
+          "minute": 0,
+          "change_mg_dl": 0
+        },
+        {
+          "minute": 30,
+          "change_mg_dl": 50
+        },
+        {
+          "minute": 60,
+          "change_mg_dl": 30
+        },
+        {
+          "minute": 90,
+          "change_mg_dl": 9
+        },
+        {
+          "minute": 120,
+          "change_mg_dl": 1
+        }
+      ]
+    },
+    {
+      "method": "Baked",
+      "value": 80,
+      "cooking_minutes": 30,
+      "curve": [
+        {
+          "minute": 0,
+          "change_mg_dl": 0
+        },
+        {
+          "minute": 30,
+          "change_mg_dl": 62
+        },
+        {
+          "minute": 60,
+          "change_mg_dl": 33
+        },
+        {
+          "minute": 90,
+          "change_mg_dl": 17
+        },
+        {
+          "minute": 120,
+          "change_mg_dl": 7
+        }
+      ]
+    }
+  ]
+}

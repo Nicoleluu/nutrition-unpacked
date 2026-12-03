@@ -6,12 +6,12 @@
       {
         "method": "Sous vide",
         "loss": 11.7,
-        "protocol": "60°C water bath · 120 min"
+        "protocol": "60\u00b0C water bath \u00b7 120 min"
       },
       {
         "method": "Roasted",
         "loss": 26.5,
-        "protocol": "180°C oven · to 71°C core"
+        "protocol": "180\u00b0C oven \u00b7 to 71\u00b0C core"
       }
     ]
   },
@@ -42,25 +42,71 @@
     ]
   },
   "gi": {
-    "source_url": "https://www.ars.usda.gov/ARSUserFiles/60701000/Sweetpotato%20Publications/s141.pdf",
-    "source": "Allen et al. (2012), Table 1",
+    "source_url": "https://doi.org/10.21082/ijas.v12n1.2011.p40-46",
+    "source": "Astawan & Widowati (2011), Figure 2 and text",
+    "cultivar": "BB00105.10",
+    "sample_size": 10,
+    "available_carbohydrate_g": 50,
+    "curve_note": "Approximate readings from Figure 2, rounded to whole mg/dL; not raw data. Linear interpolation is visual only.",
     "records": [
       {
-        "method": "Steamed",
-        "value": 63,
-        "sem": 3.6,
-        "protocol": "100°C · 45 min"
+        "method": "Boiled",
+        "value": 62,
+        "cooking_minutes": 30,
+        "curve": [
+          {
+            "minute": 0,
+            "change_mg_dl": 0
+          },
+          {
+            "minute": 30,
+            "change_mg_dl": 50
+          },
+          {
+            "minute": 60,
+            "change_mg_dl": 30
+          },
+          {
+            "minute": 90,
+            "change_mg_dl": 9
+          },
+          {
+            "minute": 120,
+            "change_mg_dl": 1
+          }
+        ]
       },
       {
         "method": "Baked",
-        "value": 64,
-        "sem": 4.3,
-        "protocol": "163°C · 60 min"
+        "value": 80,
+        "cooking_minutes": 30,
+        "curve": [
+          {
+            "minute": 0,
+            "change_mg_dl": 0
+          },
+          {
+            "minute": 30,
+            "change_mg_dl": 62
+          },
+          {
+            "minute": 60,
+            "change_mg_dl": 33
+          },
+          {
+            "minute": 90,
+            "change_mg_dl": 17
+          },
+          {
+            "minute": 120,
+            "change_mg_dl": 7
+          }
+        ]
       }
     ]
   },
   "vitamin_c": {
-    "source": "Lee et al., Food Science and Biotechnology 27, 333–342 (2018), Tables 1 and 2",
+    "source": "Lee et al., Food Science and Biotechnology 27, 333\u2013342 (2018), Tables 1 and 2",
     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6049644/",
     "doi": "10.1007/s10068-017-0281-1",
     "analyte": "Vitamin C (ascorbic acid)",
@@ -105,7 +151,7 @@
   },
   "broccoli_time": {
     "source_url": "https://edepot.wur.nl/341572",
-    "source": "Sarvan (2015), chapter 5, Table 5.1 and pp. 85–86",
+    "source": "Sarvan (2015), chapter 5, Table 5.1 and pp. 85\u201386",
     "records": [
       {
         "food": "Broccoli",
@@ -346,7 +392,7 @@
     "title": "Studies on Cooking of Sweet Potato (Part 1)",
     "location": "Table 2, printed p.420; methods p.418",
     "extraction": "Manually verified from rendered original PDF table",
-    "protocol": "Kokei No.14; 300–400 g roots divided into six portions, ends removed; central pieces about 60 g. Roasted in a constant-temperature dryer set to 140 ± 5 C. Samples taken at 0, 30, 60, 90 min. Chamber temperature fell after loading and recovered; setpoint is not core temperature.",
+    "protocol": "Kokei No.14; 300\u2013400 g roots divided into six portions, ends removed; central pieces about 60 g. Roasted in a constant-temperature dryer set to 140 \u00b1 5 C. Samples taken at 0, 30, 60, 90 min. Chamber temperature fell after loading and recovered; setpoint is not core temperature.",
     "metric": "Moisture content",
     "unit": "g water per 100 g sample (reported moisture %)",
     "records": [

@@ -1,0 +1,68 @@
+{
+  "note": "Stylized illustrative stages, not measured appearances at exact times.",
+  "assets": [
+    {
+      "asset": "sweet-steamer-v1.png",
+      "prompt": "Asset for a layered educational cooking website. Match reference hand-painted gouache/pastel illustration: soft paper grain, irregular painted edges, muted warm colors and lavender shadows. Not photorealistic, not vector. Centered isolated object fills 90% canvas, transparent background, no text or labels, no steam, no food unless specified. ONE sage-green enamel steamer pot in STRICT TOP DOWN VIEW, circular opening seen as circle, symmetrical short handles at left/right, no lid. Empty perforated metal steaming basket plainly visible across interior. No side perspective, no burner, no extra objects. Keep interior fully visible, large empty center for a separate food layer.",
+      "reference": "tabletop-v2.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    },
+    {
+      "asset": "sweet-oven-v1.png",
+      "prompt": "Asset for a layered educational cooking website. Match reference hand-painted gouache/pastel illustration: soft paper grain, irregular painted edges, muted warm colors and lavender shadows. Not photorealistic, not vector. Centered isolated object fills 90% canvas, transparent background, no text or labels, no steam, no food unless specified. ONE vintage terracotta RED countertop oven in STRICT STRAIGHT FRONT VIEW. Symmetric rectangular frontal face, two cream control knobs on right, no visible side wall or top plane. Large OPEN front cavity with dark mauve interior and an empty baking rack/tray near bottom at 67% height. Door open downward and low, no glass obstructing view. Empty center will receive a separate food layer. No glow yet.",
+      "reference": "tabletop-v2.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    },
+    {
+      "asset": "sweet-raw-v1.png",
+      "prompt": "Asset for a layered educational cooking website. Match reference hand-painted gouache/pastel illustration: soft paper grain, irregular painted edges, muted warm colors and lavender shadows. Not photorealistic, not vector. Centered isolated object fills 90% canvas, transparent background, no text or labels, no steam, no food unless specified. ONE lengthwise HALF of a raw sweet potato, cut surface facing upward clearly visible, almost top-down with a little side skin visible. Long oval tapered at both ends, horizontal orientation. Red-purple thin skin around perimeter, smooth matte pale golden yellow-orange flesh, firm and plump, no browning or wrinkles. Single half only, no other half. No dish, packaging, background or cast shadow. This exact silhouette will anchor subsequent cooking-state variants.",
+      "reference": "tabletop-v2.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    },
+    {
+      "asset": "sweet-steam-30-v1.png",
+      "prompt": "Edit this exact sweet potato half into its cooked variant. Steamed for 30 minutes: slightly fuller shape, bright even yellow-orange flesh, moist but matte and no browning; red-purple skin unchanged. Preserve the original hand-painted gouache illustration style, paper grain, horizontal orientation, exposed lengthwise cut face, exact framing and scale. One single half only. No appliances, packaging, plate, text, steam, background or cast shadow. Transparent background. Keep original wide canvas and object centered so it aligns as an animation sprite.",
+      "reference": "sweet-raw-v1.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    },
+    {
+      "asset": "sweet-steam-60-v1.png",
+      "prompt": "Edit this exact sweet potato half into its cooked variant. Steamed for 60 minutes: noticeably plump softened flesh, luminous uniform golden-orange flesh, gently moist, no toasted edges, no brown spots; red-purple skin retained. Preserve the original hand-painted gouache illustration style, paper grain, horizontal orientation, exposed lengthwise cut face, exact framing and scale. One single half only. No appliances, packaging, plate, text, steam, background or cast shadow. Transparent background. Keep original wide canvas and object centered so it aligns as an animation sprite.",
+      "reference": "sweet-raw-v1.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    },
+    {
+      "asset": "sweet-steam-90-v1.png",
+      "prompt": "Edit this exact sweet potato half into its cooked variant. Steamed for 90 minutes: very soft and plump with subtle soft folds in uniformly bright orange-gold flesh, moist luminous surface, absolutely no browning; red-purple skin retains its color. Preserve the original hand-painted gouache illustration style, paper grain, horizontal orientation, exposed lengthwise cut face, exact framing and scale. One single half only. No appliances, packaging, plate, text, steam, background or cast shadow. Transparent background. Keep original wide canvas and object centered so it aligns as an animation sprite.",
+      "reference": "sweet-raw-v1.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    },
+    {
+      "asset": "sweet-roast-30-v1.png",
+      "prompt": "Edit this exact sweet potato half into its cooked variant. Roasted for 30 minutes: flesh turns richer golden orange, skin slightly darker purple with first subtle toasted brown edges, a little moisture loss. Preserve the original hand-painted gouache illustration style, paper grain, horizontal orientation, exposed lengthwise cut face, exact framing and scale. One single half only. No appliances, packaging, plate, text, steam, background or cast shadow. Transparent background. Keep original wide canvas and object centered so it aligns as an animation sprite.",
+      "reference": "sweet-raw-v1.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    },
+    {
+      "asset": "sweet-roast-60-v1.png",
+      "prompt": "Edit this exact sweet potato half into its cooked variant. Roasted for 60 minutes: deeper amber-orange slightly translucent glossy flesh, darker wrinkled purple-brown skin and visibly toasted edges. Gentle shrinkage. Preserve the original hand-painted gouache illustration style, paper grain, horizontal orientation, exposed lengthwise cut face, exact framing and scale. One single half only. No appliances, packaging, plate, text, steam, background or cast shadow. Transparent background. Keep original wide canvas and object centered so it aligns as an animation sprite.",
+      "reference": "sweet-raw-v1.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    },
+    {
+      "asset": "sweet-roast-90-v1.png",
+      "prompt": "Edit this exact sweet potato half into its cooked variant. Roasted for 90 minutes: deep luminous translucent amber-orange glossy flesh, caramel-colored patches, dark purple-brown wrinkled skin with small lightly charred edge patches. Slightly shrunken, not burnt black. Preserve the original hand-painted gouache illustration style, paper grain, horizontal orientation, exposed lengthwise cut face, exact framing and scale. One single half only. No appliances, packaging, plate, text, steam, background or cast shadow. Transparent background. Keep original wide canvas and object centered so it aligns as an animation sprite.",
+      "reference": "sweet-raw-v1.png",
+      "tool": "image_gen",
+      "transparent_background": true
+    }
+  ]
+}
