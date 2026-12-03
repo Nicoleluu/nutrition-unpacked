@@ -35,12 +35,12 @@ fetch('data/chapter-04.json').then(r=>{if(!r.ok)throw Error('Meal data unavailab
   const findings=['A reference plate: 533.9 kcal, 44.6 g protein and 6.9 g fiber.','52% more energy, but only 9% more protein than the starting plate.','25% less energy, similar protein, and 73 g more food than the starting plate.','Similar energy, 3.7× the fiber — with 31% less protein than the starting plate.'];document.querySelector('#plate-finding').textContent=findings[index];
   svg.attr('aria-label',`${meal.title}: ${meal.totals.energy_kcal} kcal; ${meal.totals.protein_g.toFixed(1)} g protein; ${meal.totals.carbohydrate_g.toFixed(1)} g carbohydrate; ${meal.totals.fat_g.toFixed(1)} g fat; ${meal.totals.fiber_g.toFixed(1)} g fiber; ${meal.totals.food_weight_g} g food.`);
  }
- function geometry(){return {top:scroll.getBoundingClientRect().top+scrollY,range:Math.max(1,scroll.offsetHeight-stage.offsetHeight)};}
+ function geometry(){const intro=document.documentElement.classList.contains('plate-bridge-enabled')?stage.offsetHeight*1.8:0;return {top:scroll.getBoundingClientRect().top+scrollY+intro,range:Math.max(1,scroll.offsetHeight-stage.offsetHeight-intro)};}
  function update(){queued=false;const g=geometry(),p=Math.max(0,Math.min(1,(scrollY-g.top+12)/g.range));select(Math.min(3,Math.floor(p*4)));d3.select('.plate-progress span').style('width',p*100+'%');}
  function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
  const host=d3.select('#plate-source-table');const t=host.append('table');t.append('thead').append('tr').selectAll('th').data(['Meal','kcal','Protein (g)','Carbs (g)','Fat (g)','Fiber (g)','Weight (g)']).join('th').attr('scope','col').text(d=>d);t.append('tbody').selectAll('tr').data(meals).join('tr').selectAll('td').data(m=>[m.title,...['energy_kcal','protein_g','carbohydrate_g','fat_g','fiber_g','food_weight_g'].map(k=>m.totals[k].toFixed(1))]).join('td').text(d=>d);
  Object.values(data.ingredients).forEach(r=>{const p=host.append('p');p.append('a').attr('href',r.source_url).text(r.name+' · FDC '+r.fdc_id);p.append('span').text(' — '+r.serving_state+'.');});
- select(0);update();
+ select(0);update();window.dispatchEvent(new Event('plate-ready'));
 }).catch(e=>{document.querySelector('#plate-status').textContent='Meal data could not load. Please reload to try again.';console.error(e);});
 })();

@@ -1,0 +1,27 @@
+.plate-bridge-question{font:600 clamp(25px,3vw,40px)/1.12 'Fraunces',serif;letter-spacing:-.025em;text-align:center;color:#702819;margin:5px 0 6px;flex:none;position:relative;z-index:3}
+.plate-intro{display:none}
+.plate-bridge-art,.plate-bridge-shade{display:none}
+#sources>.broccoli-study-notes,#sources>.broccoli-vitamin,#sources>.cook-data{margin:20px 0;padding:0}
+@media(prefers-reduced-motion:no-preference){
+ .plate-bridge-enabled #cooking{padding-bottom:0}
+ .plate-bridge-enabled #your-plate{position:relative;margin-top:-100svh;padding-top:0;background:transparent;pointer-events:none}
+ .plate-bridge-enabled .plate-scroll{height:600svh}
+ .plate-bridge-enabled .plate-stage{background:transparent;visibility:hidden;isolation:isolate;pointer-events:auto}
+ .plate-bridge-enabled .plate-stage::before{content:'';position:absolute;inset:0;left:50%;width:100vw;transform:translateX(-50%);background:#fff7e8;opacity:var(--plate-bg,0);z-index:-2}
+ .plate-bridge-enabled .plate-bridge-shade{display:block;position:absolute;inset:0;left:50%;width:100vw;transform:translateX(-50%);background:#302c25;opacity:var(--plate-dim,0);z-index:2;pointer-events:none}
+ .plate-bridge-enabled .plate-bridge-art{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;visibility:hidden}
+ .plate-bridge-art .bridge-dish{object-fit:contain}
+ .plate-bridge-enabled .plate-layout{position:relative;z-index:1}
+ .plate-bridge-art img{position:absolute;left:0;top:0;transform-origin:0 0;object-fit:fill;will-change:transform}
+ .plate-bridge-art .bridge-broccoli{object-fit:contain}
+ .plate-bridge-enabled #meal-dish{background:none}
+ .plate-bridge-enabled #meal-dish::before{content:'';position:absolute;inset:0;background:url('assets/illustrations/sweet-serving-plate.svg') center/100% 100%;opacity:var(--dish-visible,0)}
+ .plate-bridge-enabled #meal-dish [data-food='broccoli']{visibility:visible;opacity:var(--dish-visible,0)!important}
+ .plate-bridge-enabled .plate-stage #plate-tabs,.plate-bridge-enabled .plate-stage .plate-right,.plate-bridge-enabled .plate-stage #plate-counter,.plate-bridge-enabled .plate-stage #plate-name,.plate-bridge-enabled .plate-stage #plate-description,.plate-bridge-enabled .plate-stage .plate-image-note,.plate-bridge-enabled .plate-stage #plate-ingredients,.plate-bridge-enabled .plate-stage .plate-progress,.plate-bridge-enabled .plate-stage .plate-scroll-note{opacity:var(--plate-arrive,0)}
+ .plate-bridge-enabled .plate-bridge-active #meal-dish button:not([data-food='broccoli']){opacity:var(--ingredient-arrive,0)!important;translate:calc((1 - var(--ingredient-arrive,0))*60px) 0}
+ .plate-bridge-enabled #your-plate .plate-method{pointer-events:auto}
+}
+
+
+.plate-bridge-question{width:64%;max-width:760px;align-self:center;transform-origin:center center;will-change:transform,opacity;text-wrap:balance}
+@media(max-width:600px){.plate-bridge-question{width:78%;font-size:23px}}
