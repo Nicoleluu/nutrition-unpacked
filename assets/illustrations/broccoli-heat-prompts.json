@@ -1,0 +1,16 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "reference-based transparent edit",
+  "assets": [
+    {
+      "path": "assets/illustrations/broccoli-raw-v1.png",
+      "reference": "assets/illustrations/broccoli-v1.png",
+      "prompt": "Edit this exact broccoli cluster into RAW fresh broccoli. Preserve the five-floret composition, painterly gouache brush texture, orientation and lilac shadows. Remove ALL golden, brown, roasted or charred patches. Cool fresh forest green matte crowns and crisp pale green stems, dry raw texture. No container, no text. Truly transparent alpha exterior. Same canvas and silhouette so it can crossfade with a cooked variant."
+    },
+    {
+      "path": "assets/illustrations/broccoli-steamed-v1.png",
+      "reference": "assets/illustrations/broccoli-raw-v1.png",
+      "prompt": "Create the STEAMED version of this exact broccoli cluster sprite. Preserve canvas, five-floret arrangement, silhouette and gouache painted grain. Slightly softer stems, richer vivid emerald crowns, subtle moist cream highlights. No brown patches, no charring, no yellowing, no utensils, no pot or plate. Transparent alpha exterior. Changes must be subtle and plausible for a few minutes of steaming."
+    }
+  ]
+}

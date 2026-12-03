@@ -194,7 +194,7 @@ function enzyme(data){
   p.cursor=p.g.append('line').attr('y1',49).attr('y2',145).attr('stroke',p.color).attr('stroke-opacity',.3);
   p.active=p.g.append('circle').attr('r',7).attr('fill',p.color).attr('stroke',CREAM).attr('stroke-width',2);
  });
- const buttons=d3.select('#steam-time-controls').selectAll('button').data(times).join('button').text(t=>t===0?'Raw':t+' min').on('click',(e,t)=>{const g=geometry(),i=times.indexOf(t);window.scrollTo({top:g.top-12+g.range*(i===0?0:(i+.45)/5),behavior:reduced?'instant':'smooth'});});
+ const buttons=d3.select('#steam-time-controls').selectAll('button').data(times).join('button').text(t=>t===0?'Raw':t+' min').on('click',(e,t)=>{const g=geometry(),i=times.indexOf(t);window.scrollTo({top:g.top+g.range*(i===0?0:(i+.15)/5*.82),behavior:reduced?'instant':'smooth'});});
  const insights=['Before heating: the reference enzyme activity and the sulforaphane already present.','At 30 seconds, about two-thirds of the enzyme activity remains.','At 1 minute, activity is ≈13%; sulforaphane is highest among these five reported means.','At 2 minutes, little enzyme activity remains; sulforaphane is still present.','At 3 minutes, no enzyme activity was reported. Sulforaphane has not disappeared.'];
  function render(index,animate=true){
   current=index;const time=times[index],duration=animate&&!reduced?650:0;x.range([45,width-38]);s.attr('viewBox',`0 0 ${width} 395`);
@@ -214,7 +214,20 @@ function enzyme(data){
   s.attr('aria-label',`${time} min: myrosinase approximately ${panels[0].rows[index].value}% of raw; sulforaphane ${panels[1].rows[index].value} µmol per 100 g fresh weight. At 3 minutes, zero means no activity reported.`);
  }
  function geometry(){return {top:section.getBoundingClientRect().top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
- function update(){pending=false;const g=geometry(),progress=Math.max(0,Math.min(1,(scrollY-g.top+12)/g.range));d3.select('.broccoli-progress span').style('width',progress*100+'%');const index=Math.min(4,Math.floor(progress*5));if(index!==current)render(index);}
+ function update(){
+  pending=false;const g=geometry(),progress=Math.max(0,Math.min(1,(scrollY-g.top)/g.range));
+  const cooking=Math.min(1,progress/.82),index=Math.min(4,Math.floor(cooking*5));
+  if(index!==current)render(index,false);
+  const appearance=reduced?index/4:cooking;
+  const transfer=Math.max(0,Math.min(1,(progress-.86)/.12)),serve=transfer*transfer*(3-2*transfer);
+  stage.style.setProperty('--broccoli-cooked',appearance);stage.style.setProperty('--broccoli-raw',1-appearance);
+  stage.style.setProperty('--broccoli-pot-x',`${-serve*140}%`);stage.style.setProperty('--broccoli-pot-opacity',1-serve);
+  stage.style.setProperty('--broccoli-plate-x',`${(1-serve)*140}%`);stage.style.setProperty('--broccoli-plate-opacity',serve);
+  stage.style.setProperty('--broccoli-steam',Math.min(1,cooking*5)*(1-serve));
+  stage.style.setProperty('--broccoli-vapor-y',`${-appearance*30}px`);
+  stage.querySelector('.broccoli-hand').style.transform=`rotate(${times[index]/3*360}deg)`;
+ }
+
  function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
  new ResizeObserver(entries=>{const w=Math.round(entries[0].contentRect.width);if(w&&w!==width){width=w;render(current<0?0:current,false);}schedule();}).observe(document.querySelector('#enzyme-chart'));
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);

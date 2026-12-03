@@ -1,0 +1,27 @@
+.broccoli-heat{height:300svh;min-height:0;scroll-margin-top:0}
+.broccoli-heat .broccoli-stage{height:100svh;box-sizing:border-box;top:0;padding:12px 0;display:flex;flex-direction:column;overflow:hidden;--broccoli-cooked:0;--broccoli-raw:1;--broccoli-pot-x:0%;--broccoli-pot-opacity:1;--broccoli-plate-x:140%;--broccoli-plate-opacity:0;--broccoli-steam:0;--broccoli-vapor-y:0px}
+.broccoli-heat .broccoli-header{display:block;text-align:center;flex:none}
+.broccoli-heat .broccoli-header .cook-kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.broccoli-heat .broccoli-header h3{font-size:clamp(25px,3vw,40px);margin:5px 0}.broccoli-header h3 br{display:none}
+.broccoli-heat .broccoli-timeline{display:flex;justify-content:center;gap:15px;margin:5px 0;flex:none}
+.broccoli-clock{width:54px;height:54px;flex:none;fill:#fff1d7;stroke:#947d67;stroke-width:2}
+.broccoli-clock .broccoli-hand{transform-origin:50px 50px;stroke:#b73524;stroke-width:3}
+.broccoli-heat .broccoli-timeline>p{font-size:14px;min-width:120px;margin:0}
+.broccoli-heat .cook-time-controls{gap:5px}.broccoli-heat .cook-time-controls button{padding:5px 10px;font-size:12px}
+.broccoli-visual{position:relative;flex:1;min-height:140px;display:flex;align-items:center;justify-content:center}
+.broccoli-art{position:relative;height:100%;max-height:310px;aspect-ratio:1.5;isolation:isolate;overflow:hidden}
+.broccoli-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.broccoli-pot{transform:translateX(var(--broccoli-pot-x));opacity:var(--broccoli-pot-opacity)}
+.broccoli-plate{transform:translateX(var(--broccoli-plate-x));opacity:var(--broccoli-plate-opacity)}
+.broccoli-food{position:absolute;left:50%;top:50%;width:40%;height:60%;transform:translate(-50%,-50%);z-index:2}
+.broccoli-food img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.broccoli-raw{opacity:var(--broccoli-raw)}.broccoli-cooked{opacity:var(--broccoli-cooked)}
+.broccoli-vapor{position:absolute;inset:15% 32% 30%;display:flex;justify-content:space-between;opacity:var(--broccoli-steam);transform:translateY(var(--broccoli-vapor-y));z-index:3;pointer-events:none}
+.broccoli-vapor i{height:80%;width:14%;border-left:5px solid #f9f1ded9;border-radius:50%;filter:blur(2px);transform:rotate(12deg)}
+.broccoli-heat #steam-readout{position:absolute;right:0;top:16%;width:190px;box-sizing:border-box;padding:15px;background:#fffaf0ed;border:1px solid #dfcdb2;border-radius:7px;font-size:13px;min-height:0;margin:0;box-shadow:0 5px 18px #70281909}
+.broccoli-heat #enzyme-chart{width:100%;max-width:850px;flex:none;margin:5px auto}
+.broccoli-heat #enzyme-chart svg{height:39svh;max-height:360px;width:100%}
+.broccoli-heat .broccoli-reading{text-align:center;font-size:10px;flex:none;margin:3px 0}
+.broccoli-study-notes{padding:12px 0 35px;color:#626b70}.broccoli-study-notes .cook-source{max-width:100%;font-size:12px}.broccoli-study-notes details{font-size:12px}
+@media(max-width:800px){.broccoli-art{margin-right:130px;max-width:70%}.broccoli-heat #steam-readout{width:155px;font-size:12px;top:20%;padding:11px}.broccoli-heat .broccoli-timeline{gap:8px}.broccoli-heat .broccoli-timeline>p{min-width:100px;font-size:12px}.broccoli-clock{width:44px;height:44px}}
+@media(max-width:550px){.broccoli-heat .broccoli-timeline{flex-wrap:wrap}.broccoli-heat .cook-time-controls{justify-content:center;width:100%}.broccoli-heat .broccoli-header h3{font-size:25px}.broccoli-heat .broccoli-header h3 br{display:block}.broccoli-art{margin-right:90px;max-width:75%;max-height:220px}.broccoli-heat #steam-readout{width:115px;font-size:11px;padding:9px}.broccoli-heat #enzyme-chart svg{height:auto;max-height:38svh}.broccoli-heat .broccoli-reading{font-size:9px}}
