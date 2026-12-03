@@ -9,12 +9,15 @@
  const makeLayer=()=>{const el=document.createElement('div');el.className='cooking-handoff';el.innerHTML='<h2>What changes when we cook it?</h2><img src="assets/illustrations/chicken-breast-unpacked-v1.png" alt=""><img src="assets/illustrations/chicken-breast-unpacked-v1.png" alt="">';return el;};
  const out=makeLayer(),incoming=makeLayer();rankStage.append(out);chickenStage.append(incoming);
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x);};
- let pending=false;
+ let pending=false,region=null;
  function place(img,x,y,w,opacity){Object.assign(img.style,{left:x+'px',top:y+'px',width:w+'px',opacity:String(opacity)});}
  function update(){
   pending=false;if(reduced.matches)return;
   const h=innerHeight,cr=chicken.getBoundingClientRect(),rr=rankStage.getBoundingClientRect();
-  const exit=clamp((1.8*h-cr.top)/(1.8*h)),fade=ease(exit/.45),move=ease((exit-.15)/.65);
+  const nextRegion=cr.top>h*1.8?'before':cr.top<-h*1.4?'after':'active';
+  if(nextRegion!=='active'&&region===nextRegion)return;
+  region=nextRegion;
+  const exit=clamp((1.8*h-cr.top)/(1.8*h)),fade=ease(exit/.45),move=ease((exit-.08)/.92);
   rankStage.classList.toggle('has-cooking-outro',exit>0);rankStage.style.setProperty('--outro-opacity',1-fade);
   const svg=rank.querySelector('svg');
   if(svg){
@@ -29,7 +32,7 @@
    }
   }
   out.style.visibility=exit>0&&cr.top>0?'visible':'hidden';out.children[2].style.display='none';out.querySelector('h2').style.opacity=ease((exit-.48)/.3);
-  const t=clamp(-cr.top/(h*1.4)),split=ease((t-.12)/.58),appear=ease((t-.5)/.45);
+  const t=clamp(-cr.top/(h*1.4)),split=ease(t/.7),appear=ease((t-.5)/.45);
   chickenStage.style.visibility=cr.top>0?'hidden':'visible';
   const rect=chickenStage.getBoundingClientRect();
   chickenStage.querySelectorAll(':scope > :not(.cooking-handoff)').forEach(el=>{el.style.opacity=t<1?appear:'';});
