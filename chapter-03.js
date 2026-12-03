@@ -71,7 +71,7 @@ function mass(data){
   section.querySelector('#mass-conclusion').textContent=serve>.5?'Sous vide retains 14.8 g more cooked meat per 100 g raw.':cook===0?'Scroll to turn up the heat.':'The gray portion keeps track of what leaves the meat.';
   d3.selectAll('[data-mass-step]').attr('aria-pressed',function(){return String(Number(this.dataset.massStep)===(p>.92?1:p<.06?0:-1));});
  }
- function geometry(){return {top:section.getBoundingClientRect().top+scrollY,range:Math.max(1,section.offsetHeight-stage.offsetHeight)};}
+ function geometry(){const intro=reduced?0:innerHeight*1.4;return {top:section.getBoundingClientRect().top+scrollY+intro,range:Math.max(1,section.offsetHeight-stage.offsetHeight-intro)};}
  function update(){scheduled=false;const g=geometry();draw(clamp((scrollY-g.top)/g.range));}
  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);new ResizeObserver(()=>{models.forEach(({scene})=>{const art=scene.querySelector('.chicken-art'),canvas=scene.querySelector('.chicken-canvas'),w=Math.min(art.clientWidth,art.clientHeight*1.5);canvas.style.width=w+'px';canvas.style.height=w/1.5+'px';});schedule();}).observe(stage);

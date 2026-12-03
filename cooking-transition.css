@@ -1,0 +1,23 @@
+/* Keep one food on screen while the evidence changes from nutrients to cooking. */
+.cooking-handoff{position:absolute;inset:0;z-index:8;pointer-events:none;visibility:hidden;color:#702819}
+.cooking-handoff h2{position:absolute;top:14%;left:7%;width:86%;margin:0;text-align:center;font:700 clamp(30px,4vw,58px)/1.12 'Fraunces',serif;letter-spacing:-.035em}
+.cooking-handoff img{position:absolute;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%)}
+.rank-cooking-runway{height:180svh;pointer-events:none}
+#sources>.perception-method{margin:20px 0;max-width:none}
+@media(prefers-reduced-motion:no-preference){
+ #perception-story{margin-bottom:0}
+ #explore{padding-bottom:0}
+ .cooking-bridge,#cooking>.cook-intro,#cooking>.cook-mobile-hint{display:none}
+ #cooking{padding-top:0;margin-top:-100svh;background:transparent;position:relative;pointer-events:none}
+ #cooking>*{pointer-events:auto}
+ #chicken-study{height:480svh;min-height:0;margin-top:0}
+ #chicken-study .chicken-stage{background:#fff7e8;visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){.rank-cooking-runway,.cooking-handoff{display:none}}
+
+#perception-story .has-cooking-outro .perception-heading,
+#perception-story .has-cooking-outro .perception-progress,
+#perception-story .has-cooking-outro #perception-question,
+#perception-story .has-cooking-outro .perception-legend,
+#perception-story .has-cooking-outro .perception-scale-note{opacity:var(--outro-opacity)!important}
+#chicken-study{border-top:0}
