@@ -48,3 +48,24 @@ body{background:#fff7e8}
 
 @media(prefers-reduced-motion:reduce){.cover-stage{display:flow-root}}
 @media(min-width:701px){.cover-potato{left:83vw}}
+
+/* Keep the table and unpacking activity on the same continuous stage. */
+.cover-story{height:1040svh}
+#kitchen-entry{position:absolute;top:830svh}
+.kitchen-question{position:absolute;inset:0;display:grid;place-items:center;z-index:10;text-align:center;pointer-events:none;opacity:0;background:rgba(36,34,30,.62);color:#fff7e8}
+.kitchen-question h2{font:500 clamp(32px,4.5vw,64px)/1.12 'Fraunces',serif;letter-spacing:-.035em;margin:0;padding:24px}
+.cover-stage .kitchen-scroll{position:absolute;inset:0;z-index:8;min-height:0;max-width:none;margin:0;padding:12px 5%;background:transparent;opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.cover-stage .kitchen-scroll > #sort-panel{position:relative;top:auto;border:0;margin:0 auto;padding:0 0 12px;max-width:min(1320px,calc(150svh - 330px));color:#702819}
+.cover-stage .kitchen-scroll .task-title{border:0}
+.cover-stage .kitchen-scroll .task-title h3{font-size:clamp(28px,3.5vw,40px)}
+@media(max-width:700px){.cover-stage .kitchen-scroll{padding:8px 5%}.cover-stage .kitchen-scroll > #sort-panel{max-width:none}.kitchen-question h2{font-size:clamp(30px,7vw,42px)}}
+@media(prefers-reduced-motion:reduce){
+ .cover-story{height:auto}
+ #kitchen-entry{position:static}
+ .kitchen-question{position:relative;opacity:1!important;padding:60px 0;background:#6e695e;transform:none!important}
+ .cover-stage .kitchen-scroll{position:relative;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}
+}
+
+.cover-stage .kitchen-scroll .task-title,.cover-stage .kitchen-scroll .sort-progress,.cover-stage .kitchen-scroll .activity-footer{opacity:var(--controls-opacity,1)}
+
+@media(max-width:700px) and (max-height:720px){.cover-stage .kitchen-scroll{overflow-y:auto;overscroll-behavior-y:contain}}

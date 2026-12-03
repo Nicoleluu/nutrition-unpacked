@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Did you eat what you thought you ate?</title><meta name="description" content="Explore what is in your food. Sort ingredients, make a prediction, and discover their nutrients."><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="site.css?v=sources-1"><link rel="stylesheet" href="chapter-02.css?v=food-data-removed-1"><script defer src="assets/vendor/d3.min.js"></script><script defer src="rank-story.js?v=food-data-participant-story-1"></script><link rel="stylesheet" href="perception-story.css?v=5"><script defer src="perception-story.js?v=8"></script><script defer src="site.js?v=food-data-removed-1"></script><link rel="stylesheet" href="chapter-03.css?v=broccoli-scroll-1"><link rel="stylesheet" href="sweet-heat.css?v=7"><link rel="stylesheet" href="chicken-heat.css?v=4"><link rel="stylesheet" href="broccoli-heat.css?v=1"><script defer src="chapter-03.js?v=chicken-walkers-2"></script><link rel="stylesheet" href="chapter-04.css?v=plate-illustrated-1"><script defer src="chapter-04.js?v=plate-illustrated-1"></script><link rel="stylesheet" href="chapter-01.css?v=balanced-1"><link rel="stylesheet" href="cover.css?v=cover-6"><script defer src="cover.js?v=cover-6"></script><link rel="stylesheet" href="kitchen.css?v=kitchen-review-1"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Did you eat what you thought you ate?</title><meta name="description" content="Explore what is in your food. Sort ingredients, make a prediction, and discover their nutrients."><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="site.css?v=sources-1"><link rel="stylesheet" href="chapter-02.css?v=food-data-removed-1"><script defer src="assets/vendor/d3.min.js"></script><script defer src="rank-story.js?v=food-data-participant-story-1"></script><link rel="stylesheet" href="perception-story.css?v=5"><script defer src="perception-story.js?v=8"></script><script defer src="site.js?v=kitchen-transition-1"></script><link rel="stylesheet" href="chapter-03.css?v=broccoli-scroll-1"><link rel="stylesheet" href="sweet-heat.css?v=7"><link rel="stylesheet" href="chicken-heat.css?v=4"><link rel="stylesheet" href="broccoli-heat.css?v=1"><script defer src="chapter-03.js?v=chicken-walkers-2"></script><link rel="stylesheet" href="chapter-04.css?v=plate-illustrated-1"><script defer src="chapter-04.js?v=plate-illustrated-1"></script><link rel="stylesheet" href="chapter-01.css?v=balanced-1"><link rel="stylesheet" href="cover.css?v=cover-kitchen-1"><script defer src="cover.js?v=cover-kitchen-1"></script><link rel="stylesheet" href="kitchen.css?v=kitchen-transition-1"><link rel="stylesheet" href="story-text.css?v=fullwidth-1"><script defer src="story-text.js?v=fullwidth-1"></script></head>
 <body>
-<header class="nav"><a href="#home" class="wordmark">nutrition<br><strong>unpacked.</strong></a><nav aria-label="Main navigation"><a href="#explore">Explore the food</a><a href="stickers.html">All 30 food stickers</a><a href="#sources">Sources</a></nav></header>
+<header class="nav"><a href="#home" class="wordmark">nutrition<br><strong>unpacked.</strong></a><nav aria-label="Main navigation"><a href="#kitchen-entry">Explore the food</a><a href="stickers.html">All 30 food stickers</a><a href="#sources">Sources</a></nav></header>
 <main>
 <section id="home" class="cover-story" aria-labelledby="cover-title">
 <div class="cover-stage">
@@ -23,17 +23,10 @@
 </div>
 <p class="plate-source">Based on <a href="https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/">Harvard’s Healthy Eating Plate</a><span>Approximate food-group proportions, not calorie or weight percentages.</span></p>
 <a class="cover-scroll" href="#balanced-plate">Take a closer look <span aria-hidden="true">↓</span></a>
-<span class="cover-folio" aria-hidden="true">Food, intuition & a little evidence.</span>
-</div><span id="balanced-plate" class="plate-anchor" aria-hidden="true"></span></section>
-<section id="plate-bridge" class="balance-chapter" aria-label="From the plate to the ingredients">
-<div class="balance-bridge"><h3>A place on the plate<br>doesn’t tell the whole story.</h3><p>Foods in the same group can contain very different amounts of protein, fiber and energy.</p><p class="balance-scope">Next, we use broader meal-planning groups: Protein, Vegetables and Staples. Staples includes roots and refined grains—not only whole grains.</p><a href="#explore">Get to know your ingredients ↓</a></div>
-</section>
-<section id="explore" class="explore">
-<div class="chapter-intro"><span class="chapter-number">02</span><div><p class="small-intro">Know your ingredients</p><h2>Trust your taste.<br>Test your instinct.</h2><p>Unpack 15 foods. Find their place, then explore what’s inside.</p></div></div>
-<p class="basis chapter-basis">Raw / uncooked, except whole-wheat bread.</p>
-<p id="load-status" role="status">Setting the table…</p>
+<div class="kitchen-question"><h2>You know the proportions.<br>But are you grouping<br>your foods correctly?</h2></div>
+<div class="kitchen-scroll explore">
 <div id="sort-panel" hidden>
-<div class="task-title"><h3>Where would you put these?</h3><p>Lift a food from a bag and place it on a shelf. Or tap a food, then a group label.</p></div>
+<div class="task-title"><h3>How would you categorize them?</h3><p>Lift a food from a bag and place it on a shelf. Or tap a food, then a group label.</p></div>
 <div class="sort-progress"><span id="placed-count">0 / 15 unpacked</span><progress id="sort-progress" value="0" max="15" aria-label="Foods classified"></progress><button id="reset-sort" class="text-button">Start again</button></div>
 <p class="kitchen-mobile-hint">Swipe across the kitchen. Tap a food, then its group label.</p>
 <div class="kitchen-viewport" role="region" aria-label="Interactive kitchen and shopping bags" tabindex="0">
@@ -49,6 +42,11 @@
 <div class="activity-footer"><p id="sort-status" role="status" aria-live="polite">Choose your first ingredient.</p><div><button class="primary" id="check-sort" disabled>Check my groups</button><button class="primary" id="continue" hidden>Explore the responses</button></div></div>
 
 </div>
+</div>
+<span class="cover-folio" aria-hidden="true">Food, intuition & a little evidence.</span>
+</div><span id="kitchen-entry" aria-hidden="true"></span><span id="balanced-plate" class="plate-anchor" aria-hidden="true"></span></section>
+<section id="explore" class="explore">
+<p id="load-status" role="status">Setting the table…</p>
 <div id="rank-panel" hidden>
 <div class="ranking-transition"><p class="small-intro">From sorting to seeing</p><h3>Same group.<br>Different expectations.</h3><p>We asked 30 people to rank five foods and space them by how much they thought each contained. How close did intuition come?</p><a href="#perception-story">Follow their answers ↓</a></div>
 <section id="perception-story" class="perception-story" aria-labelledby="perception-title">
@@ -114,6 +112,7 @@
 <h3>Balanced plate introduction</h3>
 <p>The opening plate proportions follow <a href="https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/">Harvard’s Healthy Eating Plate</a>, which recommends vegetables and fruits, whole grains, healthy protein, plant oils, and water.</p>
 <h3>Kitchen sorting activity</h3>
+<p>Foods are shown raw / uncooked, except whole-wheat bread.</p>
 <p>The sorting framework is adapted from the plate method described in the <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html">CDC’s Diabetes Meal Planning guidance</a>: nonstarchy vegetables, protein foods, and carbohydrate foods. This is a meal-planning framework, not a classification by the nutrient present in the greatest amount.</p>
 <p>For the activity’s selected foods, the short label <strong>Vegetables</strong> means nonstarchy vegetables. <strong>Staples</strong> covers grains and starchy roots within the carbohydrate-food category; it is our shortened activity label, not a CDC category name. <strong>Protein</strong> includes poultry, seafood, eggs, and edamame. Foods can contribute more than one nutrient and may serve more than one meal-planning role.</p>
 <p>Supporting food-specific references: the <a href="https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf">2020–2025 Dietary Guidelines for Americans</a> identify taro as a starchy vegetable; <a href="https://www.cdc.gov/diabetes/healthy-eating/choosing-healthy-carbs.html">CDC’s Choosing Healthy Carbs</a> includes sweet potatoes among starchy vegetables; <a href="https://nutritionsource.hsph.harvard.edu/soy/">Harvard’s soy reference</a> supports edamame as a protein source.</p>

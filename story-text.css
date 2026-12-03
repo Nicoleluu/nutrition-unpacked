@@ -1,0 +1,21 @@
+/* Typography only: preserve full-width scenes and the original ranking cards. */
+.chapter-intro h2,.cook-intro h2,.plate-intro h2{font-family:'Fraunces',serif;font-size:clamp(38px,5vw,68px);line-height:1.08;letter-spacing:-.035em;color:#702819}
+.chapter-intro p,.cook-intro p,.plate-intro p{font-family:'DM Sans',sans-serif;line-height:1.55}
+.chicken-heat .chicken-header h3,.sweet-heat .heat-heading h3,.broccoli-heat .broccoli-header h3{font:600 clamp(26px,3vw,40px)/1.12 'Fraunces',serif;letter-spacing:-.025em;margin:5px auto 8px}
+.chicken-heat .chicken-header .cook-kicker,.sweet-heat .heat-heading .cook-kicker,.broccoli-heat .broccoli-header .cook-kicker{font:12px/1.4 'DM Sans',sans-serif;letter-spacing:.08em;margin:0 0 6px;text-transform:none;color:#91684d}
+/* One narrative sentence per scene; retain the DOM targets used by the animation. */
+#chicken-study #mass-stage-title,#your-plate #plate-description{display:none}
+.chicken-heat #mass-conclusion,.broccoli-heat #steam-readout,#your-plate #plate-finding,.sweet-heat #sweet-story-caption{font:400 clamp(14px,1.45vw,18px)/1.45 'DM Sans',sans-serif;color:#702819;text-align:center;max-width:78ch;margin:8px auto;min-height:1.45em}
+.broccoli-heat #steam-readout{position:static;width:auto;flex:none;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none}
+.broccoli-heat .broccoli-art{margin-right:0;max-width:100%}
+.sweet-heat #sweet-story-caption{position:absolute;bottom:16px;left:4%;right:4%;max-width:none;margin:4px auto;font-size:clamp(12px,1.35vw,17px)}
+.chicken-animation-note,.broccoli-reading,.heat-gi-source,.plate-footnote{font-family:'DM Sans',sans-serif;line-height:1.4}
+.chicken-study-notes summary,.heat-evidence summary,.broccoli-study-notes summary,.cook-data summary,.plate-method summary,.perception-method summary,.source-notes summary{font:600 14px/1.5 'DM Sans',sans-serif;color:#702819;cursor:pointer;padding:14px 0}
+.task-title p{font-family:'DM Sans',sans-serif;line-height:1.55}
+@media(max-width:600px){
+ .chicken-heat .chicken-header h3,.sweet-heat .heat-heading h3,.broccoli-heat .broccoli-header h3{font-size:25px}
+ .chicken-heat #mass-conclusion,.broccoli-heat #steam-readout,#your-plate #plate-finding{font-size:13px;margin:5px auto;line-height:1.4}
+ .sweet-heat #sweet-story-caption{font-size:12px;line-height:1.35;bottom:16px;left:5%;right:5%}
+ .sweet-heat .heat-gi{bottom:7svh}
+ .broccoli-heat #steam-readout{padding:0 10px}
+}

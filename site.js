@@ -126,7 +126,7 @@ $('#check-sort').onclick=async()=>{
   const changed=groceryFoods().filter(food=>placements[food.id]!==food.category);
   const run=++reviewRun,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   selected=null;checked=true;
-  $('#sort-panel').scrollIntoView({block:'start',behavior:'instant'});
+  $('#kitchen-entry').scrollIntoView({block:'start',behavior:'instant'});
   $('#check-sort').hidden=true;$('#continue').hidden=true;
   if(!changed.length){say('All 15 matched! Your grouping is correct.');$('#continue').hidden=false;return;}
   const scene=$('.kitchen-scene');scene.classList.add('reviewing');
@@ -186,7 +186,7 @@ fetch('data/chapter-02.json').then(response=>{if(!response.ok)throw Error('Datas
   foods=d3.shuffle(byGroup.flat());
   if(foods.length!==30||new Set(foods.map(food=>food.id)).size!==30)throw Error('Incomplete food collection');
   categories.forEach(cat=>{const group=data.groups[cat].foods;rounds[cat]={order:[...group].sort((a,b)=>name(a).localeCompare(name(b))).map(food=>food.id),revealed:false,selected:null,compare:[],snapshot:null};});
-  $('#load-status').hidden=true;$('#sort-panel').hidden=false;$('#rank-panel').hidden=false;initRankStory();renderSort();renderRank();if(['#sort-panel','#rank-panel','#perception-story'].includes(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView({block:'start',behavior:'instant'}));
+  $('#load-status').hidden=true;$('#sort-panel').hidden=false;$('#rank-panel').hidden=false;initRankStory();renderSort();renderRank();if(['#sort-panel','#rank-panel','#perception-story'].includes(location.hash))requestAnimationFrame(()=>$(location.hash==='#sort-panel'?'#kitchen-entry':location.hash).scrollIntoView({block:'start',behavior:'instant'}));
 }).catch(error=>{$('#load-status').textContent='The ingredients could not load. Please refresh to try again.';console.error(error);});
 
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(dataset){drawRankChart(false);}},150);});

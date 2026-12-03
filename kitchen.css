@@ -80,3 +80,16 @@
 .kitchen-zone .grocery-token.stored{max-width:var(--token-max,100%);margin-inline:auto}
 
 .reviewing .drawer-glass,.reviewing .drawer-rim{z-index:5}
+
+/* Give the interactive kitchen the same scroll dwell as the story scenes. */
+.kitchen-scroll{position:relative;min-height:220svh}
+.kitchen-scroll:has(> #sort-panel[hidden]){display:none}
+.kitchen-scroll > #sort-panel{position:sticky;top:8px;padding-top:4px;padding-bottom:12px;background:#fff7e8}
+@media(max-width:700px){
+ .kitchen-scroll > #sort-panel{top:4px}
+}
+/* On short screens keep all controls reachable instead of pinning a taller scene. */
+@media(max-width:700px) and (max-height:720px), (min-width:701px) and (max-height:480px){
+ .kitchen-scroll{min-height:0}
+ .kitchen-scroll > #sort-panel{position:relative;top:auto}
+}
