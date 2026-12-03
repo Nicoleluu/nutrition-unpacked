@@ -186,7 +186,7 @@ fetch('data/chapter-02.json').then(response=>{if(!response.ok)throw Error('Datas
   foods=d3.shuffle(byGroup.flat());
   if(foods.length!==30||new Set(foods.map(food=>food.id)).size!==30)throw Error('Incomplete food collection');
   categories.forEach(cat=>{const group=data.groups[cat].foods;rounds[cat]={order:[...group].sort((a,b)=>name(a).localeCompare(name(b))).map(food=>food.id),revealed:false,selected:null,compare:[],snapshot:null};});
-  $('#load-status').hidden=true;$('#sort-panel').hidden=false;$('#rank-panel').hidden=false;initRankStory();renderSort();renderRank();if(location.hash==='#sort-panel')requestAnimationFrame(()=>$('#sort-panel').scrollIntoView({block:'start',behavior:'instant'}));
+  $('#load-status').hidden=true;$('#sort-panel').hidden=false;$('#rank-panel').hidden=false;initRankStory();renderSort();renderRank();if(['#sort-panel','#rank-panel','#perception-story'].includes(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView({block:'start',behavior:'instant'}));
 }).catch(error=>{$('#load-status').textContent='The ingredients could not load. Please refresh to try again.';console.error(error);});
 
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(dataset){drawRankChart(false);if(current().revealed)drawComparison();}},150);});

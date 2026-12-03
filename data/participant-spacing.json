@@ -1,0 +1,5719 @@
+{
+  "n": 30,
+  "method": "Each column is independently min-max normalized: 100*(bottomY-y)/(bottomY-topY). Reference values use the same min-max operation across the five foods. These positions preserve relative spacing, not nutrient estimates or ratios. Endpoints are forced to 0 and 100; agreement there is not evidence of accurate magnitude estimation.",
+  "provenance": "30 user-supplied screenshots; ranks transcribed previously; y coordinates recovered from gray rank-label pixel bounds. About \u00b11 px extraction precision. Three tied top positions retained. User reports 30 participants; independence and recruitment not verified.",
+  "tasks": [
+    {
+      "category": "Protein",
+      "metric": "Calories",
+      "unit": "kcal",
+      "foods": [
+        {
+          "id": "beef-ribeye",
+          "name": "Beef ribeye",
+          "value": 244,
+          "actual": 100.0,
+          "source": "https://fdc.nal.usda.gov/food-details/172156/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R002",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R003",
+              "rank": 1,
+              "y_px": 571.5,
+              "position": 100.0
+            },
+            {
+              "record": "R004",
+              "rank": 1,
+              "y_px": 571.5,
+              "position": 100.0
+            },
+            {
+              "record": "R005",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R006",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R007",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R008",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R009",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R010",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R011",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R012",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R013",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R014",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R015",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R016",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R017",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R018",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R019",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R020",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R021",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R022",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R023",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R024",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R025",
+              "rank": 1,
+              "y_px": 481.5,
+              "position": 100.0
+            },
+            {
+              "record": "R026",
+              "rank": 1,
+              "y_px": 412.5,
+              "position": 100.0
+            },
+            {
+              "record": "R027",
+              "rank": 1,
+              "y_px": 412.5,
+              "position": 100.0
+            },
+            {
+              "record": "R028",
+              "rank": 1,
+              "y_px": 412.5,
+              "position": 100.0
+            },
+            {
+              "record": "R029",
+              "rank": 1,
+              "y_px": 412.5,
+              "position": 100.0
+            },
+            {
+              "record": "R030",
+              "rank": 1,
+              "y_px": 412.5,
+              "position": 100.0
+            }
+          ]
+        },
+        {
+          "id": "chicken-breast",
+          "name": "Chicken breast",
+          "value": 120,
+          "actual": 22.013,
+          "source": "https://fdc.nal.usda.gov/food-details/171077/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 2,
+              "y_px": 1065.5,
+              "position": 24.628
+            },
+            {
+              "record": "R002",
+              "rank": 3,
+              "y_px": 775.5,
+              "position": 55.414
+            },
+            {
+              "record": "R003",
+              "rank": 3,
+              "y_px": 775.5,
+              "position": 73.016
+            },
+            {
+              "record": "R004",
+              "rank": 3,
+              "y_px": 775.5,
+              "position": 58.621
+            },
+            {
+              "record": "R005",
+              "rank": 4,
+              "y_px": 1069.5,
+              "position": 19.12
+            },
+            {
+              "record": "R006",
+              "rank": 2,
+              "y_px": 860.5,
+              "position": 47.868
+            },
+            {
+              "record": "R007",
+              "rank": 3,
+              "y_px": 860.5,
+              "position": 47.868
+            },
+            {
+              "record": "R008",
+              "rank": 3,
+              "y_px": 860.5,
+              "position": 47.868
+            },
+            {
+              "record": "R009",
+              "rank": 3,
+              "y_px": 860.5,
+              "position": 47.868
+            },
+            {
+              "record": "R010",
+              "rank": 3,
+              "y_px": 860.5,
+              "position": 47.868
+            },
+            {
+              "record": "R011",
+              "rank": 3,
+              "y_px": 860.5,
+              "position": 40.502
+            },
+            {
+              "record": "R012",
+              "rank": 3,
+              "y_px": 860.5,
+              "position": 40.502
+            },
+            {
+              "record": "R013",
+              "rank": 3,
+              "y_px": 860.5,
+              "position": 40.502
+            },
+            {
+              "record": "R014",
+              "rank": 4,
+              "y_px": 991.5,
+              "position": 19.937
+            },
+            {
+              "record": "R015",
+              "rank": 4,
+              "y_px": 991.5,
+              "position": 19.937
+            },
+            {
+              "record": "R016",
+              "rank": 4,
+              "y_px": 991.5,
+              "position": 19.937
+            },
+            {
+              "record": "R017",
+              "rank": 4,
+              "y_px": 991.5,
+              "position": 19.937
+            },
+            {
+              "record": "R018",
+              "rank": 3,
+              "y_px": 772.5,
+              "position": 54.317
+            },
+            {
+              "record": "R019",
+              "rank": 3,
+              "y_px": 772.5,
+              "position": 54.317
+            },
+            {
+              "record": "R020",
+              "rank": 3,
+              "y_px": 772.5,
+              "position": 54.317
+            },
+            {
+              "record": "R021",
+              "rank": 3,
+              "y_px": 772.5,
+              "position": 54.317
+            },
+            {
+              "record": "R022",
+              "rank": 4,
+              "y_px": 770.5,
+              "position": 38.38
+            },
+            {
+              "record": "R023",
+              "rank": 4,
+              "y_px": 770.5,
+              "position": 38.38
+            },
+            {
+              "record": "R024",
+              "rank": 4,
+              "y_px": 770.5,
+              "position": 38.38
+            },
+            {
+              "record": "R025",
+              "rank": 4,
+              "y_px": 770.5,
+              "position": 38.38
+            },
+            {
+              "record": "R026",
+              "rank": 3,
+              "y_px": 764.5,
+              "position": 28.455
+            },
+            {
+              "record": "R027",
+              "rank": 3,
+              "y_px": 764.5,
+              "position": 28.455
+            },
+            {
+              "record": "R028",
+              "rank": 3,
+              "y_px": 764.5,
+              "position": 28.455
+            },
+            {
+              "record": "R029",
+              "rank": 3,
+              "y_px": 764.5,
+              "position": 28.455
+            },
+            {
+              "record": "R030",
+              "rank": 3,
+              "y_px": 764.5,
+              "position": 28.455
+            }
+          ]
+        },
+        {
+          "id": "shrimp",
+          "name": "Shrimp",
+          "value": 85.0,
+          "actual": 0.0,
+          "source": "https://fdc.nal.usda.gov/food-details/175179/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 3,
+              "y_px": 1129.5,
+              "position": 17.834
+            },
+            {
+              "record": "R002",
+              "rank": 2,
+              "y_px": 683.5,
+              "position": 65.18
+            },
+            {
+              "record": "R003",
+              "rank": 2,
+              "y_px": 683.5,
+              "position": 85.185
+            },
+            {
+              "record": "R004",
+              "rank": 2,
+              "y_px": 683.5,
+              "position": 77.282
+            },
+            {
+              "record": "R005",
+              "rank": 3,
+              "y_px": 655.5,
+              "position": 76.066
+            },
+            {
+              "record": "R006",
+              "rank": 3,
+              "y_px": 985.5,
+              "position": 30.674
+            },
+            {
+              "record": "R007",
+              "rank": 2,
+              "y_px": 783.5,
+              "position": 58.459
+            },
+            {
+              "record": "R008",
+              "rank": 2,
+              "y_px": 783.5,
+              "position": 58.459
+            },
+            {
+              "record": "R009",
+              "rank": 2,
+              "y_px": 783.5,
+              "position": 58.459
+            },
+            {
+              "record": "R010",
+              "rank": 2,
+              "y_px": 783.5,
+              "position": 58.459
+            },
+            {
+              "record": "R011",
+              "rank": 2,
+              "y_px": 557.5,
+              "position": 88.069
+            },
+            {
+              "record": "R012",
+              "rank": 2,
+              "y_px": 557.5,
+              "position": 88.069
+            },
+            {
+              "record": "R013",
+              "rank": 2,
+              "y_px": 557.5,
+              "position": 88.069
+            },
+            {
+              "record": "R014",
+              "rank": 2,
+              "y_px": 557.5,
+              "position": 88.069
+            },
+            {
+              "record": "R015",
+              "rank": 2,
+              "y_px": 557.5,
+              "position": 88.069
+            },
+            {
+              "record": "R016",
+              "rank": 2,
+              "y_px": 557.5,
+              "position": 88.069
+            },
+            {
+              "record": "R017",
+              "rank": 2,
+              "y_px": 557.5,
+              "position": 88.069
+            },
+            {
+              "record": "R018",
+              "rank": 4,
+              "y_px": 872.5,
+              "position": 38.619
+            },
+            {
+              "record": "R019",
+              "rank": 4,
+              "y_px": 872.5,
+              "position": 38.619
+            },
+            {
+              "record": "R020",
+              "rank": 4,
+              "y_px": 999.5,
+              "position": 18.681
+            },
+            {
+              "record": "R021",
+              "rank": 4,
+              "y_px": 999.5,
+              "position": 18.681
+            },
+            {
+              "record": "R022",
+              "rank": 3,
+              "y_px": 668.5,
+              "position": 60.128
+            },
+            {
+              "record": "R023",
+              "rank": 3,
+              "y_px": 668.5,
+              "position": 60.128
+            },
+            {
+              "record": "R024",
+              "rank": 3,
+              "y_px": 668.5,
+              "position": 60.128
+            },
+            {
+              "record": "R025",
+              "rank": 3,
+              "y_px": 668.5,
+              "position": 60.128
+            },
+            {
+              "record": "R026",
+              "rank": 2,
+              "y_px": 668.5,
+              "position": 47.967
+            },
+            {
+              "record": "R027",
+              "rank": 2,
+              "y_px": 668.5,
+              "position": 47.967
+            },
+            {
+              "record": "R028",
+              "rank": 2,
+              "y_px": 668.5,
+              "position": 47.967
+            },
+            {
+              "record": "R029",
+              "rank": 2,
+              "y_px": 668.5,
+              "position": 47.967
+            },
+            {
+              "record": "R030",
+              "rank": 2,
+              "y_px": 668.5,
+              "position": 47.967
+            }
+          ]
+        },
+        {
+          "id": "whole-egg",
+          "name": "Whole egg",
+          "value": 143,
+          "actual": 36.478,
+          "source": "https://fdc.nal.usda.gov/food-details/2707152/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 4,
+              "y_px": 1205.5,
+              "position": 9.766
+            },
+            {
+              "record": "R002",
+              "rank": 4,
+              "y_px": 1205.5,
+              "position": 9.766
+            },
+            {
+              "record": "R003",
+              "rank": 4,
+              "y_px": 972.5,
+              "position": 46.958
+            },
+            {
+              "record": "R004",
+              "rank": 4,
+              "y_px": 972.5,
+              "position": 18.661
+            },
+            {
+              "record": "R005",
+              "rank": 2,
+              "y_px": 537.5,
+              "position": 92.297
+            },
+            {
+              "record": "R006",
+              "rank": 4,
+              "y_px": 1089.5,
+              "position": 16.369
+            },
+            {
+              "record": "R007",
+              "rank": 4,
+              "y_px": 1089.5,
+              "position": 16.369
+            },
+            {
+              "record": "R008",
+              "rank": 4,
+              "y_px": 1089.5,
+              "position": 16.369
+            },
+            {
+              "record": "R009",
+              "rank": 4,
+              "y_px": 1089.5,
+              "position": 16.369
+            },
+            {
+              "record": "R010",
+              "rank": 4,
+              "y_px": 1089.5,
+              "position": 16.369
+            },
+            {
+              "record": "R011",
+              "rank": 4,
+              "y_px": 988.5,
+              "position": 20.408
+            },
+            {
+              "record": "R012",
+              "rank": 4,
+              "y_px": 988.5,
+              "position": 20.408
+            },
+            {
+              "record": "R013",
+              "rank": 4,
+              "y_px": 988.5,
+              "position": 20.408
+            },
+            {
+              "record": "R014",
+              "rank": 3,
+              "y_px": 911.5,
+              "position": 32.496
+            },
+            {
+              "record": "R015",
+              "rank": 3,
+              "y_px": 911.5,
+              "position": 32.496
+            },
+            {
+              "record": "R016",
+              "rank": 3,
+              "y_px": 911.5,
+              "position": 32.496
+            },
+            {
+              "record": "R017",
+              "rank": 3,
+              "y_px": 911.5,
+              "position": 32.496
+            },
+            {
+              "record": "R018",
+              "rank": 2,
+              "y_px": 703.5,
+              "position": 65.149
+            },
+            {
+              "record": "R019",
+              "rank": 2,
+              "y_px": 703.5,
+              "position": 65.149
+            },
+            {
+              "record": "R020",
+              "rank": 2,
+              "y_px": 703.5,
+              "position": 65.149
+            },
+            {
+              "record": "R021",
+              "rank": 2,
+              "y_px": 703.5,
+              "position": 65.149
+            },
+            {
+              "record": "R022",
+              "rank": 2,
+              "y_px": 564.5,
+              "position": 82.303
+            },
+            {
+              "record": "R023",
+              "rank": 2,
+              "y_px": 564.5,
+              "position": 82.303
+            },
+            {
+              "record": "R024",
+              "rank": 2,
+              "y_px": 564.5,
+              "position": 82.303
+            },
+            {
+              "record": "R025",
+              "rank": 2,
+              "y_px": 564.5,
+              "position": 82.303
+            },
+            {
+              "record": "R026",
+              "rank": 4,
+              "y_px": 828.5,
+              "position": 15.447
+            },
+            {
+              "record": "R027",
+              "rank": 4,
+              "y_px": 828.5,
+              "position": 15.447
+            },
+            {
+              "record": "R028",
+              "rank": 4,
+              "y_px": 828.5,
+              "position": 15.447
+            },
+            {
+              "record": "R029",
+              "rank": 4,
+              "y_px": 828.5,
+              "position": 15.447
+            },
+            {
+              "record": "R030",
+              "rank": 4,
+              "y_px": 828.5,
+              "position": 15.447
+            }
+          ]
+        },
+        {
+          "id": "edamame",
+          "name": "Edamame",
+          "value": 147,
+          "actual": 38.994,
+          "source": "https://fdc.nal.usda.gov/food-details/169282/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 5,
+              "y_px": 1297.5,
+              "position": 0.0
+            },
+            {
+              "record": "R002",
+              "rank": 5,
+              "y_px": 1297.5,
+              "position": 0.0
+            },
+            {
+              "record": "R003",
+              "rank": 5,
+              "y_px": 1327.5,
+              "position": 0.0
+            },
+            {
+              "record": "R004",
+              "rank": 5,
+              "y_px": 1064.5,
+              "position": 0.0
+            },
+            {
+              "record": "R005",
+              "rank": 5,
+              "y_px": 1208.5,
+              "position": 0.0
+            },
+            {
+              "record": "R006",
+              "rank": 5,
+              "y_px": 1208.5,
+              "position": 0.0
+            },
+            {
+              "record": "R007",
+              "rank": 5,
+              "y_px": 1208.5,
+              "position": 0.0
+            },
+            {
+              "record": "R008",
+              "rank": 5,
+              "y_px": 1208.5,
+              "position": 0.0
+            },
+            {
+              "record": "R009",
+              "rank": 5,
+              "y_px": 1208.5,
+              "position": 0.0
+            },
+            {
+              "record": "R010",
+              "rank": 5,
+              "y_px": 1208.5,
+              "position": 0.0
+            },
+            {
+              "record": "R011",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R012",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R013",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R014",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R015",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R016",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R017",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R018",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R019",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R020",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R021",
+              "rank": 5,
+              "y_px": 1118.5,
+              "position": 0.0
+            },
+            {
+              "record": "R022",
+              "rank": 5,
+              "y_px": 950.5,
+              "position": 0.0
+            },
+            {
+              "record": "R023",
+              "rank": 5,
+              "y_px": 950.5,
+              "position": 0.0
+            },
+            {
+              "record": "R024",
+              "rank": 5,
+              "y_px": 950.5,
+              "position": 0.0
+            },
+            {
+              "record": "R025",
+              "rank": 5,
+              "y_px": 950.5,
+              "position": 0.0
+            },
+            {
+              "record": "R026",
+              "rank": 5,
+              "y_px": 904.5,
+              "position": 0.0
+            },
+            {
+              "record": "R027",
+              "rank": 5,
+              "y_px": 904.5,
+              "position": 0.0
+            },
+            {
+              "record": "R028",
+              "rank": 5,
+              "y_px": 904.5,
+              "position": 0.0
+            },
+            {
+              "record": "R029",
+              "rank": 5,
+              "y_px": 904.5,
+              "position": 0.0
+            },
+            {
+              "record": "R030",
+              "rank": 5,
+              "y_px": 904.5,
+              "position": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Protein",
+      "metric": "Protein",
+      "unit": "g",
+      "foods": [
+        {
+          "id": "beef-ribeye",
+          "name": "Beef ribeye",
+          "value": 18.8,
+          "actual": 63.366,
+          "source": "https://fdc.nal.usda.gov/food-details/172156/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R002",
+              "rank": 2,
+              "y_px": 425.5,
+              "position": 92.358
+            },
+            {
+              "record": "R003",
+              "rank": 3,
+              "y_px": 660.5,
+              "position": 66.485
+            },
+            {
+              "record": "R004",
+              "rank": 3,
+              "y_px": 660.5,
+              "position": 52.941
+            },
+            {
+              "record": "R005",
+              "rank": 3,
+              "y_px": 517.5,
+              "position": 74.163
+            },
+            {
+              "record": "R006",
+              "rank": 4,
+              "y_px": 517.5,
+              "position": 74.163
+            },
+            {
+              "record": "R007",
+              "rank": 4,
+              "y_px": 517.5,
+              "position": 74.163
+            },
+            {
+              "record": "R008",
+              "rank": 3,
+              "y_px": 517.5,
+              "position": 74.163
+            },
+            {
+              "record": "R009",
+              "rank": 3,
+              "y_px": 517.5,
+              "position": 74.163
+            },
+            {
+              "record": "R010",
+              "rank": 3,
+              "y_px": 517.5,
+              "position": 74.163
+            },
+            {
+              "record": "R011",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R012",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R013",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R014",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R015",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R016",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R017",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R018",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R019",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R020",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R021",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R022",
+              "rank": 4,
+              "y_px": 705.5,
+              "position": 45.041
+            },
+            {
+              "record": "R023",
+              "rank": 3,
+              "y_px": 557.5,
+              "position": 69.106
+            },
+            {
+              "record": "R024",
+              "rank": 3,
+              "y_px": 557.5,
+              "position": 69.106
+            },
+            {
+              "record": "R025",
+              "rank": 3,
+              "y_px": 557.5,
+              "position": 69.106
+            },
+            {
+              "record": "R026",
+              "rank": 2,
+              "y_px": 412.5,
+              "position": 92.683
+            },
+            {
+              "record": "R027",
+              "rank": 3,
+              "y_px": 517.5,
+              "position": 74.163
+            },
+            {
+              "record": "R028",
+              "rank": 2,
+              "y_px": 441.5,
+              "position": 86.284
+            },
+            {
+              "record": "R029",
+              "rank": 2,
+              "y_px": 441.5,
+              "position": 86.284
+            },
+            {
+              "record": "R030",
+              "rank": 2,
+              "y_px": 441.5,
+              "position": 86.284
+            }
+          ]
+        },
+        {
+          "id": "chicken-breast",
+          "name": "Chicken breast",
+          "value": 22.5,
+          "actual": 100.0,
+          "source": "https://fdc.nal.usda.gov/food-details/171077/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 2,
+              "y_px": 422.5,
+              "position": 92.686
+            },
+            {
+              "record": "R002",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R003",
+              "rank": 1,
+              "y_px": 476.5,
+              "position": 100.0
+            },
+            {
+              "record": "R004",
+              "rank": 1,
+              "y_px": 476.5,
+              "position": 100.0
+            },
+            {
+              "record": "R005",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R006",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R007",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R008",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R009",
+              "rank": 2,
+              "y_px": 457.5,
+              "position": 83.732
+            },
+            {
+              "record": "R010",
+              "rank": 2,
+              "y_px": 457.5,
+              "position": 83.732
+            },
+            {
+              "record": "R011",
+              "rank": 2,
+              "y_px": 457.5,
+              "position": 83.732
+            },
+            {
+              "record": "R012",
+              "rank": 2,
+              "y_px": 460.5,
+              "position": 83.254
+            },
+            {
+              "record": "R013",
+              "rank": 2,
+              "y_px": 460.5,
+              "position": 83.254
+            },
+            {
+              "record": "R014",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R015",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R016",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R017",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R018",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R019",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R020",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R021",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R022",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R023",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R024",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R025",
+              "rank": 2,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R026",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 82.276
+            },
+            {
+              "record": "R027",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R028",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R029",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R030",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            }
+          ]
+        },
+        {
+          "id": "whole-egg",
+          "name": "Whole egg",
+          "value": 12.4,
+          "actual": 0.0,
+          "source": "https://fdc.nal.usda.gov/food-details/2707152/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 3,
+              "y_px": 489.5,
+              "position": 85.371
+            },
+            {
+              "record": "R002",
+              "rank": 3,
+              "y_px": 489.5,
+              "position": 85.371
+            },
+            {
+              "record": "R003",
+              "rank": 4,
+              "y_px": 729.5,
+              "position": 53.916
+            },
+            {
+              "record": "R004",
+              "rank": 5,
+              "y_px": 867.5,
+              "position": 0.0
+            },
+            {
+              "record": "R005",
+              "rank": 4,
+              "y_px": 623.5,
+              "position": 57.257
+            },
+            {
+              "record": "R006",
+              "rank": 2,
+              "y_px": 396.5,
+              "position": 93.461
+            },
+            {
+              "record": "R007",
+              "rank": 2,
+              "y_px": 396.5,
+              "position": 93.461
+            },
+            {
+              "record": "R008",
+              "rank": 4,
+              "y_px": 758.5,
+              "position": 35.726
+            },
+            {
+              "record": "R009",
+              "rank": 4,
+              "y_px": 758.5,
+              "position": 35.726
+            },
+            {
+              "record": "R010",
+              "rank": 4,
+              "y_px": 758.5,
+              "position": 35.726
+            },
+            {
+              "record": "R011",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 57.416
+            },
+            {
+              "record": "R012",
+              "rank": 4,
+              "y_px": 688.5,
+              "position": 46.89
+            },
+            {
+              "record": "R013",
+              "rank": 4,
+              "y_px": 688.5,
+              "position": 46.89
+            },
+            {
+              "record": "R014",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R015",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R016",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R017",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R018",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R019",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R020",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R021",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R022",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R023",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R024",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R025",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R026",
+              "rank": 1,
+              "y_px": 367.5,
+              "position": 100.0
+            },
+            {
+              "record": "R027",
+              "rank": 2,
+              "y_px": 445.5,
+              "position": 85.646
+            },
+            {
+              "record": "R028",
+              "rank": 3,
+              "y_px": 536.5,
+              "position": 71.132
+            },
+            {
+              "record": "R029",
+              "rank": 3,
+              "y_px": 536.5,
+              "position": 71.132
+            },
+            {
+              "record": "R030",
+              "rank": 3,
+              "y_px": 536.5,
+              "position": 71.132
+            }
+          ]
+        },
+        {
+          "id": "shrimp",
+          "name": "Shrimp",
+          "value": 20.1,
+          "actual": 76.238,
+          "source": "https://fdc.nal.usda.gov/food-details/175179/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 4,
+              "y_px": 590.5,
+              "position": 74.345
+            },
+            {
+              "record": "R002",
+              "rank": 4,
+              "y_px": 590.5,
+              "position": 74.345
+            },
+            {
+              "record": "R003",
+              "rank": 2,
+              "y_px": 590.5,
+              "position": 79.235
+            },
+            {
+              "record": "R004",
+              "rank": 2,
+              "y_px": 591.5,
+              "position": 70.588
+            },
+            {
+              "record": "R005",
+              "rank": 2,
+              "y_px": 426.5,
+              "position": 88.676
+            },
+            {
+              "record": "R006",
+              "rank": 3,
+              "y_px": 455.5,
+              "position": 84.051
+            },
+            {
+              "record": "R007",
+              "rank": 3,
+              "y_px": 455.5,
+              "position": 84.051
+            },
+            {
+              "record": "R008",
+              "rank": 2,
+              "y_px": 420.5,
+              "position": 89.633
+            },
+            {
+              "record": "R009",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R010",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R011",
+              "rank": 3,
+              "y_px": 545.5,
+              "position": 69.697
+            },
+            {
+              "record": "R012",
+              "rank": 3,
+              "y_px": 545.5,
+              "position": 69.697
+            },
+            {
+              "record": "R013",
+              "rank": 3,
+              "y_px": 545.5,
+              "position": 69.697
+            },
+            {
+              "record": "R014",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R015",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R016",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R017",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R018",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R019",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R020",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R021",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R022",
+              "rank": 3,
+              "y_px": 584.5,
+              "position": 64.715
+            },
+            {
+              "record": "R023",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 58.537
+            },
+            {
+              "record": "R024",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 58.537
+            },
+            {
+              "record": "R025",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 58.537
+            },
+            {
+              "record": "R026",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 58.537
+            },
+            {
+              "record": "R027",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 57.416
+            },
+            {
+              "record": "R028",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 57.416
+            },
+            {
+              "record": "R029",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 57.416
+            },
+            {
+              "record": "R030",
+              "rank": 4,
+              "y_px": 622.5,
+              "position": 57.416
+            }
+          ]
+        },
+        {
+          "id": "edamame",
+          "name": "Edamame",
+          "value": 13.0,
+          "actual": 5.941,
+          "source": "https://fdc.nal.usda.gov/food-details/169282/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 5,
+              "y_px": 1271.5,
+              "position": 0.0
+            },
+            {
+              "record": "R002",
+              "rank": 5,
+              "y_px": 1271.5,
+              "position": 0.0
+            },
+            {
+              "record": "R003",
+              "rank": 5,
+              "y_px": 1025.5,
+              "position": 0.0
+            },
+            {
+              "record": "R004",
+              "rank": 4,
+              "y_px": 748.5,
+              "position": 30.435
+            },
+            {
+              "record": "R005",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R006",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R007",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R008",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R009",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R010",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R011",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R012",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R013",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R014",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R015",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R016",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R017",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R018",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R019",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R020",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R021",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R022",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R023",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R024",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R025",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R026",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R027",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R028",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R029",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            },
+            {
+              "record": "R030",
+              "rank": 5,
+              "y_px": 982.5,
+              "position": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Vegetables",
+      "metric": "Calories",
+      "unit": "kcal",
+      "foods": [
+        {
+          "id": "broccoli",
+          "name": "Broccoli",
+          "value": 34.0,
+          "actual": 67.857,
+          "source": "https://fdc.nal.usda.gov/food-details/170379/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R002",
+              "rank": 4,
+              "y_px": 1175.5,
+              "position": 16.964
+            },
+            {
+              "record": "R003",
+              "rank": 3,
+              "y_px": 824.5,
+              "position": 52.591
+            },
+            {
+              "record": "R004",
+              "rank": 3,
+              "y_px": 687.5,
+              "position": 56.925
+            },
+            {
+              "record": "R005",
+              "rank": 3,
+              "y_px": 687.5,
+              "position": 47.288
+            },
+            {
+              "record": "R006",
+              "rank": 3,
+              "y_px": 687.5,
+              "position": 26.128
+            },
+            {
+              "record": "R007",
+              "rank": 3,
+              "y_px": 687.5,
+              "position": 26.128
+            },
+            {
+              "record": "R008",
+              "rank": 4,
+              "y_px": 687.5,
+              "position": 26.128
+            },
+            {
+              "record": "R009",
+              "rank": 2,
+              "y_px": 481.5,
+              "position": 75.059
+            },
+            {
+              "record": "R010",
+              "rank": 2,
+              "y_px": 481.5,
+              "position": 79.962
+            },
+            {
+              "record": "R011",
+              "rank": 3,
+              "y_px": 743.5,
+              "position": 48.607
+            },
+            {
+              "record": "R012",
+              "rank": 1,
+              "y_px": 515.5,
+              "position": 100.0
+            },
+            {
+              "record": "R013",
+              "rank": 1,
+              "y_px": 515.5,
+              "position": 100.0
+            },
+            {
+              "record": "R014",
+              "rank": 1,
+              "y_px": 515.5,
+              "position": 100.0
+            },
+            {
+              "record": "R015",
+              "rank": 1,
+              "y_px": 515.5,
+              "position": 100.0
+            },
+            {
+              "record": "R016",
+              "rank": 1,
+              "y_px": 515.5,
+              "position": 100.0
+            },
+            {
+              "record": "R017",
+              "rank": 1,
+              "y_px": 515.5,
+              "position": 100.0
+            },
+            {
+              "record": "R018",
+              "rank": 1,
+              "y_px": 515.5,
+              "position": 100.0
+            },
+            {
+              "record": "R019",
+              "rank": 3,
+              "y_px": 577.5,
+              "position": 58.209
+            },
+            {
+              "record": "R020",
+              "rank": 3,
+              "y_px": 577.5,
+              "position": 58.209
+            },
+            {
+              "record": "R021",
+              "rank": 5,
+              "y_px": 1029.5,
+              "position": 0.0
+            },
+            {
+              "record": "R022",
+              "rank": 5,
+              "y_px": 1029.5,
+              "position": 0.0
+            },
+            {
+              "record": "R023",
+              "rank": 5,
+              "y_px": 1029.5,
+              "position": 0.0
+            },
+            {
+              "record": "R024",
+              "rank": 5,
+              "y_px": 1029.5,
+              "position": 0.0
+            },
+            {
+              "record": "R025",
+              "rank": 5,
+              "y_px": 1029.5,
+              "position": 0.0
+            },
+            {
+              "record": "R026",
+              "rank": 5,
+              "y_px": 1029.5,
+              "position": 0.0
+            },
+            {
+              "record": "R027",
+              "rank": 5,
+              "y_px": 1029.5,
+              "position": 0.0
+            },
+            {
+              "record": "R028",
+              "rank": 3,
+              "y_px": 624.5,
+              "position": 52.023
+            },
+            {
+              "record": "R029",
+              "rank": 3,
+              "y_px": 624.5,
+              "position": 52.023
+            },
+            {
+              "record": "R030",
+              "rank": 3,
+              "y_px": 624.5,
+              "position": 52.023
+            }
+          ]
+        },
+        {
+          "id": "brussels-sprouts",
+          "name": "Brussels sprouts",
+          "value": 43.0,
+          "actual": 100.0,
+          "source": "https://fdc.nal.usda.gov/food-details/170383/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 2,
+              "y_px": 431.5,
+              "position": 92.181
+            },
+            {
+              "record": "R002",
+              "rank": 1,
+              "y_px": 431.5,
+              "position": 100.0
+            },
+            {
+              "record": "R003",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 88.1
+            },
+            {
+              "record": "R004",
+              "rank": 1,
+              "y_px": 376.5,
+              "position": 100.0
+            },
+            {
+              "record": "R005",
+              "rank": 1,
+              "y_px": 376.5,
+              "position": 100.0
+            },
+            {
+              "record": "R006",
+              "rank": 1,
+              "y_px": 376.5,
+              "position": 100.0
+            },
+            {
+              "record": "R007",
+              "rank": 1,
+              "y_px": 376.5,
+              "position": 100.0
+            },
+            {
+              "record": "R008",
+              "rank": 1,
+              "y_px": 376.5,
+              "position": 100.0
+            },
+            {
+              "record": "R009",
+              "rank": 1,
+              "y_px": 376.5,
+              "position": 100.0
+            },
+            {
+              "record": "R010",
+              "rank": 1,
+              "y_px": 376.5,
+              "position": 100.0
+            },
+            {
+              "record": "R011",
+              "rank": 2,
+              "y_px": 659.5,
+              "position": 74.613
+            },
+            {
+              "record": "R012",
+              "rank": 3,
+              "y_px": 659.5,
+              "position": 62.597
+            },
+            {
+              "record": "R013",
+              "rank": 3,
+              "y_px": 659.5,
+              "position": 62.597
+            },
+            {
+              "record": "R014",
+              "rank": 3,
+              "y_px": 659.5,
+              "position": 62.597
+            },
+            {
+              "record": "R015",
+              "rank": 3,
+              "y_px": 659.5,
+              "position": 62.597
+            },
+            {
+              "record": "R016",
+              "rank": 3,
+              "y_px": 659.5,
+              "position": 62.597
+            },
+            {
+              "record": "R017",
+              "rank": 3,
+              "y_px": 659.5,
+              "position": 51.351
+            },
+            {
+              "record": "R018",
+              "rank": 3,
+              "y_px": 659.5,
+              "position": 51.351
+            },
+            {
+              "record": "R019",
+              "rank": 2,
+              "y_px": 485.5,
+              "position": 81.095
+            },
+            {
+              "record": "R020",
+              "rank": 2,
+              "y_px": 485.5,
+              "position": 81.095
+            },
+            {
+              "record": "R021",
+              "rank": 2,
+              "y_px": 651.5,
+              "position": 72.832
+            },
+            {
+              "record": "R022",
+              "rank": 2,
+              "y_px": 651.5,
+              "position": 72.832
+            },
+            {
+              "record": "R023",
+              "rank": 2,
+              "y_px": 651.5,
+              "position": 72.832
+            },
+            {
+              "record": "R024",
+              "rank": 2,
+              "y_px": 651.5,
+              "position": 72.832
+            },
+            {
+              "record": "R025",
+              "rank": 2,
+              "y_px": 651.5,
+              "position": 72.832
+            },
+            {
+              "record": "R026",
+              "rank": 2,
+              "y_px": 651.5,
+              "position": 72.832
+            },
+            {
+              "record": "R027",
+              "rank": 2,
+              "y_px": 651.5,
+              "position": 72.832
+            },
+            {
+              "record": "R028",
+              "rank": 1,
+              "y_px": 375.5,
+              "position": 100.0
+            },
+            {
+              "record": "R029",
+              "rank": 1,
+              "y_px": 375.5,
+              "position": 100.0
+            },
+            {
+              "record": "R030",
+              "rank": 1,
+              "y_px": 375.5,
+              "position": 100.0
+            }
+          ]
+        },
+        {
+          "id": "zucchini",
+          "name": "Zucchini",
+          "value": 17.0,
+          "actual": 7.143,
+          "source": "https://fdc.nal.usda.gov/food-details/169291/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 3,
+              "y_px": 577.5,
+              "position": 77.16
+            },
+            {
+              "record": "R002",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 83.705
+            },
+            {
+              "record": "R003",
+              "rank": 1,
+              "y_px": 577.5,
+              "position": 100.0
+            },
+            {
+              "record": "R004",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 72.161
+            },
+            {
+              "record": "R005",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 65.932
+            },
+            {
+              "record": "R006",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 52.257
+            },
+            {
+              "record": "R007",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 52.257
+            },
+            {
+              "record": "R008",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 52.257
+            },
+            {
+              "record": "R009",
+              "rank": 3,
+              "y_px": 577.5,
+              "position": 52.257
+            },
+            {
+              "record": "R010",
+              "rank": 3,
+              "y_px": 577.5,
+              "position": 61.641
+            },
+            {
+              "record": "R011",
+              "rank": 1,
+              "y_px": 577.5,
+              "position": 100.0
+            },
+            {
+              "record": "R012",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 83.896
+            },
+            {
+              "record": "R013",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 83.896
+            },
+            {
+              "record": "R014",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 83.896
+            },
+            {
+              "record": "R015",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 83.896
+            },
+            {
+              "record": "R016",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 83.896
+            },
+            {
+              "record": "R017",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 79.054
+            },
+            {
+              "record": "R018",
+              "rank": 2,
+              "y_px": 577.5,
+              "position": 79.054
+            },
+            {
+              "record": "R019",
+              "rank": 1,
+              "y_px": 409.5,
+              "position": 100.0
+            },
+            {
+              "record": "R020",
+              "rank": 1,
+              "y_px": 409.5,
+              "position": 100.0
+            },
+            {
+              "record": "R021",
+              "rank": 1,
+              "y_px": 510.5,
+              "position": 100.0
+            },
+            {
+              "record": "R022",
+              "rank": 1,
+              "y_px": 510.5,
+              "position": 100.0
+            },
+            {
+              "record": "R023",
+              "rank": 1,
+              "y_px": 510.5,
+              "position": 100.0
+            },
+            {
+              "record": "R024",
+              "rank": 1,
+              "y_px": 510.5,
+              "position": 100.0
+            },
+            {
+              "record": "R025",
+              "rank": 1,
+              "y_px": 510.5,
+              "position": 100.0
+            },
+            {
+              "record": "R026",
+              "rank": 1,
+              "y_px": 510.5,
+              "position": 100.0
+            },
+            {
+              "record": "R027",
+              "rank": 1,
+              "y_px": 510.5,
+              "position": 100.0
+            },
+            {
+              "record": "R028",
+              "rank": 2,
+              "y_px": 510.5,
+              "position": 73.988
+            },
+            {
+              "record": "R029",
+              "rank": 2,
+              "y_px": 510.5,
+              "position": 73.988
+            },
+            {
+              "record": "R030",
+              "rank": 2,
+              "y_px": 510.5,
+              "position": 73.988
+            }
+          ]
+        },
+        {
+          "id": "cucumber",
+          "name": "Cucumber (with peel)",
+          "value": 15.0,
+          "actual": 0.0,
+          "source": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 4,
+              "y_px": 966.5,
+              "position": 37.14
+            },
+            {
+              "record": "R002",
+              "rank": 3,
+              "y_px": 966.5,
+              "position": 40.29
+            },
+            {
+              "record": "R003",
+              "rank": 4,
+              "y_px": 966.5,
+              "position": 25.336
+            },
+            {
+              "record": "R004",
+              "rank": 4,
+              "y_px": 966.5,
+              "position": 18.283
+            },
+            {
+              "record": "R005",
+              "rank": 5,
+              "y_px": 966.5,
+              "position": 0.0
+            },
+            {
+              "record": "R006",
+              "rank": 4,
+              "y_px": 739.5,
+              "position": 13.777
+            },
+            {
+              "record": "R007",
+              "rank": 4,
+              "y_px": 739.5,
+              "position": 13.777
+            },
+            {
+              "record": "R008",
+              "rank": 3,
+              "y_px": 624.5,
+              "position": 41.093
+            },
+            {
+              "record": "R009",
+              "rank": 4,
+              "y_px": 645.5,
+              "position": 36.105
+            },
+            {
+              "record": "R010",
+              "rank": 5,
+              "y_px": 900.5,
+              "position": 0.0
+            },
+            {
+              "record": "R011",
+              "rank": 5,
+              "y_px": 900.5,
+              "position": 0.0
+            },
+            {
+              "record": "R012",
+              "rank": 5,
+              "y_px": 900.5,
+              "position": 0.0
+            },
+            {
+              "record": "R013",
+              "rank": 5,
+              "y_px": 900.5,
+              "position": 0.0
+            },
+            {
+              "record": "R014",
+              "rank": 5,
+              "y_px": 900.5,
+              "position": 0.0
+            },
+            {
+              "record": "R015",
+              "rank": 5,
+              "y_px": 900.5,
+              "position": 0.0
+            },
+            {
+              "record": "R016",
+              "rank": 5,
+              "y_px": 900.5,
+              "position": 0.0
+            },
+            {
+              "record": "R017",
+              "rank": 4,
+              "y_px": 735.5,
+              "position": 25.676
+            },
+            {
+              "record": "R018",
+              "rank": 4,
+              "y_px": 735.5,
+              "position": 25.676
+            },
+            {
+              "record": "R019",
+              "rank": 4,
+              "y_px": 735.5,
+              "position": 18.905
+            },
+            {
+              "record": "R020",
+              "rank": 4,
+              "y_px": 735.5,
+              "position": 18.905
+            },
+            {
+              "record": "R021",
+              "rank": 4,
+              "y_px": 900.5,
+              "position": 24.855
+            },
+            {
+              "record": "R022",
+              "rank": 4,
+              "y_px": 900.5,
+              "position": 24.855
+            },
+            {
+              "record": "R023",
+              "rank": 4,
+              "y_px": 900.5,
+              "position": 24.855
+            },
+            {
+              "record": "R024",
+              "rank": 3,
+              "y_px": 737.5,
+              "position": 56.262
+            },
+            {
+              "record": "R025",
+              "rank": 3,
+              "y_px": 737.5,
+              "position": 56.262
+            },
+            {
+              "record": "R026",
+              "rank": 3,
+              "y_px": 737.5,
+              "position": 56.262
+            },
+            {
+              "record": "R027",
+              "rank": 3,
+              "y_px": 737.5,
+              "position": 56.262
+            },
+            {
+              "record": "R028",
+              "rank": 4,
+              "y_px": 737.5,
+              "position": 30.25
+            },
+            {
+              "record": "R029",
+              "rank": 4,
+              "y_px": 737.5,
+              "position": 30.25
+            },
+            {
+              "record": "R030",
+              "rank": 4,
+              "y_px": 737.5,
+              "position": 30.25
+            }
+          ]
+        },
+        {
+          "id": "kale",
+          "name": "Kale",
+          "value": 35.0,
+          "actual": 71.429,
+          "source": "https://fdc.nal.usda.gov/food-details/323505/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 5,
+              "y_px": 1327.5,
+              "position": 0.0
+            },
+            {
+              "record": "R002",
+              "rank": 5,
+              "y_px": 1327.5,
+              "position": 0.0
+            },
+            {
+              "record": "R003",
+              "rank": 5,
+              "y_px": 1098.5,
+              "position": 0.0
+            },
+            {
+              "record": "R004",
+              "rank": 5,
+              "y_px": 1098.5,
+              "position": 0.0
+            },
+            {
+              "record": "R005",
+              "rank": 4,
+              "y_px": 797.5,
+              "position": 28.644
+            },
+            {
+              "record": "R006",
+              "rank": 5,
+              "y_px": 797.5,
+              "position": 0.0
+            },
+            {
+              "record": "R007",
+              "rank": 5,
+              "y_px": 797.5,
+              "position": 0.0
+            },
+            {
+              "record": "R008",
+              "rank": 5,
+              "y_px": 797.5,
+              "position": 0.0
+            },
+            {
+              "record": "R009",
+              "rank": 5,
+              "y_px": 797.5,
+              "position": 0.0
+            },
+            {
+              "record": "R010",
+              "rank": 4,
+              "y_px": 797.5,
+              "position": 19.656
+            },
+            {
+              "record": "R011",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 27.554
+            },
+            {
+              "record": "R012",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 23.117
+            },
+            {
+              "record": "R013",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 23.117
+            },
+            {
+              "record": "R014",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 23.117
+            },
+            {
+              "record": "R015",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 23.117
+            },
+            {
+              "record": "R016",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 23.117
+            },
+            {
+              "record": "R017",
+              "rank": 5,
+              "y_px": 811.5,
+              "position": 0.0
+            },
+            {
+              "record": "R018",
+              "rank": 5,
+              "y_px": 811.5,
+              "position": 0.0
+            },
+            {
+              "record": "R019",
+              "rank": 5,
+              "y_px": 811.5,
+              "position": 0.0
+            },
+            {
+              "record": "R020",
+              "rank": 5,
+              "y_px": 811.5,
+              "position": 0.0
+            },
+            {
+              "record": "R021",
+              "rank": 3,
+              "y_px": 811.5,
+              "position": 42.004
+            },
+            {
+              "record": "R022",
+              "rank": 3,
+              "y_px": 811.5,
+              "position": 42.004
+            },
+            {
+              "record": "R023",
+              "rank": 3,
+              "y_px": 811.5,
+              "position": 42.004
+            },
+            {
+              "record": "R024",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 42.004
+            },
+            {
+              "record": "R025",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 42.004
+            },
+            {
+              "record": "R026",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 42.004
+            },
+            {
+              "record": "R027",
+              "rank": 4,
+              "y_px": 811.5,
+              "position": 42.004
+            },
+            {
+              "record": "R028",
+              "rank": 5,
+              "y_px": 894.5,
+              "position": 0.0
+            },
+            {
+              "record": "R029",
+              "rank": 5,
+              "y_px": 894.5,
+              "position": 0.0
+            },
+            {
+              "record": "R030",
+              "rank": 5,
+              "y_px": 894.5,
+              "position": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Vegetables",
+      "metric": "Fiber",
+      "unit": "g",
+      "foods": [
+        {
+          "id": "kale",
+          "name": "Kale",
+          "value": 4.1,
+          "actual": 100.0,
+          "source": "https://fdc.nal.usda.gov/food-details/323505/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R002",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R003",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 85.308
+            },
+            {
+              "record": "R004",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 85.308
+            },
+            {
+              "record": "R005",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 83.243
+            },
+            {
+              "record": "R006",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R007",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R008",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R009",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R010",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R011",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R012",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R013",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R014",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R015",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R016",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R017",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R018",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R019",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R020",
+              "rank": 1,
+              "y_px": 448.5,
+              "position": 100.0
+            },
+            {
+              "record": "R021",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 73.043
+            },
+            {
+              "record": "R022",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 73.043
+            },
+            {
+              "record": "R023",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 73.043
+            },
+            {
+              "record": "R024",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 73.043
+            },
+            {
+              "record": "R025",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 73.043
+            },
+            {
+              "record": "R026",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 73.043
+            },
+            {
+              "record": "R027",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 73.043
+            },
+            {
+              "record": "R028",
+              "rank": 2,
+              "y_px": 448.5,
+              "position": 73.043
+            },
+            {
+              "record": "R029",
+              "rank": 2,
+              "y_px": 443.5,
+              "position": 79.196
+            },
+            {
+              "record": "R030",
+              "rank": 2,
+              "y_px": 443.5,
+              "position": 79.196
+            }
+          ]
+        },
+        {
+          "id": "broccoli",
+          "name": "Broccoli",
+          "value": 2.6,
+          "actual": 58.333,
+          "source": "https://fdc.nal.usda.gov/food-details/170379/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 2,
+              "y_px": 446.5,
+              "position": 90.119
+            },
+            {
+              "record": "R002",
+              "rank": 2,
+              "y_px": 521.5,
+              "position": 73.776
+            },
+            {
+              "record": "R003",
+              "rank": 3,
+              "y_px": 521.5,
+              "position": 73.776
+            },
+            {
+              "record": "R004",
+              "rank": 3,
+              "y_px": 797.5,
+              "position": 30.174
+            },
+            {
+              "record": "R005",
+              "rank": 4,
+              "y_px": 656.5,
+              "position": 45.766
+            },
+            {
+              "record": "R006",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 70.238
+            },
+            {
+              "record": "R007",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 70.238
+            },
+            {
+              "record": "R008",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 70.238
+            },
+            {
+              "record": "R009",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 70.238
+            },
+            {
+              "record": "R010",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 70.238
+            },
+            {
+              "record": "R011",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.941
+            },
+            {
+              "record": "R012",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.941
+            },
+            {
+              "record": "R013",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.941
+            },
+            {
+              "record": "R014",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.941
+            },
+            {
+              "record": "R015",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.941
+            },
+            {
+              "record": "R016",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.941
+            },
+            {
+              "record": "R017",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.204
+            },
+            {
+              "record": "R018",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.204
+            },
+            {
+              "record": "R019",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.204
+            },
+            {
+              "record": "R020",
+              "rank": 2,
+              "y_px": 523.5,
+              "position": 77.204
+            },
+            {
+              "record": "R021",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 51.304
+            },
+            {
+              "record": "R022",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 51.304
+            },
+            {
+              "record": "R023",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 51.304
+            },
+            {
+              "record": "R024",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 51.304
+            },
+            {
+              "record": "R025",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 51.304
+            },
+            {
+              "record": "R026",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 51.304
+            },
+            {
+              "record": "R027",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 51.304
+            },
+            {
+              "record": "R028",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 51.304
+            },
+            {
+              "record": "R029",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 60.284
+            },
+            {
+              "record": "R030",
+              "rank": 3,
+              "y_px": 523.5,
+              "position": 60.284
+            }
+          ]
+        },
+        {
+          "id": "cucumber",
+          "name": "Cucumber (with peel)",
+          "value": 0.5,
+          "actual": 0.0,
+          "source": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 3,
+              "y_px": 872.5,
+              "position": 43.865
+            },
+            {
+              "record": "R002",
+              "rank": 3,
+              "y_px": 600.5,
+              "position": 61.295
+            },
+            {
+              "record": "R003",
+              "rank": 4,
+              "y_px": 910.5,
+              "position": 12.322
+            },
+            {
+              "record": "R004",
+              "rank": 4,
+              "y_px": 910.5,
+              "position": 12.322
+            },
+            {
+              "record": "R005",
+              "rank": 5,
+              "y_px": 910.5,
+              "position": 0.0
+            },
+            {
+              "record": "R006",
+              "rank": 4,
+              "y_px": 616.5,
+              "position": 33.333
+            },
+            {
+              "record": "R007",
+              "rank": 4,
+              "y_px": 616.5,
+              "position": 33.333
+            },
+            {
+              "record": "R008",
+              "rank": 4,
+              "y_px": 616.5,
+              "position": 33.333
+            },
+            {
+              "record": "R009",
+              "rank": 4,
+              "y_px": 616.5,
+              "position": 33.333
+            },
+            {
+              "record": "R010",
+              "rank": 4,
+              "y_px": 616.5,
+              "position": 33.333
+            },
+            {
+              "record": "R011",
+              "rank": 3,
+              "y_px": 616.5,
+              "position": 50.588
+            },
+            {
+              "record": "R012",
+              "rank": 3,
+              "y_px": 616.5,
+              "position": 50.588
+            },
+            {
+              "record": "R013",
+              "rank": 3,
+              "y_px": 616.5,
+              "position": 50.588
+            },
+            {
+              "record": "R014",
+              "rank": 3,
+              "y_px": 616.5,
+              "position": 50.588
+            },
+            {
+              "record": "R015",
+              "rank": 3,
+              "y_px": 616.5,
+              "position": 50.588
+            },
+            {
+              "record": "R016",
+              "rank": 3,
+              "y_px": 616.5,
+              "position": 50.588
+            },
+            {
+              "record": "R017",
+              "rank": 5,
+              "y_px": 777.5,
+              "position": 0.0
+            },
+            {
+              "record": "R018",
+              "rank": 5,
+              "y_px": 777.5,
+              "position": 0.0
+            },
+            {
+              "record": "R019",
+              "rank": 5,
+              "y_px": 777.5,
+              "position": 0.0
+            },
+            {
+              "record": "R020",
+              "rank": 5,
+              "y_px": 777.5,
+              "position": 0.0
+            },
+            {
+              "record": "R021",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R022",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R023",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R024",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R025",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R026",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R027",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R028",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R029",
+              "rank": 5,
+              "y_px": 778.5,
+              "position": 0.0
+            },
+            {
+              "record": "R030",
+              "rank": 5,
+              "y_px": 778.5,
+              "position": 0.0
+            }
+          ]
+        },
+        {
+          "id": "zucchini",
+          "name": "Zucchini",
+          "value": 1.0,
+          "actual": 13.889,
+          "source": "https://fdc.nal.usda.gov/food-details/169291/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 4,
+              "y_px": 1176.5,
+              "position": 10.858
+            },
+            {
+              "record": "R002",
+              "rank": 5,
+              "y_px": 988.5,
+              "position": 0.0
+            },
+            {
+              "record": "R003",
+              "rank": 5,
+              "y_px": 988.5,
+              "position": 0.0
+            },
+            {
+              "record": "R004",
+              "rank": 5,
+              "y_px": 988.5,
+              "position": 0.0
+            },
+            {
+              "record": "R005",
+              "rank": 3,
+              "y_px": 575.5,
+              "position": 60.36
+            },
+            {
+              "record": "R006",
+              "rank": 3,
+              "y_px": 575.5,
+              "position": 49.603
+            },
+            {
+              "record": "R007",
+              "rank": 3,
+              "y_px": 575.5,
+              "position": 49.603
+            },
+            {
+              "record": "R008",
+              "rank": 3,
+              "y_px": 575.5,
+              "position": 49.603
+            },
+            {
+              "record": "R009",
+              "rank": 3,
+              "y_px": 575.5,
+              "position": 49.603
+            },
+            {
+              "record": "R010",
+              "rank": 3,
+              "y_px": 575.5,
+              "position": 49.603
+            },
+            {
+              "record": "R011",
+              "rank": 5,
+              "y_px": 788.5,
+              "position": 0.0
+            },
+            {
+              "record": "R012",
+              "rank": 5,
+              "y_px": 788.5,
+              "position": 0.0
+            },
+            {
+              "record": "R013",
+              "rank": 5,
+              "y_px": 788.5,
+              "position": 0.0
+            },
+            {
+              "record": "R014",
+              "rank": 5,
+              "y_px": 788.5,
+              "position": 0.0
+            },
+            {
+              "record": "R015",
+              "rank": 5,
+              "y_px": 788.5,
+              "position": 0.0
+            },
+            {
+              "record": "R016",
+              "rank": 5,
+              "y_px": 788.5,
+              "position": 0.0
+            },
+            {
+              "record": "R017",
+              "rank": 3,
+              "y_px": 544.5,
+              "position": 70.821
+            },
+            {
+              "record": "R018",
+              "rank": 3,
+              "y_px": 544.5,
+              "position": 70.821
+            },
+            {
+              "record": "R019",
+              "rank": 3,
+              "y_px": 544.5,
+              "position": 70.821
+            },
+            {
+              "record": "R020",
+              "rank": 3,
+              "y_px": 544.5,
+              "position": 70.821
+            },
+            {
+              "record": "R021",
+              "rank": 4,
+              "y_px": 619.5,
+              "position": 23.478
+            },
+            {
+              "record": "R022",
+              "rank": 4,
+              "y_px": 619.5,
+              "position": 23.478
+            },
+            {
+              "record": "R023",
+              "rank": 4,
+              "y_px": 619.5,
+              "position": 23.478
+            },
+            {
+              "record": "R024",
+              "rank": 4,
+              "y_px": 619.5,
+              "position": 23.478
+            },
+            {
+              "record": "R025",
+              "rank": 4,
+              "y_px": 619.5,
+              "position": 23.478
+            },
+            {
+              "record": "R026",
+              "rank": 4,
+              "y_px": 619.5,
+              "position": 23.478
+            },
+            {
+              "record": "R027",
+              "rank": 4,
+              "y_px": 619.5,
+              "position": 23.478
+            },
+            {
+              "record": "R028",
+              "rank": 4,
+              "y_px": 619.5,
+              "position": 23.478
+            },
+            {
+              "record": "R029",
+              "rank": 4,
+              "y_px": 671.5,
+              "position": 25.296
+            },
+            {
+              "record": "R030",
+              "rank": 4,
+              "y_px": 671.5,
+              "position": 25.296
+            }
+          ]
+        },
+        {
+          "id": "brussels-sprouts",
+          "name": "Brussels sprouts",
+          "value": 3.8,
+          "actual": 91.667,
+          "source": "https://fdc.nal.usda.gov/food-details/170383/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 5,
+              "y_px": 1276.5,
+              "position": 0.0
+            },
+            {
+              "record": "R002",
+              "rank": 4,
+              "y_px": 707.5,
+              "position": 44.392
+            },
+            {
+              "record": "R003",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R004",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R005",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R006",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R007",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R008",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R009",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R010",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R011",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 25.882
+            },
+            {
+              "record": "R012",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 25.882
+            },
+            {
+              "record": "R013",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 25.882
+            },
+            {
+              "record": "R014",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 25.882
+            },
+            {
+              "record": "R015",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 25.882
+            },
+            {
+              "record": "R016",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 25.882
+            },
+            {
+              "record": "R017",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 23.404
+            },
+            {
+              "record": "R018",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 23.404
+            },
+            {
+              "record": "R019",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 23.404
+            },
+            {
+              "record": "R020",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 23.404
+            },
+            {
+              "record": "R021",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R022",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R023",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R024",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R025",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R026",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R027",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R028",
+              "rank": 5,
+              "y_px": 700.5,
+              "position": 0.0
+            },
+            {
+              "record": "R029",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R030",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Staples",
+      "metric": "Calories",
+      "unit": "kcal",
+      "foods": [
+        {
+          "id": "white-rice",
+          "name": "White rice",
+          "value": 365,
+          "actual": 95.222,
+          "source": "https://fdc.nal.usda.gov/food-details/169756/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R002",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R003",
+              "rank": 2,
+              "y_px": 419.5,
+              "position": 86.555
+            },
+            {
+              "record": "R004",
+              "rank": 2,
+              "y_px": 419.5,
+              "position": 86.555
+            },
+            {
+              "record": "R005",
+              "rank": 3,
+              "y_px": 560.5,
+              "position": 56.933
+            },
+            {
+              "record": "R006",
+              "rank": 3,
+              "y_px": 560.5,
+              "position": 65.459
+            },
+            {
+              "record": "R007",
+              "rank": 3,
+              "y_px": 560.5,
+              "position": 65.459
+            },
+            {
+              "record": "R008",
+              "rank": 3,
+              "y_px": 560.5,
+              "position": 65.459
+            },
+            {
+              "record": "R009",
+              "rank": 3,
+              "y_px": 560.5,
+              "position": 65.459
+            },
+            {
+              "record": "R010",
+              "rank": 3,
+              "y_px": 560.5,
+              "position": 65.459
+            },
+            {
+              "record": "R011",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R012",
+              "rank": 2,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R013",
+              "rank": 2,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R014",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R015",
+              "rank": 2,
+              "y_px": 421.5,
+              "position": 82.447
+            },
+            {
+              "record": "R016",
+              "rank": 2,
+              "y_px": 421.5,
+              "position": 82.447
+            },
+            {
+              "record": "R017",
+              "rank": 2,
+              "y_px": 421.5,
+              "position": 82.447
+            },
+            {
+              "record": "R018",
+              "rank": 2,
+              "y_px": 421.5,
+              "position": 82.447
+            },
+            {
+              "record": "R019",
+              "rank": 2,
+              "y_px": 421.5,
+              "position": 82.447
+            },
+            {
+              "record": "R020",
+              "rank": 2,
+              "y_px": 421.5,
+              "position": 82.447
+            },
+            {
+              "record": "R021",
+              "rank": 2,
+              "y_px": 421.5,
+              "position": 82.447
+            },
+            {
+              "record": "R022",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 81.915
+            },
+            {
+              "record": "R023",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 81.915
+            },
+            {
+              "record": "R024",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 81.915
+            },
+            {
+              "record": "R025",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 86.948
+            },
+            {
+              "record": "R026",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 84.112
+            },
+            {
+              "record": "R027",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 84.112
+            },
+            {
+              "record": "R028",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 84.112
+            },
+            {
+              "record": "R029",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 84.112
+            },
+            {
+              "record": "R030",
+              "rank": 2,
+              "y_px": 423.5,
+              "position": 84.112
+            }
+          ]
+        },
+        {
+          "id": "sweet-potato",
+          "name": "Sweet potato",
+          "value": 86.0,
+          "actual": 0.0,
+          "source": "https://fdc.nal.usda.gov/food-details/168482/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 2,
+              "y_px": 480.5,
+              "position": 84.756
+            },
+            {
+              "record": "R002",
+              "rank": 2,
+              "y_px": 480.5,
+              "position": 81.778
+            },
+            {
+              "record": "R003",
+              "rank": 5,
+              "y_px": 831.5,
+              "position": 0.0
+            },
+            {
+              "record": "R004",
+              "rank": 5,
+              "y_px": 831.5,
+              "position": 0.0
+            },
+            {
+              "record": "R005",
+              "rank": 5,
+              "y_px": 831.5,
+              "position": 0.0
+            },
+            {
+              "record": "R006",
+              "rank": 5,
+              "y_px": 831.5,
+              "position": 0.0
+            },
+            {
+              "record": "R007",
+              "rank": 5,
+              "y_px": 831.5,
+              "position": 0.0
+            },
+            {
+              "record": "R008",
+              "rank": 5,
+              "y_px": 831.5,
+              "position": 0.0
+            },
+            {
+              "record": "R009",
+              "rank": 5,
+              "y_px": 831.5,
+              "position": 0.0
+            },
+            {
+              "record": "R010",
+              "rank": 5,
+              "y_px": 831.5,
+              "position": 0.0
+            },
+            {
+              "record": "R011",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R012",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R013",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R014",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R015",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R016",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R017",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R018",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R019",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R020",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R021",
+              "rank": 3,
+              "y_px": 476.5,
+              "position": 67.819
+            },
+            {
+              "record": "R022",
+              "rank": 3,
+              "y_px": 489.5,
+              "position": 64.362
+            },
+            {
+              "record": "R023",
+              "rank": 3,
+              "y_px": 489.5,
+              "position": 64.362
+            },
+            {
+              "record": "R024",
+              "rank": 3,
+              "y_px": 489.5,
+              "position": 64.362
+            },
+            {
+              "record": "R025",
+              "rank": 4,
+              "y_px": 810.5,
+              "position": 12.668
+            },
+            {
+              "record": "R026",
+              "rank": 4,
+              "y_px": 671.5,
+              "position": 26.168
+            },
+            {
+              "record": "R027",
+              "rank": 4,
+              "y_px": 671.5,
+              "position": 26.168
+            },
+            {
+              "record": "R028",
+              "rank": 4,
+              "y_px": 671.5,
+              "position": 26.168
+            },
+            {
+              "record": "R029",
+              "rank": 3,
+              "y_px": 495.5,
+              "position": 67.29
+            },
+            {
+              "record": "R030",
+              "rank": 3,
+              "y_px": 495.5,
+              "position": 67.29
+            }
+          ]
+        },
+        {
+          "id": "whole-wheat-bread",
+          "name": "Whole-wheat bread",
+          "value": 254,
+          "actual": 57.338,
+          "source": "https://fdc.nal.usda.gov/food-details/2707709/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 3,
+              "y_px": 582.5,
+              "position": 72.317
+            },
+            {
+              "record": "R002",
+              "rank": 3,
+              "y_px": 582.5,
+              "position": 66.91
+            },
+            {
+              "record": "R003",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R004",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R005",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R006",
+              "rank": 2,
+              "y_px": 486.5,
+              "position": 83.333
+            },
+            {
+              "record": "R007",
+              "rank": 2,
+              "y_px": 486.5,
+              "position": 83.333
+            },
+            {
+              "record": "R008",
+              "rank": 2,
+              "y_px": 486.5,
+              "position": 83.333
+            },
+            {
+              "record": "R009",
+              "rank": 2,
+              "y_px": 486.5,
+              "position": 83.333
+            },
+            {
+              "record": "R010",
+              "rank": 2,
+              "y_px": 486.5,
+              "position": 83.333
+            },
+            {
+              "record": "R011",
+              "rank": 4,
+              "y_px": 556.5,
+              "position": 46.543
+            },
+            {
+              "record": "R012",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R013",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R014",
+              "rank": 2,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R015",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R016",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R017",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R018",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R019",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R020",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R021",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R022",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R023",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R024",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R025",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R026",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R027",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R028",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R029",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R030",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            }
+          ]
+        },
+        {
+          "id": "rolled-oats",
+          "name": "Rolled oats",
+          "value": 379,
+          "actual": 100.0,
+          "source": "https://fdc.nal.usda.gov/food-details/173904/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 4,
+              "y_px": 931.5,
+              "position": 29.756
+            },
+            {
+              "record": "R002",
+              "rank": 5,
+              "y_px": 1041.5,
+              "position": 0.0
+            },
+            {
+              "record": "R003",
+              "rank": 3,
+              "y_px": 648.5,
+              "position": 38.445
+            },
+            {
+              "record": "R004",
+              "rank": 3,
+              "y_px": 485.5,
+              "position": 72.689
+            },
+            {
+              "record": "R005",
+              "rank": 2,
+              "y_px": 485.5,
+              "position": 72.689
+            },
+            {
+              "record": "R006",
+              "rank": 1,
+              "y_px": 417.5,
+              "position": 100.0
+            },
+            {
+              "record": "R007",
+              "rank": 1,
+              "y_px": 417.5,
+              "position": 100.0
+            },
+            {
+              "record": "R008",
+              "rank": 1,
+              "y_px": 417.5,
+              "position": 100.0
+            },
+            {
+              "record": "R009",
+              "rank": 1,
+              "y_px": 417.5,
+              "position": 100.0
+            },
+            {
+              "record": "R010",
+              "rank": 1,
+              "y_px": 417.5,
+              "position": 100.0
+            },
+            {
+              "record": "R011",
+              "rank": 2,
+              "y_px": 417.5,
+              "position": 83.511
+            },
+            {
+              "record": "R012",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R013",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R014",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R015",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R016",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R017",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R018",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R019",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R020",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R021",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R022",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R023",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R024",
+              "rank": 4,
+              "y_px": 571.5,
+              "position": 42.553
+            },
+            {
+              "record": "R025",
+              "rank": 5,
+              "y_px": 876.5,
+              "position": 0.0
+            },
+            {
+              "record": "R026",
+              "rank": 5,
+              "y_px": 783.5,
+              "position": 0.0
+            },
+            {
+              "record": "R027",
+              "rank": 5,
+              "y_px": 783.5,
+              "position": 0.0
+            },
+            {
+              "record": "R028",
+              "rank": 5,
+              "y_px": 783.5,
+              "position": 0.0
+            },
+            {
+              "record": "R029",
+              "rank": 5,
+              "y_px": 783.5,
+              "position": 0.0
+            },
+            {
+              "record": "R030",
+              "rank": 5,
+              "y_px": 783.5,
+              "position": 0.0
+            }
+          ]
+        },
+        {
+          "id": "taro",
+          "name": "Taro",
+          "value": 112,
+          "actual": 8.874,
+          "source": "https://fdc.nal.usda.gov/food-details/169308/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 5,
+              "y_px": 1175.5,
+              "position": 0.0
+            },
+            {
+              "record": "R002",
+              "rank": 4,
+              "y_px": 927.5,
+              "position": 16.618
+            },
+            {
+              "record": "R003",
+              "rank": 4,
+              "y_px": 731.5,
+              "position": 21.008
+            },
+            {
+              "record": "R004",
+              "rank": 4,
+              "y_px": 731.5,
+              "position": 21.008
+            },
+            {
+              "record": "R005",
+              "rank": 4,
+              "y_px": 731.5,
+              "position": 21.008
+            },
+            {
+              "record": "R006",
+              "rank": 4,
+              "y_px": 731.5,
+              "position": 24.155
+            },
+            {
+              "record": "R007",
+              "rank": 4,
+              "y_px": 731.5,
+              "position": 24.155
+            },
+            {
+              "record": "R008",
+              "rank": 4,
+              "y_px": 731.5,
+              "position": 24.155
+            },
+            {
+              "record": "R009",
+              "rank": 4,
+              "y_px": 731.5,
+              "position": 24.155
+            },
+            {
+              "record": "R010",
+              "rank": 4,
+              "y_px": 731.5,
+              "position": 24.155
+            },
+            {
+              "record": "R011",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R012",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R013",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R014",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R015",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R016",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R017",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R018",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R019",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R020",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R021",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R022",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R023",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R024",
+              "rank": 5,
+              "y_px": 731.5,
+              "position": 0.0
+            },
+            {
+              "record": "R025",
+              "rank": 3,
+              "y_px": 731.5,
+              "position": 27.831
+            },
+            {
+              "record": "R026",
+              "rank": 3,
+              "y_px": 528.5,
+              "position": 59.579
+            },
+            {
+              "record": "R027",
+              "rank": 3,
+              "y_px": 528.5,
+              "position": 59.579
+            },
+            {
+              "record": "R028",
+              "rank": 3,
+              "y_px": 528.5,
+              "position": 59.579
+            },
+            {
+              "record": "R029",
+              "rank": 4,
+              "y_px": 675.5,
+              "position": 25.234
+            },
+            {
+              "record": "R030",
+              "rank": 4,
+              "y_px": 675.5,
+              "position": 25.234
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Staples",
+      "metric": "Fiber",
+      "unit": "g",
+      "foods": [
+        {
+          "id": "rolled-oats",
+          "name": "Rolled oats",
+          "value": 10.1,
+          "actual": 100.0,
+          "source": "https://fdc.nal.usda.gov/food-details/173904/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R002",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R003",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R004",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R005",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R006",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R007",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R008",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R009",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R010",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R011",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R012",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R013",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R014",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R015",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R016",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R017",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R018",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R019",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R020",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R021",
+              "rank": 1,
+              "y_px": 355.5,
+              "position": 100.0
+            },
+            {
+              "record": "R022",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            },
+            {
+              "record": "R023",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            },
+            {
+              "record": "R024",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            },
+            {
+              "record": "R025",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            },
+            {
+              "record": "R026",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            },
+            {
+              "record": "R027",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            },
+            {
+              "record": "R028",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            },
+            {
+              "record": "R029",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            },
+            {
+              "record": "R030",
+              "rank": 1,
+              "y_px": 469.5,
+              "position": 100.0
+            }
+          ]
+        },
+        {
+          "id": "taro",
+          "name": "Taro",
+          "value": 4.1,
+          "actual": 31.818,
+          "source": "https://fdc.nal.usda.gov/food-details/169308/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 91.872
+            },
+            {
+              "record": "R002",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 91.872
+            },
+            {
+              "record": "R003",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 89.295
+            },
+            {
+              "record": "R004",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 88.584
+            },
+            {
+              "record": "R005",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 88.584
+            },
+            {
+              "record": "R006",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 88.584
+            },
+            {
+              "record": "R007",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 88.584
+            },
+            {
+              "record": "R008",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 88.584
+            },
+            {
+              "record": "R009",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 88.584
+            },
+            {
+              "record": "R010",
+              "rank": 2,
+              "y_px": 434.5,
+              "position": 88.584
+            },
+            {
+              "record": "R011",
+              "rank": 2,
+              "y_px": 428.5,
+              "position": 85.223
+            },
+            {
+              "record": "R012",
+              "rank": 2,
+              "y_px": 428.5,
+              "position": 85.223
+            },
+            {
+              "record": "R013",
+              "rank": 2,
+              "y_px": 428.5,
+              "position": 85.223
+            },
+            {
+              "record": "R014",
+              "rank": 2,
+              "y_px": 428.5,
+              "position": 85.223
+            },
+            {
+              "record": "R015",
+              "rank": 2,
+              "y_px": 428.5,
+              "position": 85.223
+            },
+            {
+              "record": "R016",
+              "rank": 4,
+              "y_px": 684.5,
+              "position": 33.401
+            },
+            {
+              "record": "R017",
+              "rank": 4,
+              "y_px": 684.5,
+              "position": 33.401
+            },
+            {
+              "record": "R018",
+              "rank": 4,
+              "y_px": 684.5,
+              "position": 33.401
+            },
+            {
+              "record": "R019",
+              "rank": 4,
+              "y_px": 684.5,
+              "position": 33.401
+            },
+            {
+              "record": "R020",
+              "rank": 4,
+              "y_px": 684.5,
+              "position": 33.401
+            },
+            {
+              "record": "R021",
+              "rank": 4,
+              "y_px": 684.5,
+              "position": 33.401
+            },
+            {
+              "record": "R022",
+              "rank": 3,
+              "y_px": 684.5,
+              "position": 43.421
+            },
+            {
+              "record": "R023",
+              "rank": 3,
+              "y_px": 684.5,
+              "position": 43.421
+            },
+            {
+              "record": "R024",
+              "rank": 3,
+              "y_px": 684.5,
+              "position": 43.421
+            },
+            {
+              "record": "R025",
+              "rank": 3,
+              "y_px": 684.5,
+              "position": 43.421
+            },
+            {
+              "record": "R026",
+              "rank": 3,
+              "y_px": 684.5,
+              "position": 43.421
+            },
+            {
+              "record": "R027",
+              "rank": 3,
+              "y_px": 684.5,
+              "position": 43.421
+            },
+            {
+              "record": "R028",
+              "rank": 3,
+              "y_px": 684.5,
+              "position": 43.421
+            },
+            {
+              "record": "R029",
+              "rank": 3,
+              "y_px": 684.5,
+              "position": 43.421
+            },
+            {
+              "record": "R030",
+              "rank": 4,
+              "y_px": 684.5,
+              "position": 43.421
+            }
+          ]
+        },
+        {
+          "id": "sweet-potato",
+          "name": "Sweet potato",
+          "value": 3.0,
+          "actual": 19.318,
+          "source": "https://fdc.nal.usda.gov/food-details/168482/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 3,
+              "y_px": 503.5,
+              "position": 84.774
+            },
+            {
+              "record": "R002",
+              "rank": 3,
+              "y_px": 503.5,
+              "position": 84.774
+            },
+            {
+              "record": "R003",
+              "rank": 4,
+              "y_px": 968.5,
+              "position": 16.938
+            },
+            {
+              "record": "R004",
+              "rank": 4,
+              "y_px": 968.5,
+              "position": 11.416
+            },
+            {
+              "record": "R005",
+              "rank": 3,
+              "y_px": 754.5,
+              "position": 42.341
+            },
+            {
+              "record": "R006",
+              "rank": 4,
+              "y_px": 754.5,
+              "position": 42.341
+            },
+            {
+              "record": "R007",
+              "rank": 4,
+              "y_px": 754.5,
+              "position": 42.341
+            },
+            {
+              "record": "R008",
+              "rank": 4,
+              "y_px": 754.5,
+              "position": 42.341
+            },
+            {
+              "record": "R009",
+              "rank": 4,
+              "y_px": 754.5,
+              "position": 42.341
+            },
+            {
+              "record": "R010",
+              "rank": 4,
+              "y_px": 754.5,
+              "position": 42.341
+            },
+            {
+              "record": "R011",
+              "rank": 3,
+              "y_px": 491.5,
+              "position": 72.47
+            },
+            {
+              "record": "R012",
+              "rank": 3,
+              "y_px": 491.5,
+              "position": 72.47
+            },
+            {
+              "record": "R013",
+              "rank": 4,
+              "y_px": 770.5,
+              "position": 15.992
+            },
+            {
+              "record": "R014",
+              "rank": 4,
+              "y_px": 770.5,
+              "position": 15.992
+            },
+            {
+              "record": "R015",
+              "rank": 4,
+              "y_px": 770.5,
+              "position": 15.992
+            },
+            {
+              "record": "R016",
+              "rank": 3,
+              "y_px": 627.5,
+              "position": 44.939
+            },
+            {
+              "record": "R017",
+              "rank": 3,
+              "y_px": 627.5,
+              "position": 44.939
+            },
+            {
+              "record": "R018",
+              "rank": 3,
+              "y_px": 627.5,
+              "position": 44.939
+            },
+            {
+              "record": "R019",
+              "rank": 3,
+              "y_px": 627.5,
+              "position": 44.939
+            },
+            {
+              "record": "R020",
+              "rank": 3,
+              "y_px": 627.5,
+              "position": 44.939
+            },
+            {
+              "record": "R021",
+              "rank": 3,
+              "y_px": 627.5,
+              "position": 44.939
+            },
+            {
+              "record": "R022",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 55.263
+            },
+            {
+              "record": "R023",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 55.263
+            },
+            {
+              "record": "R024",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 55.263
+            },
+            {
+              "record": "R025",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 55.263
+            },
+            {
+              "record": "R026",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 55.263
+            },
+            {
+              "record": "R027",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 55.263
+            },
+            {
+              "record": "R028",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 55.263
+            },
+            {
+              "record": "R029",
+              "rank": 2,
+              "y_px": 639.5,
+              "position": 55.263
+            },
+            {
+              "record": "R030",
+              "rank": 3,
+              "y_px": 639.5,
+              "position": 55.263
+            }
+          ]
+        },
+        {
+          "id": "whole-wheat-bread",
+          "name": "Whole-wheat bread",
+          "value": 6.0,
+          "actual": 53.409,
+          "source": "https://fdc.nal.usda.gov/food-details/2707709/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 4,
+              "y_px": 1234.5,
+              "position": 9.568
+            },
+            {
+              "record": "R002",
+              "rank": 4,
+              "y_px": 1234.5,
+              "position": 9.568
+            },
+            {
+              "record": "R003",
+              "rank": 3,
+              "y_px": 861.5,
+              "position": 31.436
+            },
+            {
+              "record": "R004",
+              "rank": 3,
+              "y_px": 861.5,
+              "position": 26.879
+            },
+            {
+              "record": "R005",
+              "rank": 4,
+              "y_px": 861.5,
+              "position": 26.879
+            },
+            {
+              "record": "R006",
+              "rank": 3,
+              "y_px": 665.5,
+              "position": 55.202
+            },
+            {
+              "record": "R007",
+              "rank": 3,
+              "y_px": 665.5,
+              "position": 55.202
+            },
+            {
+              "record": "R008",
+              "rank": 3,
+              "y_px": 665.5,
+              "position": 55.202
+            },
+            {
+              "record": "R009",
+              "rank": 3,
+              "y_px": 665.5,
+              "position": 55.202
+            },
+            {
+              "record": "R010",
+              "rank": 3,
+              "y_px": 665.5,
+              "position": 55.202
+            },
+            {
+              "record": "R011",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 30.162
+            },
+            {
+              "record": "R012",
+              "rank": 4,
+              "y_px": 700.5,
+              "position": 30.162
+            },
+            {
+              "record": "R013",
+              "rank": 3,
+              "y_px": 700.5,
+              "position": 30.162
+            },
+            {
+              "record": "R014",
+              "rank": 3,
+              "y_px": 700.5,
+              "position": 30.162
+            },
+            {
+              "record": "R015",
+              "rank": 3,
+              "y_px": 700.5,
+              "position": 30.162
+            },
+            {
+              "record": "R016",
+              "rank": 2,
+              "y_px": 539.5,
+              "position": 62.753
+            },
+            {
+              "record": "R017",
+              "rank": 2,
+              "y_px": 539.5,
+              "position": 62.753
+            },
+            {
+              "record": "R018",
+              "rank": 2,
+              "y_px": 539.5,
+              "position": 62.753
+            },
+            {
+              "record": "R019",
+              "rank": 2,
+              "y_px": 539.5,
+              "position": 62.753
+            },
+            {
+              "record": "R020",
+              "rank": 2,
+              "y_px": 539.5,
+              "position": 62.753
+            },
+            {
+              "record": "R021",
+              "rank": 2,
+              "y_px": 539.5,
+              "position": 62.753
+            },
+            {
+              "record": "R022",
+              "rank": 4,
+              "y_px": 763.5,
+              "position": 22.632
+            },
+            {
+              "record": "R023",
+              "rank": 4,
+              "y_px": 763.5,
+              "position": 22.632
+            },
+            {
+              "record": "R024",
+              "rank": 4,
+              "y_px": 763.5,
+              "position": 22.632
+            },
+            {
+              "record": "R025",
+              "rank": 4,
+              "y_px": 763.5,
+              "position": 22.632
+            },
+            {
+              "record": "R026",
+              "rank": 4,
+              "y_px": 763.5,
+              "position": 22.632
+            },
+            {
+              "record": "R027",
+              "rank": 4,
+              "y_px": 763.5,
+              "position": 22.632
+            },
+            {
+              "record": "R028",
+              "rank": 4,
+              "y_px": 763.5,
+              "position": 22.632
+            },
+            {
+              "record": "R029",
+              "rank": 4,
+              "y_px": 763.5,
+              "position": 22.632
+            },
+            {
+              "record": "R030",
+              "rank": 2,
+              "y_px": 551.5,
+              "position": 78.421
+            }
+          ]
+        },
+        {
+          "id": "white-rice",
+          "name": "White rice",
+          "value": 1.3,
+          "actual": 0.0,
+          "source": "https://fdc.nal.usda.gov/food-details/169756/nutrients",
+          "responses": [
+            {
+              "record": "R001",
+              "rank": 5,
+              "y_px": 1327.5,
+              "position": 0.0
+            },
+            {
+              "record": "R002",
+              "rank": 5,
+              "y_px": 1327.5,
+              "position": 0.0
+            },
+            {
+              "record": "R003",
+              "rank": 5,
+              "y_px": 1093.5,
+              "position": 0.0
+            },
+            {
+              "record": "R004",
+              "rank": 5,
+              "y_px": 1047.5,
+              "position": 0.0
+            },
+            {
+              "record": "R005",
+              "rank": 5,
+              "y_px": 1047.5,
+              "position": 0.0
+            },
+            {
+              "record": "R006",
+              "rank": 5,
+              "y_px": 1047.5,
+              "position": 0.0
+            },
+            {
+              "record": "R007",
+              "rank": 5,
+              "y_px": 1047.5,
+              "position": 0.0
+            },
+            {
+              "record": "R008",
+              "rank": 5,
+              "y_px": 1047.5,
+              "position": 0.0
+            },
+            {
+              "record": "R009",
+              "rank": 5,
+              "y_px": 1047.5,
+              "position": 0.0
+            },
+            {
+              "record": "R010",
+              "rank": 5,
+              "y_px": 1047.5,
+              "position": 0.0
+            },
+            {
+              "record": "R011",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R012",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R013",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R014",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R015",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R016",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R017",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R018",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R019",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R020",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R021",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R022",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R023",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R024",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R025",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R026",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R027",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R028",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R029",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            },
+            {
+              "record": "R030",
+              "rank": 5,
+              "y_px": 849.5,
+              "position": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
