@@ -29,3 +29,11 @@
 .sweet-heat .heat-gi #sweet-story-caption{position:static;max-width:78ch;margin:0 auto 12px;padding:0 16px}
 
 .broccoli-heat .broccoli-intro{font:400 clamp(14px,1.45vw,18px)/1.45 'DM Sans',sans-serif;color:#702819;max-width:78ch;margin:10px auto 12px;padding:0 16px}
+
+/* Leave chapter transitions free of decorative rules and scroll meters. */
+#perception-story .perception-progress,.sweet-heat .sweet-progress,.broccoli-progress,#your-plate .plate-progress,
+#your-plate .plate-scroll-note,#your-plate #plate-counter{display:none}
+#sweet-potato-study.sweet-heat,#broccoli-study.broccoli-scroll,#chicken-study.chicken-scroll,
+.explore .chapter-basis,.activity-head,#plate-tabs{border-top:0;border-bottom:0}
+#sources>.chicken-study-notes,#sources>.heat-evidence,#sources>.plate-method{max-width:none;margin:20px 0;padding:0;font-size:13px;line-height:1.6}
+#sources>.heat-evidence summary{border-bottom:0}

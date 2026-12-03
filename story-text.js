@@ -1,5 +1,12 @@
 /* Short scroll-linked captions; original full-width visuals stay in place. */
 (()=>{
+ // Keep methods available without interrupting the visual story.
+ const sources=document.querySelector('#sources');
+ [['.chicken-study-notes','Chicken · study conditions & data'],['.heat-evidence','Sweet potato · study data & illustration notes'],['.plate-method','Meal portions, data & sources']].forEach(([selector,label])=>{
+  const node=document.querySelector(selector);if(!node)return;
+  const summary=node.querySelector('summary');if(summary)summary.textContent=label;
+  sources.append(node);
+ });
  const section=document.querySelector('#sweet-potato-study');
  const stage=section.querySelector('.sweet-stage');
  const caption=document.createElement('p');caption.id='sweet-story-caption';caption.className='story-sentence';
