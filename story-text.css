@@ -27,3 +27,5 @@
 
 /* Meal narration belongs to the chart, above its question. */
 .sweet-heat .heat-gi #sweet-story-caption{position:static;max-width:78ch;margin:0 auto 12px;padding:0 16px}
+
+.broccoli-heat .broccoli-intro{font:400 clamp(14px,1.45vw,18px)/1.45 'DM Sans',sans-serif;color:#702819;max-width:78ch;margin:10px auto 12px;padding:0 16px}

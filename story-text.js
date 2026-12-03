@@ -5,7 +5,7 @@
  const caption=document.createElement('p');caption.id='sweet-story-caption';caption.className='story-sentence';
  section.querySelector('.heat-heading').append(caption);
  const broccoli=document.querySelector('#steam-readout');
- document.querySelector('#enzyme-chart').after(broccoli);
+ document.querySelector('#enzyme-chart').before(broccoli);
  let pending=false,last=-1;
  function update(){
   pending=false;

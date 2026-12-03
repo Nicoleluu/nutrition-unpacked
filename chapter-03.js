@@ -132,7 +132,7 @@ function sweet(data){
   panels.forEach(panel=>panel.querySelector('.heat-potato').style.opacity=meal>=.98?0:1);
   if(isMeal!==lastMeal){lastMeal=isMeal;
    section.querySelector('.clock-label').textContent=isMeal?'TIME AFTER EATING':'COOKING TIME';
-   section.querySelector('#sweet-heat-title').textContent=isMeal?'From cooking to eating.':'Can cooking change your blood sugar response?';
+   section.querySelector('#sweet-heat-title').textContent=isMeal?'How does cooking affect blood sugar?':'Can cooking change your blood sugar response?';
    section.querySelector('.heat-clock').setAttribute('aria-label',isMeal?'Time after the meal. Select a milestone.':'Cooking time. Select a milestone.');
    section.querySelectorAll('[data-sweet-step]').forEach((b,i)=>{b.textContent=i===0?(isMeal?'0/120':'0'):String(i*(isMeal?30:10));b.setAttribute('aria-label',`${i*(isMeal?30:10)} minutes ${isMeal?'after the meal':'cooking'}`);});
    section.querySelector('[data-sweet-step="0"]').setAttribute('aria-label',isMeal?'0 minutes after the meal':'Raw, 0 cooking minutes');
