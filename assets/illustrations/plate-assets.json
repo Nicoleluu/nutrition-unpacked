@@ -1,0 +1,19 @@
+{
+  "purpose": "Your plate illustration assets; existing USDA meal data and chart encodings retained",
+  "reference": "assets/illustrations/rice-v1.png",
+  "prompt_template": "One isolated food sticker: FOOD. Match reference warm handpainted gouache style, brush grain, muted lilac shadows and cream highlights. Top down three-quarter view, compact serving centered with transparent margin. No bowl, plate, utensils, packaging, text or background. Truly transparent alpha outside food. Not photographic.",
+  "foods": {
+    "pepper": "small serving of soft cooked red bell pepper strips, bright red, no char",
+    "avocado": "fan of five fresh avocado flesh slices, no pit, no skin",
+    "zucchini": "five overlapping boiled zucchini rounds, pale green centers dark green skin, no char",
+    "lentils": "compact mound of cooked brown lentils",
+    "edamame": "compact mound of shelled green edamame beans, no pods"
+  },
+  "files": [
+    "assets/illustrations/plate-pepper-v1.png",
+    "assets/illustrations/plate-avocado-v1.png",
+    "assets/illustrations/plate-zucchini-v1.png",
+    "assets/illustrations/plate-lentils-v1.png",
+    "assets/illustrations/plate-edamame-v1.png"
+  ]
+}
